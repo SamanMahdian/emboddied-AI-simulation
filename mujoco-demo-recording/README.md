@@ -11,6 +11,16 @@ Data collection for imitation learning
 
 ![replayed demos](media/demos.gif)
 
+**At a glance**
+
+| | |
+|---|---|
+| Goal | demonstration data for imitation learning |
+| Methods | keyboard teleoperation and a randomized scripted expert |
+| Format | `.npz` with observations, actions and episode lengths |
+| Key result | 200/200 scripted demos successful (seed 0), ~1 min to generate |
+| Used by | [beaker-lift-imitation](../beaker-lift-imitation) |
+
 ## Task
 
 The beaker starts at a random spot (x 0.35-0.60 m, y -0.20-0.25 m). Grasp it

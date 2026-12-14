@@ -18,6 +18,16 @@ the table, a different target color and a smaller beaker.
 
 <img src="media/overhead_distractors.png" width="320">
 
+**At a glance**
+
+| | |
+|---|---|
+| Goal | compare an end-to-end learned policy with a modular detector + IK pipeline |
+| Pipelines | BC with action chunks (200 demos) vs. OWLv2 open-vocabulary detector + scripted IK |
+| Tests | nominal, distractors, new target color, new object size; 100 episodes each |
+| Key result | learned 92-95 % in-distribution, 0 % on the smaller beaker; detector pipeline 99-100 % with perfect boxes |
+| Status | OWLv2 numbers still to be run on a PC with Hugging Face access |
+
 ## Scene
 
 - UR7e + Robotiq 2F-140 from [ur7e-mujoco-scene](../ur7e-mujoco-scene), MuJoCo

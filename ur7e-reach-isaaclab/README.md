@@ -2,10 +2,18 @@
 
 Move the gripper TCP to random points above the table with the tool pointing
 down, trained with many parallel envs on the GPU. The same task on CPU with
-MuJoCo is in [ur7e-reach-mujoco-ppo](../ur7e-reach-mujoco-ppo).
+MuJoCo is in [reach-mujoco-ppo](../reach-mujoco-ppo).
 Task code: [isaaclab_ur7e](../isaaclab_ur7e) (`UR7e-Reach-v0`).
 
 <!-- media/reach.gif: from play.py --video -->
+
+**At a glance**
+
+| | |
+|---|---|
+| Goal | GPU-parallel PPO reach, the Isaac Lab twin of [reach-mujoco-ppo](../reach-mujoco-ppo) |
+| Stack | Isaac Lab 2.3.2, rsl_rl PPO, manager-based env (`UR7e-Reach-v0`) |
+| Status | code complete, not trained yet (needs an NVIDIA GPU) |
 
 ## Setup
 

@@ -1,9 +1,18 @@
 # Running the reach policy on URSim (ur_rtde)
 
 The last step before a real robot: take the reach policy trained in MuJoCo
-([ur7e-reach-mujoco-ppo](../ur7e-reach-mujoco-ppo)) and run it on URSim, Universal Robots'
+([reach-mujoco-ppo](../reach-mujoco-ppo)) and run it on URSim, Universal Robots'
 own offline simulator, through the [ur_rtde](https://sdurobotics.gitlab.io/ur_rtde/)
 interface. That's the same software path a real UR would use.
+
+**At a glance**
+
+| | |
+|---|---|
+| Goal | run a policy trained in MuJoCo through the real UR control interface |
+| Stack | Stable-Baselines3 policy -> 20 Hz loop -> ur_rtde servoJ -> URSim |
+| Dry run | built-in simulated robot: final error 1.9 mm and 3.0 mm on two goals |
+| Status | URSim run needs Docker on a PC; the dry run ran here |
 
 ## How it works
 

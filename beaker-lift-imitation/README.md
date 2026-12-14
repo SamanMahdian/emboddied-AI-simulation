@@ -9,6 +9,16 @@ state instead of camera images so it trains on a CPU.
 
 *Action chunking policy trained on 50 demos, on beaker positions it never saw.*
 
+**At a glance**
+
+| | |
+|---|---|
+| Goal | how many demos does behavior cloning need, and does action chunking help? |
+| Data | 200 scripted demos, subsets of 10/25/50/100/200 |
+| Policies | MLP (single step) vs. action chunking K=10 with temporal ensembling |
+| Experiment | 2 policies x 5 dataset sizes x 3 seeds, 50 test episodes each |
+| Key result | both reach 100 % from 100 demos; chunking gave no gain on scripted data |
+
 ## Setup
 
 - Demos: the scripted expert from [mujoco-demo-recording](../mujoco-demo-recording), 200 successful demos, seed 0

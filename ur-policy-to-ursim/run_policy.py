@@ -1,4 +1,4 @@
-"""Run the MuJoCo reach policy (ur7e-reach-mujoco-ppo) on a UR robot through ur_rtde.
+"""Run the MuJoCo reach policy (reach-mujoco-ppo) on a UR robot through ur_rtde.
 
 Meant for URSim (the free offline UR simulator), not a real arm.
 
@@ -23,8 +23,8 @@ import mujoco
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.append(os.path.join(HERE, "..", "ur7e-reach-mujoco-ppo"))
-from reach_env import ACTION_SCALE, TARGET_HIGH, TARGET_LOW, UR7eReachEnv  # noqa: E402
+sys.path.append(os.path.join(HERE, "..", "reach-mujoco-ppo"))
+from reach_env import ACTION_SCALE, TARGET_HIGH, TARGET_LOW, ReachEnv  # noqa: E402
 
 DT = 0.05            # 20 Hz, same as training
 MIN_TCP_Z = 0.03     # m above the table
@@ -35,7 +35,7 @@ class SimRobot:
     """Stand-in for the UR, backed by the MuJoCo env. Lets you test the loop without URSim."""
 
     def __init__(self):
-        self.env = UR7eReachEnv()
+        self.env = ReachEnv("ur7e")
         self.env.reset(seed=0)
         self.d = self.env.data
 
@@ -89,7 +89,7 @@ class URRobot:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--robot", default="sim", help='"sim" or the robot / URSim IP')
-    parser.add_argument("--policy", default=os.path.join(HERE, "..", "ur7e-reach-mujoco-ppo", "runs", "ppo_seed0", "policy.zip"))
+    parser.add_argument("--policy", default=os.path.join(HERE, "..", "reach-mujoco-ppo", "runs", "ur7e_ppo_seed0", "policy.zip"))
     parser.add_argument("--goal", type=float, nargs=3, required=True, help="x y z in the robot base frame, m")
     parser.add_argument("--seconds", type=float, default=5.0)
     parser.add_argument("--log", default="run_log.csv")
@@ -103,7 +103,7 @@ def main():
     policy = PPO.load(args.policy, device="cpu")
 
     # MuJoCo model only for forward kinematics (TCP position from joint angles)
-    fk = UR7eReachEnv()
+    fk = ReachEnv("ur7e")
     fk_data = fk.data
 
     robot = SimRobot() if args.robot == "sim" else URRobot(args.robot)

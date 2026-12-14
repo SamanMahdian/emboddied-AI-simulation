@@ -1,37 +1,127 @@
-# Embodied AI simulation
+# Embodied AI simulation: robot manipulation with UR7e and Franka Panda
 
-Robot learning projects with a UR7e and a Robotiq 2F-140 gripper, in MuJoCo
-and Isaac Lab. They are based on the kind of work I did during my robotics
-internship (RL for reaching, lifting a beaker, pick and place), rebuilt from
-scratch with public robot models only.
+Robot learning and manipulation projects in **MuJoCo** and **NVIDIA Isaac Lab**,
+built around two arms: a **Universal Robots UR7e** with a **Robotiq 2F-140**
+gripper and a **Franka Emika Panda**. The projects cover the full path of a
+manipulation skill, from the robot model and scripted baselines, through
+reinforcement learning and imitation learning, to robustness tests and
+running a policy through the real robot interface (URSim / ur_rtde).
 
-![pick and place](ur7e-mujoco-scene/media/pick_place.gif)
+They are based on the kind of work I did during my robotics internship and
+master thesis (RL for reaching, beaker lifting and pick and place on a UR7e,
+imitation learning, comparing manipulation pipelines). Everything here is
+rebuilt from scratch with public robot models only.
 
-| project | sim | what it shows |
+<p>
+<img src="mujoco-task-suite/media/tasks_ur7e.gif" width="45%">
+<img src="mujoco-task-suite/media/tasks_panda.gif" width="45%">
+</p>
+
+## Projects
+
+### Foundations: robot models and scenes
+
+| project | sim | what it shows | key result |
+|---|---|---|---|
+| [UR7e + 2F-140 scene](ur7e-mujoco-scene) | MuJoCo | arm + gripper merged from two sources, checked against UR's DH table, IK, scripted pick and place | FK error 0.000 mm vs. DH over 1000 poses |
+| [Franka Panda scene](franka-mujoco-scene) | MuJoCo | second robot in the same layout, 7-joint IK with null-space posture control | IK median error 0.04 mm over 500 targets |
+| [isaaclab_ur7e](isaaclab_ur7e) | Isaac Lab | shared Isaac Lab task package (robot config, scene, MDP terms, 4 tasks) | - |
+
+### Scripted manipulation and evaluation
+
+| project | sim | what it shows | key result |
+|---|---|---|---|
+| [Task suite: UR7e vs. Panda](mujoco-task-suite) | MuJoCo | 5 tasks (lift, push, stack, drawer, bin), same code on both robots, perception error sweep | 5,000 episodes; grasping tolerant to 20 mm error, stacking breaks above 5 mm |
+| [Scripted pick baseline](ur7e-scripted-pick-baseline) | MuJoCo | IK pick and place, how much position error it can take | 99-100 % up to 15 mm error, 78 % at 20 mm |
+| [Learned policy vs. detector + IK](lab-pipelines-comparison) | MuJoCo | two complete pick-and-place pipelines tested on distractors, new color, new object size | BC policy 92-95 %, but 0 % on an unseen beaker size |
+
+### Reinforcement learning
+
+| project | sim | what it shows | key result |
+|---|---|---|---|
+| [Reach with PPO: UR7e vs. Panda](reach-mujoco-ppo) | MuJoCo | the same reach env and PPO settings on a 6- and a 7-joint arm | both 100 % success; median error UR7e 2.9 mm, Panda 6.6 mm |
+| [Reach with PPO on GPU](ur7e-reach-isaaclab) | Isaac Lab | GPU-parallel RL with rsl_rl | needs a GPU, see project |
+| [Beaker lift with RL](ur7e-beaker-lift-isaaclab) | Isaac Lab | reward design for grasping and lifting a beaker without tipping it | needs a GPU, see project |
+| [Pick and place with RL](ur7e-pick-place-isaaclab) | Isaac Lab | placing upright and releasing | needs a GPU, see project |
+| [Robustness study](beaker-lift-robustness) | Isaac Lab | domain randomization vs. heavier, slippery beakers and noisy positions | needs a GPU, see project |
+
+### Imitation learning and deployment
+
+| project | sim | what it shows | key result |
+|---|---|---|---|
+| [Demo recording](mujoco-demo-recording) | MuJoCo | keyboard teleoperation and a scripted expert for demonstrations | 200/200 scripted demos successful |
+| [Imitation learning](beaker-lift-imitation) | MuJoCo | behavior cloning vs. action chunking, success vs. number of demos | both 100 % from 100 demos, chunking no gain here |
+| [Policy on URSim](ur-policy-to-ursim) | URSim | running the trained reach policy through ur_rtde, the real robot's interface | 1.9 mm and 3.0 mm in the simulated-robot dry run |
+
+**About the results.** Every number in this repository comes from a run I did,
+and each project README says how to reproduce it. The MuJoCo projects ran on a
+4-core CPU (Linux, Python 3.13, MuJoCo 4.1). The Isaac Lab projects need an
+NVIDIA GPU; their code is complete, but their READMEs say "not trained yet"
+until I have trained them on my RTX 4060 Ti.
+
+## Robots
+
+| | UR7e + Robotiq 2F-140 | Franka Emika Panda |
 |---|---|---|
-| [UR7e + 2F-140 scene](ur7e-mujoco-scene) | MuJoCo | robot model checked against UR's DH table, IK, scripted pick and place |
-| [Reach with PPO (GPU)](ur7e-reach-isaaclab) | Isaac Lab | GPU-parallel RL with rsl_rl |
-| [Beaker lift with RL](ur7e-beaker-lift-isaaclab) | Isaac Lab | reward design for grasping and lifting |
-| [Pick and place](ur7e-pick-place-isaaclab) | Isaac Lab | placing upright and releasing |
-| [Reach with PPO (CPU)](ur7e-reach-mujoco-ppo) | MuJoCo | same reach task on CPU with Stable-Baselines3 |
-| [Robustness study](beaker-lift-robustness) | Isaac Lab | domain randomization vs. heavier, slippery beakers and noisy positions |
-| [Scripted baseline](ur7e-scripted-pick-baseline) | MuJoCo | IK pick and place, how much position error it can take |
-| [Demo recording](mujoco-demo-recording) | MuJoCo | keyboard teleop and scripted demos |
-| [Imitation learning](beaker-lift-imitation) | MuJoCo | behavior cloning vs. action chunking, success vs. number of demos |
-| [Policy on URSim](ur-policy-to-ursim) | URSim | running a trained policy through ur_rtde |
-| [Learned policy vs. detector + IK](lab-pipelines-comparison) | MuJoCo | two pick-and-place pipelines tested on distractors, new color, new beaker size |
+| Arm joints | 6 | 7 |
+| Reach | 850 mm | 855 mm |
+| Gripper stroke | 140 mm, linkage | 80 mm, parallel fingers |
+| MuJoCo model | Menagerie UR5e (same DH and masses as the UR7e) with exact DH values + robosuite 2F-140 | Menagerie Panda |
+| Isaac Lab model | Isaac Sim UR5e USD with the 2F-140 variant | - |
 
-[isaaclab_ur7e](isaaclab_ur7e) has the Isaac Lab task code shared by the four Isaac Lab projects.
+## Repository layout
+
+```
+.
+├── ur7e-mujoco-scene/          UR7e + 2F-140 MuJoCo model, IK, scene      (base for most MuJoCo projects)
+├── franka-mujoco-scene/        Panda MuJoCo model, IK, scene
+├── mujoco-task-suite/          5 tasks x 2 robots, scripted experts, error sweep
+├── reach-mujoco-ppo/           PPO reach, --robot ur7e | panda
+├── ur7e-scripted-pick-baseline/
+├── mujoco-demo-recording/
+├── beaker-lift-imitation/
+├── lab-pipelines-comparison/
+├── ur-policy-to-ursim/
+├── isaaclab_ur7e/              Isaac Lab task package used by the 4 Isaac Lab projects
+├── ur7e-reach-isaaclab/
+├── ur7e-beaker-lift-isaaclab/
+├── ur7e-pick-place-isaaclab/
+└── beaker-lift-robustness/
+```
+
+Each project folder has its own README (goal, method, results, how to run,
+limitations) and `requirements.txt`. Projects reference the robot scenes by
+relative path, so keep the folders side by side.
 
 ## Setup
 
-MuJoCo projects (any PC, no GPU needed):
+**MuJoCo projects** (any PC, no GPU needed). Windows PowerShell:
 
 ```
 py -3.12 -m venv .venv
 .venv\Scripts\activate
 pip install -r ur7e-mujoco-scene/requirements.txt
+pip install -r mujoco-task-suite/requirements.txt
+python mujoco-task-suite/run_suite.py --episodes 10
 ```
 
-then each folder's own `requirements.txt`. Isaac Lab projects: see
-[isaaclab_ur7e](isaaclab_ur7e/README.md).
+Linux / macOS: `python3 -m venv .venv && source .venv/bin/activate`, the rest
+is the same. For rendering without a display set `MUJOCO_GL=egl`.
+
+**Isaac Lab projects** need Isaac Sim 5.1 / Isaac Lab 2.3.2 and an NVIDIA GPU, see
+[isaaclab_ur7e](isaaclab_ur7e/README.md) for the install steps (Windows and Linux).
+
+## Tools
+
+MuJoCo 4.1 (MjSpec, offscreen rendering), Isaac Lab 2.3.2 / Isaac Sim 5.1,
+Stable-Baselines3 and rsl_rl (PPO), PyTorch, Gymnasium, ur_rtde, URSim,
+OWLv2 (open-vocabulary detection), NumPy, pandas, Matplotlib.
+
+## Credits and licenses
+
+My code is MIT licensed. Robot models keep their own licenses, with a copy
+next to each model:
+
+- UR5e and Franka Emika Panda: [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie) (BSD-3-Clause and Apache-2.0)
+- Robotiq 2F-140: [robosuite](https://github.com/ARISE-Initiative/robosuite) (MIT)
+- Isaac Lab robot assets are loaded from NVIDIA's asset server at run time, not stored here

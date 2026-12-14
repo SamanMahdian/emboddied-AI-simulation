@@ -7,6 +7,15 @@ how well does a plain IK script do? No learning here, just a fixed sequence
 
 ![scripted pick and place](media/scripted.gif)
 
+**At a glance**
+
+| | |
+|---|---|
+| Goal | a non-learning reference for the beaker pick and place |
+| Method | fixed IK waypoint sequence, open loop |
+| Experiment | position error sweep 0-40 mm, 100 episodes per level |
+| Key result | 99-100 % placement up to ±15 mm error, 78 % at ±20 mm, 30 % at ±40 mm |
+
 ## Run
 
 ```

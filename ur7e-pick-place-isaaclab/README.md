@@ -6,6 +6,14 @@ let go. Task code: [isaaclab_ur7e](../isaaclab_ur7e) (`UR7e-Beaker-PickPlace-v0`
 
 <!-- media/pick_place.gif: from play.py --video -->
 
+**At a glance**
+
+| | |
+|---|---|
+| Goal | pick the beaker, place it upright on a target spot and release |
+| Stack | Isaac Lab 2.3.2, rsl_rl PPO (`UR7e-Beaker-PickPlace-v0`) |
+| Status | code complete, not trained yet (needs an NVIDIA GPU) |
+
 ## What's different from the lift
 
 | | |

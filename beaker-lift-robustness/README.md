@@ -6,6 +6,15 @@ I train the [beaker lift](../ur7e-beaker-lift-isaaclab) twice, without and
 with domain randomization, and test both under the same shifted conditions.
 Task code: [isaaclab_ur7e](../isaaclab_ur7e) (`UR7e-Beaker-Lift-DR-v0`).
 
+**At a glance**
+
+| | |
+|---|---|
+| Goal | does domain randomization make the lift policy robust to heavier, slippery or misplaced beakers? |
+| Method | train with and without DR, test both on the same shifted conditions |
+| Stack | Isaac Lab 2.3.2 (`UR7e-Beaker-Lift-DR-v0`), `evaluate.py` sweeps |
+| Status | code complete, not trained yet (needs an NVIDIA GPU) |
+
 ## Randomization (only in the DR policy)
 
 | what | range | set in |

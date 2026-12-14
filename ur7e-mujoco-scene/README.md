@@ -6,6 +6,16 @@ beaker lift, pick and place).
 
 ![pick and place](media/pick_place.gif)
 
+**At a glance**
+
+| | |
+|---|---|
+| Goal | a reusable, checked MuJoCo model of the UR7e + Robotiq 2F-140 on a lab bench |
+| Sources | MuJoCo Menagerie UR5e (same DH/masses as UR7e), robosuite 2F-140 |
+| Checks | forward kinematics vs. UR's DH table: 0.000 mm over 1000 random poses |
+| Demo | scripted pick and place, beaker placed ~5 mm from target |
+| Used by | task suite, reach PPO, scripted baseline, demo recording, imitation, pipelines comparison |
+
 ## What's in here
 
 | file | what it does |

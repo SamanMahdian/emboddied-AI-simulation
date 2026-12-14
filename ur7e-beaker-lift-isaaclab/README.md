@@ -8,6 +8,15 @@ Task code: [isaaclab_ur7e](../isaaclab_ur7e) (`UR7e-Beaker-Lift-v0`).
 
 <!-- media/lift.gif: from play.py --video -->
 
+**At a glance**
+
+| | |
+|---|---|
+| Goal | grasp a 250 ml beaker and lift it to a goal without tipping |
+| Stack | Isaac Lab 2.3.2, rsl_rl PPO (`UR7e-Beaker-Lift-v0`) |
+| Focus | reward design for reaching, grasping, lifting and staying upright |
+| Status | code complete, not trained yet (needs an NVIDIA GPU) |
+
 ## Setup
 
 | | |
