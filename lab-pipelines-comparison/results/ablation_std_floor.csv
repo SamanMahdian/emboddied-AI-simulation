@@ -1,0 +1,401 @@
+pipeline,condition,episode,success,place_err_mm,failure,sim_time_s,wall_time_s,distractor_moved_mm,log
+learned_std_floor,nominal,0,1,5.78,,17.0,0.9,0,policy: done
+learned_std_floor,nominal,1,1,5.93,,17.0,0.59,0,policy: done
+learned_std_floor,nominal,2,1,6.06,,17.0,0.63,0,policy: done
+learned_std_floor,nominal,3,1,7.45,,17.0,0.67,0,policy: done
+learned_std_floor,nominal,4,1,5.09,,17.0,0.59,0,policy: done
+learned_std_floor,nominal,5,1,8.17,,17.0,0.56,0,policy: done
+learned_std_floor,nominal,6,1,10.91,,17.0,0.62,0,policy: done
+learned_std_floor,nominal,7,1,8.45,,17.0,0.62,0,policy: done
+learned_std_floor,nominal,8,1,7.56,,17.0,0.59,0,policy: done
+learned_std_floor,nominal,9,1,8.2,,17.0,0.57,0,policy: done
+learned_std_floor,nominal,10,0,192.33,placed off target,17.0,0.68,0,policy: done
+learned_std_floor,nominal,11,1,6.73,,17.0,0.7,0,policy: done
+learned_std_floor,nominal,12,1,5.36,,17.0,0.68,0,policy: done
+learned_std_floor,nominal,13,1,6.6,,17.0,0.68,0,policy: done
+learned_std_floor,nominal,14,1,9.77,,17.0,0.58,0,policy: done
+learned_std_floor,nominal,15,1,6.36,,17.0,0.62,0,policy: done
+learned_std_floor,nominal,16,1,5.06,,17.0,0.62,0,policy: done
+learned_std_floor,nominal,17,1,6.33,,17.0,0.62,0,policy: done
+learned_std_floor,nominal,18,1,5.86,,17.0,0.61,0,policy: done
+learned_std_floor,nominal,19,1,4.88,,17.0,0.59,0,policy: done
+learned_std_floor,nominal,20,1,10.31,,17.0,0.65,0,policy: done
+learned_std_floor,nominal,21,1,11.91,,17.0,0.58,0,policy: done
+learned_std_floor,nominal,22,1,8.22,,17.0,0.6,0,policy: done
+learned_std_floor,nominal,23,1,6.95,,17.0,0.69,0,policy: done
+learned_std_floor,nominal,24,1,9.63,,17.0,0.71,0,policy: done
+learned_std_floor,nominal,25,1,12.07,,17.0,0.64,0,policy: done
+learned_std_floor,nominal,26,1,5.5,,17.0,0.67,0,policy: done
+learned_std_floor,nominal,27,1,10.47,,17.0,0.59,0,policy: done
+learned_std_floor,nominal,28,1,12.14,,17.0,0.6,0,policy: done
+learned_std_floor,nominal,29,1,10.22,,17.0,0.67,0,policy: done
+learned_std_floor,nominal,30,1,9.02,,17.0,0.67,0,policy: done
+learned_std_floor,nominal,31,0,27.65,placed off target,17.0,0.64,0,policy: done
+learned_std_floor,nominal,32,0,171.49,not picked,17.0,0.58,0,policy: done
+learned_std_floor,nominal,33,1,6.5,,17.0,0.7,0,policy: done
+learned_std_floor,nominal,34,1,7.28,,17.0,0.6,0,policy: done
+learned_std_floor,nominal,35,1,7.74,,17.0,0.68,0,policy: done
+learned_std_floor,nominal,36,1,8.17,,17.0,0.69,0,policy: done
+learned_std_floor,nominal,37,1,9.0,,17.0,0.61,0,policy: done
+learned_std_floor,nominal,38,1,9.25,,17.0,0.58,0,policy: done
+learned_std_floor,nominal,39,1,13.33,,17.0,0.71,0,policy: done
+learned_std_floor,nominal,40,1,6.75,,17.0,0.66,0,policy: done
+learned_std_floor,nominal,41,1,6.66,,17.0,0.67,0,policy: done
+learned_std_floor,nominal,42,1,7.65,,17.0,0.68,0,policy: done
+learned_std_floor,nominal,43,0,9492.09,tipped over,17.0,0.92,0,policy: done
+learned_std_floor,nominal,44,1,10.37,,17.0,0.66,0,policy: done
+learned_std_floor,nominal,45,1,5.01,,17.0,0.68,0,policy: done
+learned_std_floor,nominal,46,1,6.69,,17.0,0.56,0,policy: done
+learned_std_floor,nominal,47,1,5.41,,17.0,0.63,0,policy: done
+learned_std_floor,nominal,48,1,7.2,,17.0,0.57,0,policy: done
+learned_std_floor,nominal,49,1,7.26,,17.0,0.74,0,policy: done
+learned_std_floor,nominal,50,1,6.56,,17.0,0.67,0,policy: done
+learned_std_floor,nominal,51,1,13.51,,17.0,0.75,0,policy: done
+learned_std_floor,nominal,52,1,9.66,,17.0,0.71,0,policy: done
+learned_std_floor,nominal,53,1,6.15,,17.0,0.91,0,policy: done
+learned_std_floor,nominal,54,1,3.98,,17.0,0.74,0,policy: done
+learned_std_floor,nominal,55,1,12.01,,17.0,0.67,0,policy: done
+learned_std_floor,nominal,56,1,6.57,,17.0,0.68,0,policy: done
+learned_std_floor,nominal,57,1,5.04,,17.0,0.89,0,policy: done
+learned_std_floor,nominal,58,1,14.69,,17.0,0.89,0,policy: done
+learned_std_floor,nominal,59,1,6.41,,17.0,0.7,0,policy: done
+learned_std_floor,nominal,60,1,6.0,,17.0,0.62,0,policy: done
+learned_std_floor,nominal,61,1,14.35,,17.0,0.62,0,policy: done
+learned_std_floor,nominal,62,1,11.39,,17.0,0.64,0,policy: done
+learned_std_floor,nominal,63,1,6.5,,17.0,0.6,0,policy: done
+learned_std_floor,nominal,64,1,14.06,,17.0,0.64,0,policy: done
+learned_std_floor,nominal,65,1,14.96,,17.0,0.67,0,policy: done
+learned_std_floor,nominal,66,1,8.36,,17.0,0.59,0,policy: done
+learned_std_floor,nominal,67,1,8.91,,17.0,0.62,0,policy: done
+learned_std_floor,nominal,68,1,6.0,,17.0,0.61,0,policy: done
+learned_std_floor,nominal,69,1,6.51,,17.0,0.56,0,policy: done
+learned_std_floor,nominal,70,1,5.61,,17.0,0.57,0,policy: done
+learned_std_floor,nominal,71,1,6.89,,17.0,0.63,0,policy: done
+learned_std_floor,nominal,72,1,11.44,,17.0,0.58,0,policy: done
+learned_std_floor,nominal,73,1,4.88,,17.0,0.55,0,policy: done
+learned_std_floor,nominal,74,1,10.35,,17.0,0.55,0,policy: done
+learned_std_floor,nominal,75,1,8.13,,17.0,0.65,0,policy: done
+learned_std_floor,nominal,76,1,7.6,,17.0,0.67,0,policy: done
+learned_std_floor,nominal,77,0,145.13,not picked,17.0,0.68,0,policy: done
+learned_std_floor,nominal,78,1,7.23,,17.0,0.68,0,policy: done
+learned_std_floor,nominal,79,1,7.03,,17.0,0.62,0,policy: done
+learned_std_floor,nominal,80,1,8.18,,17.0,0.6,0,policy: done
+learned_std_floor,nominal,81,0,4166.4,tipped over,17.0,0.96,0,policy: done
+learned_std_floor,nominal,82,1,9.19,,17.0,0.63,0,policy: done
+learned_std_floor,nominal,83,1,10.9,,17.0,0.6,0,policy: done
+learned_std_floor,nominal,84,0,22.0,placed off target,17.0,0.66,0,policy: done
+learned_std_floor,nominal,85,1,6.3,,17.0,0.67,0,policy: done
+learned_std_floor,nominal,86,1,4.87,,17.0,0.62,0,policy: done
+learned_std_floor,nominal,87,1,7.14,,17.0,0.55,0,policy: done
+learned_std_floor,nominal,88,1,6.11,,17.0,0.68,0,policy: done
+learned_std_floor,nominal,89,1,6.48,,17.0,0.57,0,policy: done
+learned_std_floor,nominal,90,1,10.19,,17.0,0.71,0,policy: done
+learned_std_floor,nominal,91,1,6.6,,17.0,0.59,0,policy: done
+learned_std_floor,nominal,92,1,5.79,,17.0,0.56,0,policy: done
+learned_std_floor,nominal,93,1,6.5,,17.0,0.64,0,policy: done
+learned_std_floor,nominal,94,1,10.84,,17.0,0.68,0,policy: done
+learned_std_floor,nominal,95,1,7.99,,17.0,0.56,0,policy: done
+learned_std_floor,nominal,96,1,9.32,,17.0,0.55,0,policy: done
+learned_std_floor,nominal,97,1,8.23,,17.0,0.61,0,policy: done
+learned_std_floor,nominal,98,1,7.19,,17.0,0.6,0,policy: done
+learned_std_floor,nominal,99,1,8.23,,17.0,0.66,0,policy: done
+learned_std_floor,distractors,0,1,8.7,,17.0,0.96,0.0,policy: done
+learned_std_floor,distractors,1,1,10.28,,17.0,0.84,0.01,policy: done
+learned_std_floor,distractors,2,1,5.51,,17.0,0.66,0.01,policy: done
+learned_std_floor,distractors,3,1,7.22,,17.0,0.66,0.01,policy: done
+learned_std_floor,distractors,4,1,6.28,,17.0,0.81,0.0,policy: done
+learned_std_floor,distractors,5,1,7.62,,17.0,0.78,0.01,policy: done
+learned_std_floor,distractors,6,1,19.06,,17.0,0.82,0.01,policy: done
+learned_std_floor,distractors,7,1,3.88,,17.0,0.77,0.0,policy: done
+learned_std_floor,distractors,8,1,5.97,,17.0,0.78,0.01,policy: done
+learned_std_floor,distractors,9,0,429.18,tipped over,17.0,0.98,1369.95,policy: done
+learned_std_floor,distractors,10,1,11.02,,17.0,0.65,0.0,policy: done
+learned_std_floor,distractors,11,1,7.55,,17.0,0.67,0.01,policy: done
+learned_std_floor,distractors,12,0,280.48,not picked,17.0,0.66,0.0,policy: done
+learned_std_floor,distractors,13,1,7.36,,17.0,0.67,0.0,policy: done
+learned_std_floor,distractors,14,1,7.48,,17.0,0.69,0.28,policy: done
+learned_std_floor,distractors,15,1,13.18,,17.0,0.68,0.0,policy: done
+learned_std_floor,distractors,16,1,7.09,,17.0,0.78,0.01,policy: done
+learned_std_floor,distractors,17,1,12.45,,17.0,0.7,0.0,policy: done
+learned_std_floor,distractors,18,1,6.26,,17.0,0.76,0.01,policy: done
+learned_std_floor,distractors,19,1,7.33,,17.0,0.74,0.01,policy: done
+learned_std_floor,distractors,20,1,9.5,,17.0,0.79,0.01,policy: done
+learned_std_floor,distractors,21,1,11.03,,17.0,0.8,0.01,policy: done
+learned_std_floor,distractors,22,1,10.71,,17.0,0.81,0.0,policy: done
+learned_std_floor,distractors,23,1,7.08,,17.0,0.78,0.0,policy: done
+learned_std_floor,distractors,24,1,13.99,,17.0,0.7,0.0,policy: done
+learned_std_floor,distractors,25,1,8.93,,17.0,0.67,0.01,policy: done
+learned_std_floor,distractors,26,1,9.1,,17.0,0.68,0.01,policy: done
+learned_std_floor,distractors,27,0,160.98,placed off target,17.0,0.68,0.0,policy: done
+learned_std_floor,distractors,28,1,7.89,,17.0,0.69,0.01,policy: done
+learned_std_floor,distractors,29,1,6.8,,17.0,0.68,0.0,policy: done
+learned_std_floor,distractors,30,1,5.75,,17.0,0.78,0.0,policy: done
+learned_std_floor,distractors,31,1,13.89,,17.0,0.66,0.0,policy: done
+learned_std_floor,distractors,32,1,14.75,,17.0,0.68,0.0,policy: done
+learned_std_floor,distractors,33,1,5.26,,17.0,0.81,0.0,policy: done
+learned_std_floor,distractors,34,1,7.96,,17.0,0.76,0.0,policy: done
+learned_std_floor,distractors,35,1,16.52,,17.0,0.68,0.01,policy: done
+learned_std_floor,distractors,36,1,8.75,,17.0,0.78,0.0,policy: done
+learned_std_floor,distractors,37,1,7.18,,17.0,0.78,0.01,policy: done
+learned_std_floor,distractors,38,1,7.85,,17.0,0.78,0.0,policy: done
+learned_std_floor,distractors,39,1,12.34,,17.0,0.83,0.0,policy: done
+learned_std_floor,distractors,40,1,7.55,,17.0,0.7,0.01,policy: done
+learned_std_floor,distractors,41,1,8.35,,17.0,0.72,0.01,policy: done
+learned_std_floor,distractors,42,1,7.6,,17.0,0.7,0.0,policy: done
+learned_std_floor,distractors,43,1,8.65,,17.0,0.77,0.0,policy: done
+learned_std_floor,distractors,44,1,6.14,,17.0,0.79,0.0,policy: done
+learned_std_floor,distractors,45,1,7.71,,17.0,0.71,0.01,policy: done
+learned_std_floor,distractors,46,1,11.85,,17.0,0.8,0.01,policy: done
+learned_std_floor,distractors,47,1,5.43,,17.0,0.71,0.01,policy: done
+learned_std_floor,distractors,48,1,10.13,,17.0,0.67,0.01,policy: done
+learned_std_floor,distractors,49,1,5.5,,17.0,0.71,0.01,policy: done
+learned_std_floor,distractors,50,1,10.32,,17.0,0.75,0.01,policy: done
+learned_std_floor,distractors,51,1,8.11,,17.0,0.72,0.01,policy: done
+learned_std_floor,distractors,52,1,10.16,,17.0,0.73,0.0,policy: done
+learned_std_floor,distractors,53,1,9.05,,17.0,0.73,0.01,policy: done
+learned_std_floor,distractors,54,1,6.49,,17.0,0.72,0.0,policy: done
+learned_std_floor,distractors,55,1,6.5,,17.0,0.93,0.01,policy: done
+learned_std_floor,distractors,56,1,6.19,,17.0,0.88,0.01,policy: done
+learned_std_floor,distractors,57,1,6.65,,17.0,0.84,0.01,policy: done
+learned_std_floor,distractors,58,1,5.35,,17.0,0.9,0.0,policy: done
+learned_std_floor,distractors,59,1,9.9,,17.0,0.81,0.0,policy: done
+learned_std_floor,distractors,60,0,25.12,placed off target,17.0,0.95,0.0,policy: done
+learned_std_floor,distractors,61,1,6.7,,17.0,0.75,0.0,policy: done
+learned_std_floor,distractors,62,1,9.38,,17.0,0.81,0.0,policy: done
+learned_std_floor,distractors,63,1,7.66,,17.0,0.77,0.01,policy: done
+learned_std_floor,distractors,64,1,6.64,,17.0,0.8,0.01,policy: done
+learned_std_floor,distractors,65,1,7.81,,17.0,0.85,0.0,policy: done
+learned_std_floor,distractors,66,1,7.01,,17.0,0.78,0.0,policy: done
+learned_std_floor,distractors,67,1,7.43,,17.0,0.78,0.01,policy: done
+learned_std_floor,distractors,68,1,7.15,,17.0,0.8,0.01,policy: done
+learned_std_floor,distractors,69,1,5.45,,17.0,0.76,0.0,policy: done
+learned_std_floor,distractors,70,1,9.21,,17.0,0.8,0.0,policy: done
+learned_std_floor,distractors,71,1,7.5,,17.0,0.78,0.01,policy: done
+learned_std_floor,distractors,72,1,7.34,,17.0,0.9,0.01,policy: done
+learned_std_floor,distractors,73,1,1.46,,17.0,0.74,0.01,policy: done
+learned_std_floor,distractors,74,1,5.36,,17.0,0.7,0.0,policy: done
+learned_std_floor,distractors,75,1,6.13,,17.0,0.68,0.01,policy: done
+learned_std_floor,distractors,76,0,1563.77,tipped over,17.0,0.94,6001.11,policy: done
+learned_std_floor,distractors,77,1,10.82,,17.0,0.91,0.01,policy: done
+learned_std_floor,distractors,78,1,9.43,,17.0,1.06,0.01,policy: done
+learned_std_floor,distractors,79,1,7.38,,17.0,0.98,0.0,policy: done
+learned_std_floor,distractors,80,1,7.3,,17.0,0.8,0.0,policy: done
+learned_std_floor,distractors,81,1,6.62,,17.0,0.7,0.01,policy: done
+learned_std_floor,distractors,82,1,6.12,,17.0,0.7,0.01,policy: done
+learned_std_floor,distractors,83,1,10.94,,17.0,0.7,0.0,policy: done
+learned_std_floor,distractors,84,1,8.24,,17.0,1.0,0.0,policy: done
+learned_std_floor,distractors,85,1,6.81,,17.0,1.09,0.01,policy: done
+learned_std_floor,distractors,86,1,8.64,,17.0,0.99,0.0,policy: done
+learned_std_floor,distractors,87,1,8.01,,17.0,0.8,0.0,policy: done
+learned_std_floor,distractors,88,1,7.48,,17.0,0.67,0.0,policy: done
+learned_std_floor,distractors,89,1,7.2,,17.0,0.71,0.0,policy: done
+learned_std_floor,distractors,90,1,5.9,,17.0,0.7,0.0,policy: done
+learned_std_floor,distractors,91,1,8.39,,17.0,0.82,0.0,policy: done
+learned_std_floor,distractors,92,1,7.65,,17.0,0.82,0.0,policy: done
+learned_std_floor,distractors,93,1,7.74,,17.0,0.7,0.0,policy: done
+learned_std_floor,distractors,94,1,5.3,,17.0,0.69,0.01,policy: done
+learned_std_floor,distractors,95,1,7.56,,17.0,0.73,0.0,policy: done
+learned_std_floor,distractors,96,1,11.31,,17.0,0.67,0.0,policy: done
+learned_std_floor,distractors,97,1,6.82,,17.0,0.76,0.0,policy: done
+learned_std_floor,distractors,98,1,10.26,,17.0,0.77,0.01,policy: done
+learned_std_floor,distractors,99,1,4.15,,17.0,0.74,0.0,policy: done
+learned_std_floor,new_size,0,0,1382.57,tipped over,17.0,1.41,0,policy: done
+learned_std_floor,new_size,1,0,411.59,not picked,17.0,1.26,0,policy: done
+learned_std_floor,new_size,2,0,311.83,not picked,17.0,1.66,0,policy: done
+learned_std_floor,new_size,3,0,1032.52,tipped over,17.0,1.05,0,policy: done
+learned_std_floor,new_size,4,0,2725.17,tipped over,17.0,1.36,0,policy: done
+learned_std_floor,new_size,5,0,9475.59,tipped over,17.0,1.14,0,policy: done
+learned_std_floor,new_size,6,0,16794.46,tipped over,17.0,1.18,0,policy: done
+learned_std_floor,new_size,7,0,174.94,not picked,17.0,1.08,0,policy: done
+learned_std_floor,new_size,8,0,1126.97,tipped over,17.0,1.21,0,policy: done
+learned_std_floor,new_size,9,0,369.84,not picked,17.0,1.39,0,policy: done
+learned_std_floor,new_size,10,0,4271.17,tipped over,17.0,1.15,0,policy: done
+learned_std_floor,new_size,11,0,507.46,not picked,17.0,1.58,0,policy: done
+learned_std_floor,new_size,12,0,1250.3,tipped over,17.0,1.22,0,policy: done
+learned_std_floor,new_size,13,0,1473.45,tipped over,17.0,1.08,0,policy: done
+learned_std_floor,new_size,14,0,425.62,not picked,17.0,1.19,0,policy: done
+learned_std_floor,new_size,15,0,295.67,not picked,17.0,1.09,0,policy: done
+learned_std_floor,new_size,16,0,2182.51,tipped over,17.0,1.05,0,policy: done
+learned_std_floor,new_size,17,0,367.31,tipped over,17.0,1.19,0,policy: done
+learned_std_floor,new_size,18,0,401.21,tipped over,17.0,1.11,0,policy: done
+learned_std_floor,new_size,19,0,404.79,not picked,17.0,1.39,0,policy: done
+learned_std_floor,new_size,20,0,2252.18,tipped over,17.0,1.4,0,policy: done
+learned_std_floor,new_size,21,0,302.31,not picked,17.0,1.46,0,policy: done
+learned_std_floor,new_size,22,0,461.45,not picked,17.0,1.47,0,policy: done
+learned_std_floor,new_size,23,0,388.28,not picked,17.0,1.15,0,policy: done
+learned_std_floor,new_size,24,0,3528.48,tipped over,17.0,1.35,0,policy: done
+learned_std_floor,new_size,25,0,305.47,tipped over,17.0,1.36,0,policy: done
+learned_std_floor,new_size,26,0,179.64,not picked,17.0,1.49,0,policy: done
+learned_std_floor,new_size,27,0,548.42,tipped over,17.0,1.2,0,policy: done
+learned_std_floor,new_size,28,0,470.32,not picked,17.0,1.15,0,policy: done
+learned_std_floor,new_size,29,0,9506.76,tipped over,17.0,1.28,0,policy: done
+learned_std_floor,new_size,30,0,12243.86,tipped over,17.0,1.16,0,policy: done
+learned_std_floor,new_size,31,0,355.87,not picked,17.0,1.18,0,policy: done
+learned_std_floor,new_size,32,0,172.92,not picked,17.0,1.27,0,policy: done
+learned_std_floor,new_size,33,0,14171.52,tipped over,17.0,1.22,0,policy: done
+learned_std_floor,new_size,34,0,322.19,not picked,17.0,1.22,0,policy: done
+learned_std_floor,new_size,35,0,43911.67,tipped over,17.0,1.12,0,policy: done
+learned_std_floor,new_size,36,0,62948.93,tipped over,17.0,1.14,0,policy: done
+learned_std_floor,new_size,37,0,11483.27,tipped over,17.0,1.19,0,policy: done
+learned_std_floor,new_size,38,0,5439.54,tipped over,17.0,1.29,0,policy: done
+learned_std_floor,new_size,39,0,238.06,not picked,17.0,1.18,0,policy: done
+learned_std_floor,new_size,40,0,527.35,not picked,17.0,1.28,0,policy: done
+learned_std_floor,new_size,41,0,185.71,not picked,17.0,1.23,0,policy: done
+learned_std_floor,new_size,42,0,358.21,not picked,17.0,1.21,0,policy: done
+learned_std_floor,new_size,43,0,856.48,tipped over,17.0,1.17,0,policy: done
+learned_std_floor,new_size,44,0,431.68,not picked,17.0,1.17,0,policy: done
+learned_std_floor,new_size,45,0,528.26,not picked,17.0,1.2,0,policy: done
+learned_std_floor,new_size,46,0,253.01,not picked,17.0,1.24,0,policy: done
+learned_std_floor,new_size,47,0,234.56,not picked,17.0,1.08,0,policy: done
+learned_std_floor,new_size,48,0,346.88,placed off target,17.0,1.18,0,policy: done
+learned_std_floor,new_size,49,0,405.73,not picked,17.0,1.1,0,policy: done
+learned_std_floor,new_size,50,0,302.92,not picked,17.0,1.26,0,policy: done
+learned_std_floor,new_size,51,0,325.88,not picked,17.0,1.13,0,policy: done
+learned_std_floor,new_size,52,0,1942.98,tipped over,17.0,1.14,0,policy: done
+learned_std_floor,new_size,53,0,5675.45,tipped over,17.0,1.26,0,policy: done
+learned_std_floor,new_size,54,0,16865.65,tipped over,17.0,1.16,0,policy: done
+learned_std_floor,new_size,55,0,3912.03,tipped over,17.0,1.18,0,policy: done
+learned_std_floor,new_size,56,0,32430.17,tipped over,17.0,1.21,0,policy: done
+learned_std_floor,new_size,57,0,337.35,not picked,17.0,1.25,0,policy: done
+learned_std_floor,new_size,58,0,5524.67,tipped over,17.0,1.12,0,policy: done
+learned_std_floor,new_size,59,0,513.02,not picked,17.0,1.27,0,policy: done
+learned_std_floor,new_size,60,0,446.44,not picked,17.0,1.24,0,policy: done
+learned_std_floor,new_size,61,0,514.44,tipped over,17.0,1.12,0,policy: done
+learned_std_floor,new_size,62,0,317.66,not picked,17.0,1.2,0,policy: done
+learned_std_floor,new_size,63,0,11338.63,tipped over,17.0,1.13,0,policy: done
+learned_std_floor,new_size,64,0,413.25,not picked,17.0,1.21,0,policy: done
+learned_std_floor,new_size,65,0,11176.8,tipped over,17.0,1.12,0,policy: done
+learned_std_floor,new_size,66,0,316.41,not picked,17.0,1.14,0,policy: done
+learned_std_floor,new_size,67,0,395.02,not picked,17.0,1.22,0,policy: done
+learned_std_floor,new_size,68,0,13963.38,tipped over,17.0,1.07,0,policy: done
+learned_std_floor,new_size,69,0,386.49,not picked,17.0,1.13,0,policy: done
+learned_std_floor,new_size,70,0,11027.23,tipped over,17.0,1.08,0,policy: done
+learned_std_floor,new_size,71,0,328.61,placed off target,17.0,1.1,0,policy: done
+learned_std_floor,new_size,72,0,576.83,tipped over,17.0,1.13,0,policy: done
+learned_std_floor,new_size,73,0,315.19,not picked,17.0,1.2,0,policy: done
+learned_std_floor,new_size,74,0,399.9,not picked,17.0,1.18,0,policy: done
+learned_std_floor,new_size,75,0,1925.06,tipped over,17.0,1.09,0,policy: done
+learned_std_floor,new_size,76,0,339.94,not picked,17.0,1.12,0,policy: done
+learned_std_floor,new_size,77,0,21429.82,tipped over,17.0,1.1,0,policy: done
+learned_std_floor,new_size,78,0,2634.36,tipped over,17.0,1.16,0,policy: done
+learned_std_floor,new_size,79,0,2221.77,tipped over,17.0,1.07,0,policy: done
+learned_std_floor,new_size,80,0,17543.11,tipped over,17.0,1.12,0,policy: done
+learned_std_floor,new_size,81,0,462.76,not picked,17.0,1.1,0,policy: done
+learned_std_floor,new_size,82,0,369.85,not picked,17.0,1.12,0,policy: done
+learned_std_floor,new_size,83,0,21405.58,tipped over,17.0,1.21,0,policy: done
+learned_std_floor,new_size,84,0,45928.63,tipped over,17.0,1.27,0,policy: done
+learned_std_floor,new_size,85,0,5007.59,tipped over,17.0,1.19,0,policy: done
+learned_std_floor,new_size,86,0,402.97,not picked,17.0,1.19,0,policy: done
+learned_std_floor,new_size,87,0,2114.98,tipped over,17.0,1.14,0,policy: done
+learned_std_floor,new_size,88,0,275.39,not picked,17.0,1.16,0,policy: done
+learned_std_floor,new_size,89,0,1318.21,tipped over,17.0,1.12,0,policy: done
+learned_std_floor,new_size,90,0,141.09,not picked,17.0,1.11,0,policy: done
+learned_std_floor,new_size,91,0,3190.44,tipped over,17.0,1.05,0,policy: done
+learned_std_floor,new_size,92,0,459.33,not picked,17.0,1.18,0,policy: done
+learned_std_floor,new_size,93,0,10566.3,tipped over,17.0,1.29,0,policy: done
+learned_std_floor,new_size,94,0,2006.92,tipped over,17.0,1.38,0,policy: done
+learned_std_floor,new_size,95,0,355.3,not picked,17.0,1.52,0,policy: done
+learned_std_floor,new_size,96,0,1152.5,tipped over,17.0,1.26,0,policy: done
+learned_std_floor,new_size,97,0,464.23,not picked,17.0,1.25,0,policy: done
+learned_std_floor,new_size,98,0,468.87,tipped over,17.0,1.2,0,policy: done
+learned_std_floor,new_size,99,0,227.73,not picked,17.0,1.1,0,policy: done
+learned_std_floor,new_color,0,1,7.64,,17.0,0.91,0.01,policy: done
+learned_std_floor,new_color,1,1,7.91,,17.0,0.7,0.0,policy: done
+learned_std_floor,new_color,2,1,8.97,,17.0,0.87,0.0,policy: done
+learned_std_floor,new_color,3,1,11.25,,17.0,0.76,0.0,policy: done
+learned_std_floor,new_color,4,1,6.06,,17.0,0.79,0.0,policy: done
+learned_std_floor,new_color,5,0,18308.15,tipped over,17.0,0.95,10330.81,policy: done
+learned_std_floor,new_color,6,1,9.03,,17.0,0.78,0.0,policy: done
+learned_std_floor,new_color,7,1,9.25,,17.0,0.77,0.0,policy: done
+learned_std_floor,new_color,8,1,8.27,,17.0,0.73,0.01,policy: done
+learned_std_floor,new_color,9,1,7.76,,17.0,0.67,0.01,policy: done
+learned_std_floor,new_color,10,1,9.93,,17.0,0.68,0.0,policy: done
+learned_std_floor,new_color,11,1,10.07,,17.0,0.65,0.0,policy: done
+learned_std_floor,new_color,12,0,207.93,placed off target,17.0,0.66,0.0,policy: done
+learned_std_floor,new_color,13,1,11.81,,17.0,0.64,0.0,policy: done
+learned_std_floor,new_color,14,1,7.2,,17.0,0.67,0.0,policy: done
+learned_std_floor,new_color,15,1,8.69,,17.0,0.68,0.0,policy: done
+learned_std_floor,new_color,16,1,5.89,,17.0,0.78,0.01,policy: done
+learned_std_floor,new_color,17,0,255.67,not picked,17.0,0.65,0.0,policy: done
+learned_std_floor,new_color,18,1,7.39,,17.0,0.67,0.0,policy: done
+learned_std_floor,new_color,19,1,6.37,,17.0,0.65,0.0,policy: done
+learned_std_floor,new_color,20,1,5.75,,17.0,0.65,0.01,policy: done
+learned_std_floor,new_color,21,1,7.87,,17.0,0.77,0.0,policy: done
+learned_std_floor,new_color,22,1,9.05,,17.0,0.71,0.0,policy: done
+learned_std_floor,new_color,23,1,7.76,,17.0,0.69,0.01,policy: done
+learned_std_floor,new_color,24,1,7.38,,17.0,0.66,0.01,policy: done
+learned_std_floor,new_color,25,1,10.67,,17.0,0.71,0.01,policy: done
+learned_std_floor,new_color,26,1,7.05,,17.0,0.67,0.01,policy: done
+learned_std_floor,new_color,27,1,14.76,,17.0,0.66,0.0,policy: done
+learned_std_floor,new_color,28,1,14.02,,17.0,0.68,0.01,policy: done
+learned_std_floor,new_color,29,1,9.1,,17.0,0.75,0.0,policy: done
+learned_std_floor,new_color,30,1,7.55,,17.0,0.8,0.01,policy: done
+learned_std_floor,new_color,31,1,7.99,,17.0,0.72,0.0,policy: done
+learned_std_floor,new_color,32,1,8.44,,17.0,0.76,0.0,policy: done
+learned_std_floor,new_color,33,1,7.08,,17.0,0.82,0.0,policy: done
+learned_std_floor,new_color,34,1,10.96,,17.0,0.77,0.0,policy: done
+learned_std_floor,new_color,35,1,10.1,,17.0,0.74,0.01,policy: done
+learned_std_floor,new_color,36,1,6.23,,17.0,0.75,0.01,policy: done
+learned_std_floor,new_color,37,1,9.05,,17.0,0.7,0.0,policy: done
+learned_std_floor,new_color,38,1,6.77,,17.0,0.85,0.01,policy: done
+learned_std_floor,new_color,39,1,9.61,,17.0,0.81,0.01,policy: done
+learned_std_floor,new_color,40,1,5.41,,17.0,0.82,0.01,policy: done
+learned_std_floor,new_color,41,1,8.43,,17.0,0.79,0.0,policy: done
+learned_std_floor,new_color,42,1,6.26,,17.0,0.73,0.0,policy: done
+learned_std_floor,new_color,43,1,10.38,,17.0,0.79,0.01,policy: done
+learned_std_floor,new_color,44,1,7.86,,17.0,0.78,0.0,policy: done
+learned_std_floor,new_color,45,0,1290.52,tipped over,17.0,1.15,1170.0,policy: done
+learned_std_floor,new_color,46,1,12.88,,17.0,0.72,0.0,policy: done
+learned_std_floor,new_color,47,1,7.31,,17.0,0.74,0.0,policy: done
+learned_std_floor,new_color,48,1,6.98,,17.0,0.89,0.01,policy: done
+learned_std_floor,new_color,49,1,3.07,,17.0,0.83,0.0,policy: done
+learned_std_floor,new_color,50,1,8.85,,17.0,0.85,0.0,policy: done
+learned_std_floor,new_color,51,1,8.58,,17.0,0.66,0.01,policy: done
+learned_std_floor,new_color,52,1,6.22,,17.0,0.73,0.01,policy: done
+learned_std_floor,new_color,53,1,19.64,,17.0,0.66,0.01,policy: done
+learned_std_floor,new_color,54,1,8.65,,17.0,0.83,0.01,policy: done
+learned_std_floor,new_color,55,1,8.42,,17.0,0.83,0.0,policy: done
+learned_std_floor,new_color,56,1,6.45,,17.0,0.87,0.0,policy: done
+learned_std_floor,new_color,57,1,6.34,,17.0,0.78,0.09,policy: done
+learned_std_floor,new_color,58,1,7.01,,17.0,0.82,0.0,policy: done
+learned_std_floor,new_color,59,1,7.3,,17.0,0.76,0.0,policy: done
+learned_std_floor,new_color,60,1,8.95,,17.0,0.7,0.0,policy: done
+learned_std_floor,new_color,61,1,5.79,,17.0,0.79,0.0,policy: done
+learned_std_floor,new_color,62,1,8.18,,17.0,0.79,0.01,policy: done
+learned_std_floor,new_color,63,1,6.01,,17.0,0.76,0.0,policy: done
+learned_std_floor,new_color,64,1,14.28,,17.0,0.76,0.01,policy: done
+learned_std_floor,new_color,65,1,8.49,,17.0,0.68,0.0,policy: done
+learned_std_floor,new_color,66,0,920.92,tipped over,17.0,0.89,3196.16,policy: done
+learned_std_floor,new_color,67,1,9.21,,17.0,0.71,0.0,policy: done
+learned_std_floor,new_color,68,1,9.55,,17.0,0.8,0.0,policy: done
+learned_std_floor,new_color,69,1,10.48,,17.0,0.73,0.01,policy: done
+learned_std_floor,new_color,70,1,13.99,,17.0,0.73,0.0,policy: done
+learned_std_floor,new_color,71,1,5.61,,17.0,0.67,0.0,policy: done
+learned_std_floor,new_color,72,1,5.35,,17.0,0.66,0.0,policy: done
+learned_std_floor,new_color,73,1,6.77,,17.0,0.67,0.0,policy: done
+learned_std_floor,new_color,74,1,8.57,,17.0,0.75,0.01,policy: done
+learned_std_floor,new_color,75,1,7.35,,17.0,0.69,0.01,policy: done
+learned_std_floor,new_color,76,1,13.73,,17.0,0.75,0.0,policy: done
+learned_std_floor,new_color,77,1,7.92,,17.0,0.81,0.0,policy: done
+learned_std_floor,new_color,78,1,4.92,,17.0,0.81,0.0,policy: done
+learned_std_floor,new_color,79,1,7.94,,17.0,0.81,0.0,policy: done
+learned_std_floor,new_color,80,1,11.44,,17.0,0.74,0.0,policy: done
+learned_std_floor,new_color,81,1,10.89,,17.0,0.68,0.0,policy: done
+learned_std_floor,new_color,82,1,8.53,,17.0,0.71,0.01,policy: done
+learned_std_floor,new_color,83,1,6.72,,17.0,0.78,0.01,policy: done
+learned_std_floor,new_color,84,1,6.91,,17.0,0.75,0.01,policy: done
+learned_std_floor,new_color,85,1,10.84,,17.0,0.72,0.01,policy: done
+learned_std_floor,new_color,86,1,7.46,,17.0,0.74,0.0,policy: done
+learned_std_floor,new_color,87,1,6.33,,17.0,0.82,0.01,policy: done
+learned_std_floor,new_color,88,1,11.91,,17.0,0.69,0.01,policy: done
+learned_std_floor,new_color,89,1,11.56,,17.0,0.64,0.0,policy: done
+learned_std_floor,new_color,90,1,5.7,,17.0,0.7,0.0,policy: done
+learned_std_floor,new_color,91,1,8.23,,17.0,0.68,0.0,policy: done
+learned_std_floor,new_color,92,1,9.1,,17.0,0.78,0.0,policy: done
+learned_std_floor,new_color,93,1,11.82,,17.0,0.73,0.0,policy: done
+learned_std_floor,new_color,94,1,10.43,,17.0,0.77,0.0,policy: done
+learned_std_floor,new_color,95,1,6.79,,17.0,0.78,0.01,policy: done
+learned_std_floor,new_color,96,1,16.67,,17.0,0.75,0.0,policy: done
+learned_std_floor,new_color,97,1,8.26,,17.0,0.77,0.0,policy: done
+learned_std_floor,new_color,98,1,7.71,,17.0,0.69,0.0,policy: done
+learned_std_floor,new_color,99,1,11.84,,17.0,0.69,0.0,policy: done

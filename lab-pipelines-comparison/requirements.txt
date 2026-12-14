@@ -1,0 +1,8 @@
+mujoco>=3.2
+numpy
+pandas
+imageio
+matplotlib
+torch
+# only for the OWLv2 detector
+transformers>=4.40

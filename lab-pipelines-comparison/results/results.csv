@@ -1,0 +1,801 @@
+pipeline,condition,episode,success,place_err_mm,failure,sim_time_s,wall_time_s,distractor_moved_mm,log
+learned,nominal,0,1,6.22,,17.0,0.96,0,policy: done
+learned,nominal,1,1,11.96,,17.0,0.64,0,policy: done
+learned,nominal,2,1,6.74,,17.0,0.62,0,policy: done
+learned,nominal,3,1,7.68,,17.0,0.97,0,policy: done
+learned,nominal,4,1,9.76,,17.0,0.89,0,policy: done
+learned,nominal,5,0,103.05,tipped over,17.0,0.95,0,policy: done
+learned,nominal,6,1,9.69,,17.0,0.98,0,policy: done
+learned,nominal,7,1,2.18,,17.0,0.81,0,policy: done
+learned,nominal,8,1,7.55,,17.0,0.85,0,policy: done
+learned,nominal,9,1,5.55,,17.0,0.89,0,policy: done
+learned,nominal,10,0,3420.63,tipped over,17.0,1.09,0,policy: done
+learned,nominal,11,1,9.42,,17.0,0.9,0,policy: done
+learned,nominal,12,1,5.73,,17.0,0.93,0,policy: done
+learned,nominal,13,1,6.23,,17.0,0.66,0,policy: done
+learned,nominal,14,1,8.47,,17.0,0.64,0,policy: done
+learned,nominal,15,1,8.33,,17.0,0.69,0,policy: done
+learned,nominal,16,1,7.07,,17.0,0.69,0,policy: done
+learned,nominal,17,1,9.47,,17.0,0.68,0,policy: done
+learned,nominal,18,1,5.56,,17.0,0.68,0,policy: done
+learned,nominal,19,1,10.79,,17.0,0.67,0,policy: done
+learned,nominal,20,0,591.09,placed off target,17.0,0.78,0,policy: done
+learned,nominal,21,1,7.48,,17.0,0.68,0,policy: done
+learned,nominal,22,1,7.11,,17.0,0.69,0,policy: done
+learned,nominal,23,1,7.7,,17.0,0.63,0,policy: done
+learned,nominal,24,1,5.44,,17.0,0.72,0,policy: done
+learned,nominal,25,1,16.53,,17.0,0.66,0,policy: done
+learned,nominal,26,0,1857.15,tipped over,17.0,1.22,0,policy: done
+learned,nominal,27,1,7.79,,17.0,0.94,0,policy: done
+learned,nominal,28,1,8.11,,17.0,0.86,0,policy: done
+learned,nominal,29,1,10.99,,17.0,0.92,0,policy: done
+learned,nominal,30,1,7.09,,17.0,0.91,0,policy: done
+learned,nominal,31,1,17.96,,17.0,0.95,0,policy: done
+learned,nominal,32,1,8.97,,17.0,0.91,0,policy: done
+learned,nominal,33,1,13.78,,17.0,0.57,0,policy: done
+learned,nominal,34,1,6.0,,17.0,0.75,0,policy: done
+learned,nominal,35,1,9.81,,17.0,0.86,0,policy: done
+learned,nominal,36,1,6.69,,17.0,0.64,0,policy: done
+learned,nominal,37,1,10.44,,17.0,0.61,0,policy: done
+learned,nominal,38,1,7.06,,17.0,0.58,0,policy: done
+learned,nominal,39,1,6.61,,17.0,0.59,0,policy: done
+learned,nominal,40,1,5.52,,17.0,0.65,0,policy: done
+learned,nominal,41,1,6.78,,17.0,0.76,0,policy: done
+learned,nominal,42,1,8.44,,17.0,0.9,0,policy: done
+learned,nominal,43,1,12.87,,17.0,0.64,0,policy: done
+learned,nominal,44,1,12.59,,17.0,0.59,0,policy: done
+learned,nominal,45,1,8.37,,17.0,0.7,0,policy: done
+learned,nominal,46,1,5.51,,17.0,0.71,0,policy: done
+learned,nominal,47,1,7.28,,17.0,0.7,0,policy: done
+learned,nominal,48,1,7.51,,17.0,0.68,0,policy: done
+learned,nominal,49,1,6.74,,17.0,0.61,0,policy: done
+learned,nominal,50,1,6.79,,17.0,0.63,0,policy: done
+learned,nominal,51,1,11.03,,17.0,0.71,0,policy: done
+learned,nominal,52,1,11.43,,17.0,0.64,0,policy: done
+learned,nominal,53,1,7.61,,17.0,0.63,0,policy: done
+learned,nominal,54,1,3.93,,17.0,0.66,0,policy: done
+learned,nominal,55,1,7.58,,17.0,0.71,0,policy: done
+learned,nominal,56,1,5.73,,17.0,0.72,0,policy: done
+learned,nominal,57,1,4.79,,17.0,0.64,0,policy: done
+learned,nominal,58,1,7.6,,17.0,0.62,0,policy: done
+learned,nominal,59,1,13.23,,17.0,0.66,0,policy: done
+learned,nominal,60,1,7.89,,17.0,0.82,0,policy: done
+learned,nominal,61,1,9.63,,17.0,0.82,0,policy: done
+learned,nominal,62,1,6.46,,17.0,0.64,0,policy: done
+learned,nominal,63,1,9.65,,17.0,0.67,0,policy: done
+learned,nominal,64,1,8.04,,17.0,0.67,0,policy: done
+learned,nominal,65,1,10.36,,17.0,0.61,0,policy: done
+learned,nominal,66,1,7.3,,17.0,0.67,0,policy: done
+learned,nominal,67,1,7.39,,17.0,0.62,0,policy: done
+learned,nominal,68,1,7.35,,17.0,0.65,0,policy: done
+learned,nominal,69,1,8.72,,17.0,0.6,0,policy: done
+learned,nominal,70,1,7.92,,17.0,0.9,0,policy: done
+learned,nominal,71,1,6.18,,17.0,0.68,0,policy: done
+learned,nominal,72,1,7.01,,17.0,0.68,0,policy: done
+learned,nominal,73,1,7.74,,17.0,0.68,0,policy: done
+learned,nominal,74,0,421.43,placed off target,17.0,0.66,0,policy: done
+learned,nominal,75,1,14.51,,17.0,0.69,0,policy: done
+learned,nominal,76,1,8.28,,17.0,0.69,0,policy: done
+learned,nominal,77,1,8.62,,17.0,0.64,0,policy: done
+learned,nominal,78,1,6.39,,17.0,0.64,0,policy: done
+learned,nominal,79,1,7.45,,17.0,0.74,0,policy: done
+learned,nominal,80,1,5.83,,17.0,0.78,0,policy: done
+learned,nominal,81,1,10.21,,17.0,0.79,0,policy: done
+learned,nominal,82,1,5.73,,17.0,0.72,0,policy: done
+learned,nominal,83,1,8.56,,17.0,0.56,0,policy: done
+learned,nominal,84,1,12.44,,17.0,0.71,0,policy: done
+learned,nominal,85,1,5.49,,17.0,0.63,0,policy: done
+learned,nominal,86,1,12.01,,17.0,0.69,0,policy: done
+learned,nominal,87,1,6.99,,17.0,0.67,0,policy: done
+learned,nominal,88,1,7.26,,17.0,0.65,0,policy: done
+learned,nominal,89,1,9.44,,17.0,0.71,0,policy: done
+learned,nominal,90,1,14.04,,17.0,0.74,0,policy: done
+learned,nominal,91,1,8.86,,17.0,0.66,0,policy: done
+learned,nominal,92,1,5.01,,17.0,0.64,0,policy: done
+learned,nominal,93,1,6.57,,17.0,0.64,0,policy: done
+learned,nominal,94,1,10.83,,17.0,0.72,0,policy: done
+learned,nominal,95,1,5.51,,17.0,0.69,0,policy: done
+learned,nominal,96,1,4.71,,17.0,0.71,0,policy: done
+learned,nominal,97,1,5.76,,17.0,0.72,0,policy: done
+learned,nominal,98,1,5.77,,17.0,0.65,0,policy: done
+learned,nominal,99,1,6.35,,17.0,0.67,0,policy: done
+detector_oracle,nominal,0,1,5.51,,12.6,0.28,0,"detect: box [259, 218, 301, 258] score 1.00 | motion: ok"
+detector_oracle,nominal,1,1,5.72,,12.6,0.33,0,"detect: box [217, 191, 263, 231] score 1.00 | motion: ok"
+detector_oracle,nominal,2,1,5.23,,12.6,0.38,0,"detect: box [294, 202, 334, 241] score 1.00 | motion: ok"
+detector_oracle,nominal,3,1,6.37,,12.6,0.35,0,"detect: box [195, 194, 242, 235] score 1.00 | motion: ok"
+detector_oracle,nominal,4,1,5.32,,12.6,0.35,0,"detect: box [284, 174, 324, 216] score 1.00 | motion: ok"
+detector_oracle,nominal,5,1,5.43,,12.6,0.32,0,"detect: box [278, 258, 318, 299] score 1.00 | motion: ok"
+detector_oracle,nominal,6,1,6.36,,12.6,0.3,0,"detect: box [199, 267, 246, 309] score 1.00 | motion: ok"
+detector_oracle,nominal,7,1,6.17,,12.6,0.35,0,"detect: box [334, 176, 375, 218] score 1.00 | motion: ok"
+detector_oracle,nominal,8,1,5.36,,12.6,0.36,0,"detect: box [253, 210, 295, 249] score 1.00 | motion: ok"
+detector_oracle,nominal,9,1,5.96,,12.6,0.39,0,"detect: box [231, 217, 275, 257] score 1.00 | motion: ok"
+detector_oracle,nominal,10,1,5.18,,12.6,0.39,0,"detect: box [336, 268, 377, 311] score 1.00 | motion: ok"
+detector_oracle,nominal,11,1,6.46,,12.6,0.32,0,"detect: box [168, 220, 219, 260] score 1.00 | motion: ok"
+detector_oracle,nominal,12,1,5.24,,12.6,0.32,0,"detect: box [305, 272, 345, 316] score 1.00 | motion: ok"
+detector_oracle,nominal,13,1,6.09,,12.6,0.29,0,"detect: box [229, 228, 274, 268] score 1.00 | motion: ok"
+detector_oracle,nominal,14,1,6.57,,12.6,0.29,0,"detect: box [168, 268, 218, 311] score 1.00 | motion: ok"
+detector_oracle,nominal,15,1,5.12,,12.6,0.28,0,"detect: box [282, 222, 322, 262] score 1.00 | motion: ok"
+detector_oracle,nominal,16,1,5.26,,12.6,0.32,0,"detect: box [265, 270, 306, 313] score 1.00 | motion: ok"
+detector_oracle,nominal,17,1,5.28,,12.6,0.29,0,"detect: box [289, 206, 329, 246] score 1.00 | motion: ok"
+detector_oracle,nominal,18,1,5.16,,12.6,0.28,0,"detect: box [281, 228, 321, 268] score 1.00 | motion: ok"
+detector_oracle,nominal,19,1,5.46,,12.6,0.32,0,"detect: box [238, 197, 282, 237] score 1.00 | motion: ok"
+detector_oracle,nominal,20,1,6.92,,12.6,0.35,0,"detect: box [146, 271, 198, 314] score 1.00 | motion: ok"
+detector_oracle,nominal,21,1,5.29,,12.6,0.3,0,"detect: box [288, 263, 328, 306] score 1.00 | motion: ok"
+detector_oracle,nominal,22,1,5.82,,12.6,0.29,0,"detect: box [195, 190, 242, 231] score 1.00 | motion: ok"
+detector_oracle,nominal,23,1,6.12,,12.6,0.28,0,"detect: box [195, 198, 243, 238] score 1.00 | motion: ok"
+detector_oracle,nominal,24,1,7.08,,12.6,0.35,0,"detect: box [228, 281, 273, 325] score 1.00 | motion: ok"
+detector_oracle,nominal,25,1,6.65,,12.6,0.31,0,"detect: box [144, 204, 196, 243] score 1.00 | motion: ok"
+detector_oracle,nominal,26,1,5.46,,12.6,0.28,0,"detect: box [332, 163, 373, 206] score 1.00 | motion: ok"
+detector_oracle,nominal,27,1,5.14,,12.6,0.29,0,"detect: box [335, 250, 377, 291] score 1.00 | motion: ok"
+detector_oracle,nominal,28,1,6.14,,12.6,0.32,0,"detect: box [180, 253, 229, 294] score 1.00 | motion: ok"
+detector_oracle,nominal,29,1,5.63,,12.6,0.34,0,"detect: box [145, 277, 198, 321] score 1.00 | motion: ok"
+detector_oracle,nominal,30,1,5.18,,12.6,0.3,0,"detect: box [284, 251, 324, 292] score 1.00 | motion: ok"
+detector_oracle,nominal,31,1,6.53,,12.6,0.27,0,"detect: box [256, 283, 298, 327] score 1.00 | motion: ok"
+detector_oracle,nominal,32,1,6.33,,12.6,0.27,0,"detect: box [337, 155, 378, 199] score 1.00 | motion: ok"
+detector_oracle,nominal,33,1,6.96,,12.6,0.29,0,"detect: box [201, 269, 248, 312] score 1.00 | motion: ok"
+detector_oracle,nominal,34,1,5.6,,12.6,0.3,0,"detect: box [242, 210, 285, 250] score 1.00 | motion: ok"
+detector_oracle,nominal,35,1,5.46,,12.6,0.28,0,"detect: box [249, 280, 292, 324] score 1.00 | motion: ok"
+detector_oracle,nominal,36,1,5.98,,12.6,0.27,0,"detect: box [245, 274, 288, 317] score 1.00 | motion: ok"
+detector_oracle,nominal,37,1,5.6,,12.6,0.27,0,"detect: box [322, 220, 362, 259] score 1.00 | motion: ok"
+detector_oracle,nominal,38,1,5.65,,12.6,0.27,0,"detect: box [191, 170, 240, 212] score 1.00 | motion: ok"
+detector_oracle,nominal,39,1,4.79,,12.6,0.3,0,"detect: box [318, 280, 358, 324] score 1.00 | motion: ok"
+detector_oracle,nominal,40,1,5.7,,12.6,0.32,0,"detect: box [150, 240, 202, 280] score 1.00 | motion: ok"
+detector_oracle,nominal,41,1,5.14,,12.6,0.32,0,"detect: box [326, 207, 366, 246] score 1.00 | motion: ok"
+detector_oracle,nominal,42,1,6.29,,12.6,0.31,0,"detect: box [247, 198, 290, 238] score 1.00 | motion: ok"
+detector_oracle,nominal,43,1,5.85,,12.6,0.32,0,"detect: box [231, 182, 275, 223] score 1.00 | motion: ok"
+detector_oracle,nominal,44,1,5.66,,12.6,0.37,0,"detect: box [206, 205, 253, 245] score 1.00 | motion: ok"
+detector_oracle,nominal,45,1,7.16,,12.6,0.36,0,"detect: box [154, 194, 206, 234] score 1.00 | motion: ok"
+detector_oracle,nominal,46,1,5.3,,12.6,0.36,0,"detect: box [332, 219, 373, 259] score 1.00 | motion: ok"
+detector_oracle,nominal,47,1,5.86,,12.6,0.34,0,"detect: box [331, 206, 372, 246] score 1.00 | motion: ok"
+detector_oracle,nominal,48,1,5.6,,12.6,0.29,0,"detect: box [340, 211, 382, 251] score 1.00 | motion: ok"
+detector_oracle,nominal,49,1,6.43,,12.6,0.31,0,"detect: box [220, 215, 266, 254] score 1.00 | motion: ok"
+detector_oracle,nominal,50,1,5.4,,12.6,0.27,0,"detect: box [261, 246, 303, 286] score 1.00 | motion: ok"
+detector_oracle,nominal,51,1,5.55,,12.6,0.27,0,"detect: box [278, 259, 318, 301] score 1.00 | motion: ok"
+detector_oracle,nominal,52,1,5.45,,12.6,0.28,0,"detect: box [262, 217, 303, 257] score 1.00 | motion: ok"
+detector_oracle,nominal,53,1,5.91,,12.6,0.27,0,"detect: box [167, 231, 218, 271] score 1.00 | motion: ok"
+detector_oracle,nominal,54,1,5.44,,12.6,0.29,0,"detect: box [331, 197, 372, 237] score 1.00 | motion: ok"
+detector_oracle,nominal,55,1,4.86,,12.6,0.28,0,"detect: box [307, 255, 347, 297] score 1.00 | motion: ok"
+detector_oracle,nominal,56,1,5.12,,12.6,0.3,0,"detect: box [296, 236, 336, 276] score 1.00 | motion: ok"
+detector_oracle,nominal,57,1,5.18,,12.6,0.27,0,"detect: box [268, 245, 309, 286] score 1.00 | motion: ok"
+detector_oracle,nominal,58,1,5.11,,12.6,0.28,0,"detect: box [332, 255, 373, 296] score 1.00 | motion: ok"
+detector_oracle,nominal,59,1,7.31,,12.6,0.26,0,"detect: box [145, 253, 198, 294] score 1.00 | motion: ok"
+detector_oracle,nominal,60,1,6.37,,12.6,0.27,0,"detect: box [188, 229, 237, 268] score 1.00 | motion: ok"
+detector_oracle,nominal,61,1,5.44,,12.6,0.27,0,"detect: box [276, 212, 316, 251] score 1.00 | motion: ok"
+detector_oracle,nominal,62,1,6.23,,12.6,0.28,0,"detect: box [230, 173, 275, 215] score 1.00 | motion: ok"
+detector_oracle,nominal,63,1,4.92,,12.6,0.28,0,"detect: box [322, 256, 362, 298] score 1.00 | motion: ok"
+detector_oracle,nominal,64,1,6.02,,12.6,0.28,0,"detect: box [224, 156, 269, 200] score 1.00 | motion: ok"
+detector_oracle,nominal,65,1,5.04,,12.6,0.29,0,"detect: box [320, 261, 360, 303] score 1.00 | motion: ok"
+detector_oracle,nominal,66,1,6.34,,12.6,0.29,0,"detect: box [247, 252, 290, 293] score 1.00 | motion: ok"
+detector_oracle,nominal,67,1,5.44,,12.6,0.27,0,"detect: box [216, 204, 261, 243] score 1.00 | motion: ok"
+detector_oracle,nominal,68,1,5.79,,12.6,0.26,0,"detect: box [256, 174, 298, 217] score 1.00 | motion: ok"
+detector_oracle,nominal,69,1,5.31,,12.6,0.28,0,"detect: box [246, 158, 289, 202] score 1.00 | motion: ok"
+detector_oracle,nominal,70,1,7.5,,12.6,0.26,0,"detect: box [143, 269, 195, 312] score 1.00 | motion: ok"
+detector_oracle,nominal,71,1,5.47,,12.6,0.27,0,"detect: box [206, 227, 253, 267] score 1.00 | motion: ok"
+detector_oracle,nominal,72,1,5.39,,12.6,0.27,0,"detect: box [186, 248, 235, 288] score 1.00 | motion: ok"
+detector_oracle,nominal,73,1,5.86,,12.6,0.28,0,"detect: box [281, 168, 320, 211] score 1.00 | motion: ok"
+detector_oracle,nominal,74,1,6.27,,12.6,0.28,0,"detect: box [176, 182, 226, 223] score 1.00 | motion: ok"
+detector_oracle,nominal,75,1,6.84,,12.6,0.33,0,"detect: box [167, 246, 217, 287] score 1.00 | motion: ok"
+detector_oracle,nominal,76,1,5.4,,12.6,0.29,0,"detect: box [226, 198, 271, 238] score 1.00 | motion: ok"
+detector_oracle,nominal,77,1,5.42,,12.6,0.28,0,"detect: box [328, 230, 369, 270] score 1.00 | motion: ok"
+detector_oracle,nominal,78,1,6.98,,12.6,0.3,0,"detect: box [194, 206, 242, 246] score 1.00 | motion: ok"
+detector_oracle,nominal,79,1,5.72,,12.6,0.29,0,"detect: box [203, 258, 250, 300] score 1.00 | motion: ok"
+detector_oracle,nominal,80,1,5.04,,12.6,0.26,0,"detect: box [272, 255, 312, 296] score 1.00 | motion: ok"
+detector_oracle,nominal,81,1,5.29,,12.6,0.33,0,"detect: box [178, 173, 228, 215] score 1.00 | motion: ok"
+detector_oracle,nominal,82,1,5.96,,12.6,0.29,0,"detect: box [233, 210, 277, 249] score 1.00 | motion: ok"
+detector_oracle,nominal,83,1,7.27,,12.6,0.27,0,"detect: box [213, 233, 259, 273] score 1.00 | motion: ok"
+detector_oracle,nominal,84,1,5.68,,12.6,0.27,0,"detect: box [164, 279, 214, 323] score 1.00 | motion: ok"
+detector_oracle,nominal,85,1,5.52,,12.6,0.27,0,"detect: box [213, 226, 259, 266] score 1.00 | motion: ok"
+detector_oracle,nominal,86,1,5.35,,12.6,0.32,0,"detect: box [223, 217, 269, 257] score 1.00 | motion: ok"
+detector_oracle,nominal,87,1,5.46,,12.6,0.27,0,"detect: box [276, 259, 316, 300] score 1.00 | motion: ok"
+detector_oracle,nominal,88,1,5.21,,12.6,0.29,0,"detect: box [264, 204, 305, 244] score 1.00 | motion: ok"
+detector_oracle,nominal,89,1,5.77,,12.6,0.28,0,"detect: box [168, 196, 218, 236] score 1.00 | motion: ok"
+detector_oracle,nominal,90,1,5.32,,12.6,0.28,0,"detect: box [340, 252, 382, 293] score 1.00 | motion: ok"
+detector_oracle,nominal,91,1,5.29,,12.6,0.26,0,"detect: box [326, 246, 366, 287] score 1.00 | motion: ok"
+detector_oracle,nominal,92,1,5.98,,12.6,0.29,0,"detect: box [158, 279, 210, 323] score 1.00 | motion: ok"
+detector_oracle,nominal,93,1,5.84,,12.6,0.34,0,"detect: box [219, 170, 264, 213] score 1.00 | motion: ok"
+detector_oracle,nominal,94,1,5.31,,12.6,0.38,0,"detect: box [299, 267, 339, 309] score 1.00 | motion: ok"
+detector_oracle,nominal,95,1,5.63,,12.6,0.33,0,"detect: box [228, 198, 273, 238] score 1.00 | motion: ok"
+detector_oracle,nominal,96,1,5.86,,12.6,0.34,0,"detect: box [338, 228, 379, 267] score 1.00 | motion: ok"
+detector_oracle,nominal,97,1,6.98,,12.6,0.29,0,"detect: box [209, 217, 256, 256] score 1.00 | motion: ok"
+detector_oracle,nominal,98,1,5.29,,12.6,0.35,0,"detect: box [333, 217, 375, 256] score 1.00 | motion: ok"
+detector_oracle,nominal,99,1,5.88,,12.6,0.35,0,"detect: box [328, 202, 369, 242] score 1.00 | motion: ok"
+learned,distractors,0,1,4.91,,17.0,1.36,0.01,policy: done
+learned,distractors,1,1,10.8,,17.0,1.25,0.01,policy: done
+learned,distractors,2,1,5.79,,17.0,1.26,0.0,policy: done
+learned,distractors,3,1,8.87,,17.0,1.23,0.02,policy: done
+learned,distractors,4,1,8.2,,17.0,0.75,0.01,policy: done
+learned,distractors,5,1,5.33,,17.0,0.71,0.01,policy: done
+learned,distractors,6,1,7.46,,17.0,1.15,0.0,policy: done
+learned,distractors,7,1,8.68,,17.0,0.86,0.01,policy: done
+learned,distractors,8,1,6.4,,17.0,0.76,0.01,policy: done
+learned,distractors,9,0,775.17,tipped over,17.0,0.95,12809.8,policy: done
+learned,distractors,10,1,10.01,,17.0,0.66,0.0,policy: done
+learned,distractors,11,1,10.08,,17.0,0.75,0.0,policy: done
+learned,distractors,12,1,5.33,,17.0,0.8,0.0,policy: done
+learned,distractors,13,1,5.85,,17.0,0.83,0.01,policy: done
+learned,distractors,14,1,7.03,,17.0,0.89,0.01,policy: done
+learned,distractors,15,1,11.55,,17.0,0.85,0.0,policy: done
+learned,distractors,16,1,7.74,,17.0,1.0,0.01,policy: done
+learned,distractors,17,1,7.94,,17.0,0.81,0.0,policy: done
+learned,distractors,18,1,8.94,,17.0,0.79,0.01,policy: done
+learned,distractors,19,1,5.72,,17.0,0.78,0.01,policy: done
+learned,distractors,20,1,11.09,,17.0,0.82,0.01,policy: done
+learned,distractors,21,1,8.44,,17.0,0.8,0.0,policy: done
+learned,distractors,22,1,8.08,,17.0,0.82,0.0,policy: done
+learned,distractors,23,1,8.03,,17.0,0.84,0.0,policy: done
+learned,distractors,24,1,7.19,,17.0,0.83,0.0,policy: done
+learned,distractors,25,1,10.41,,17.0,0.84,0.0,policy: done
+learned,distractors,26,0,1368.18,tipped over,17.0,1.26,5575.0,policy: done
+learned,distractors,27,1,13.55,,17.0,0.96,0.0,policy: done
+learned,distractors,28,0,1982.63,tipped over,17.0,1.43,828.22,policy: done
+learned,distractors,29,0,1461.99,tipped over,17.0,0.97,0.0,policy: done
+learned,distractors,30,1,6.36,,17.0,0.81,0.0,policy: done
+learned,distractors,31,1,9.09,,17.0,0.76,0.0,policy: done
+learned,distractors,32,1,6.11,,17.0,0.81,0.0,policy: done
+learned,distractors,33,1,13.0,,17.0,0.82,0.0,policy: done
+learned,distractors,34,1,11.31,,17.0,0.88,0.0,policy: done
+learned,distractors,35,1,8.87,,17.0,0.75,0.0,policy: done
+learned,distractors,36,1,8.73,,17.0,0.76,0.0,policy: done
+learned,distractors,37,1,7.67,,17.0,0.68,0.0,policy: done
+learned,distractors,38,1,7.55,,17.0,0.72,0.0,policy: done
+learned,distractors,39,1,17.21,,17.0,0.74,0.0,policy: done
+learned,distractors,40,1,8.96,,17.0,0.78,0.0,policy: done
+learned,distractors,41,1,6.73,,17.0,0.8,0.01,policy: done
+learned,distractors,42,1,9.13,,17.0,0.73,0.0,policy: done
+learned,distractors,43,1,7.68,,17.0,1.08,0.01,policy: done
+learned,distractors,44,1,5.89,,17.0,0.82,0.01,policy: done
+learned,distractors,45,0,588.07,placed off target,17.0,1.07,0.01,policy: done
+learned,distractors,46,1,7.41,,17.0,0.82,0.01,policy: done
+learned,distractors,47,1,9.78,,17.0,0.72,0.0,policy: done
+learned,distractors,48,1,9.1,,17.0,0.82,0.01,policy: done
+learned,distractors,49,1,4.79,,17.0,0.78,0.01,policy: done
+learned,distractors,50,1,8.62,,17.0,0.82,0.0,policy: done
+learned,distractors,51,1,8.4,,17.0,0.84,0.01,policy: done
+learned,distractors,52,1,8.05,,17.0,0.76,0.01,policy: done
+learned,distractors,53,1,12.62,,17.0,0.69,0.01,policy: done
+learned,distractors,54,1,4.86,,17.0,0.79,0.0,policy: done
+learned,distractors,55,1,7.72,,17.0,0.84,0.01,policy: done
+learned,distractors,56,1,8.54,,17.0,0.93,0.01,policy: done
+learned,distractors,57,1,6.67,,17.0,0.7,0.0,policy: done
+learned,distractors,58,1,15.01,,17.0,0.77,0.0,policy: done
+learned,distractors,59,1,12.53,,17.0,0.95,0.0,policy: done
+learned,distractors,60,1,11.54,,17.0,0.73,0.01,policy: done
+learned,distractors,61,1,5.93,,17.0,0.73,0.01,policy: done
+learned,distractors,62,1,9.73,,17.0,0.98,0.0,policy: done
+learned,distractors,63,1,4.72,,17.0,0.78,0.0,policy: done
+learned,distractors,64,1,3.14,,17.0,0.79,0.0,policy: done
+learned,distractors,65,1,10.95,,17.0,0.72,0.0,policy: done
+learned,distractors,66,1,4.03,,17.0,0.71,0.0,policy: done
+learned,distractors,67,1,6.7,,17.0,0.99,0.0,policy: done
+learned,distractors,68,1,12.51,,17.0,1.06,0.0,policy: done
+learned,distractors,69,1,8.31,,17.0,0.95,0.01,policy: done
+learned,distractors,70,0,512.1,knocked a distractor,17.0,0.94,2041.91,policy: done
+learned,distractors,71,1,7.41,,17.0,0.75,0.0,policy: done
+learned,distractors,72,1,8.69,,17.0,0.72,0.01,policy: done
+learned,distractors,73,1,5.83,,17.0,0.66,0.0,policy: done
+learned,distractors,74,1,9.18,,17.0,0.74,0.01,policy: done
+learned,distractors,75,1,5.77,,17.0,0.69,0.01,policy: done
+learned,distractors,76,1,4.47,,17.0,0.76,0.0,policy: done
+learned,distractors,77,1,13.52,,17.0,0.87,0.0,policy: done
+learned,distractors,78,1,5.78,,17.0,0.88,0.01,policy: done
+learned,distractors,79,1,13.5,,17.0,0.73,0.01,policy: done
+learned,distractors,80,1,6.4,,17.0,0.7,0.0,policy: done
+learned,distractors,81,1,9.02,,17.0,0.83,0.01,policy: done
+learned,distractors,82,1,5.6,,17.0,0.81,0.01,policy: done
+learned,distractors,83,1,8.31,,17.0,0.74,0.0,policy: done
+learned,distractors,84,1,7.12,,17.0,1.07,0.01,policy: done
+learned,distractors,85,1,5.54,,17.0,0.85,0.0,policy: done
+learned,distractors,86,1,7.61,,17.0,0.91,0.0,policy: done
+learned,distractors,87,1,4.84,,17.0,0.81,0.0,policy: done
+learned,distractors,88,1,5.47,,17.0,0.79,0.01,policy: done
+learned,distractors,89,1,8.14,,17.0,0.78,0.0,policy: done
+learned,distractors,90,1,14.32,,17.0,0.76,0.0,policy: done
+learned,distractors,91,1,7.4,,17.0,0.97,0.01,policy: done
+learned,distractors,92,1,5.32,,17.0,0.81,0.01,policy: done
+learned,distractors,93,1,7.14,,17.0,1.12,0.01,policy: done
+learned,distractors,94,1,7.32,,17.0,0.82,0.0,policy: done
+learned,distractors,95,1,10.91,,17.0,0.95,0.01,policy: done
+learned,distractors,96,1,6.19,,17.0,0.85,0.0,policy: done
+learned,distractors,97,1,8.01,,17.0,0.73,0.0,policy: done
+learned,distractors,98,1,8.34,,17.0,1.04,0.0,policy: done
+learned,distractors,99,1,6.53,,17.0,0.73,0.0,policy: done
+detector_oracle,distractors,0,1,5.13,,12.6,0.34,0.01,"detect: box [259, 218, 301, 258] score 1.00 | motion: ok"
+detector_oracle,distractors,1,1,5.68,,12.6,0.34,0.0,"detect: box [217, 191, 263, 231] score 1.00 | motion: ok"
+detector_oracle,distractors,2,1,5.21,,12.6,0.33,0.0,"detect: box [294, 202, 334, 241] score 1.00 | motion: ok"
+detector_oracle,distractors,3,1,6.06,,12.6,0.34,0.1,"detect: box [195, 194, 242, 235] score 1.00 | motion: ok"
+detector_oracle,distractors,4,1,5.67,,12.6,0.33,0.01,"detect: box [284, 174, 324, 216] score 1.00 | motion: ok"
+detector_oracle,distractors,5,1,5.59,,12.6,0.33,0.01,"detect: box [278, 258, 318, 299] score 1.00 | motion: ok"
+detector_oracle,distractors,6,1,7.4,,12.6,0.33,0.0,"detect: box [199, 267, 246, 309] score 1.00 | motion: ok"
+detector_oracle,distractors,7,1,6.26,,12.6,0.35,0.0,"detect: box [334, 176, 375, 218] score 1.00 | motion: ok"
+detector_oracle,distractors,8,1,5.38,,12.6,0.42,0.01,"detect: box [253, 210, 295, 249] score 1.00 | motion: ok"
+detector_oracle,distractors,9,1,5.2,,12.6,0.35,0.01,"detect: box [231, 217, 275, 257] score 1.00 | motion: ok"
+detector_oracle,distractors,10,1,4.8,,12.6,0.34,0.09,"detect: box [336, 268, 377, 311] score 1.00 | motion: ok"
+detector_oracle,distractors,11,1,8.47,,12.6,0.33,0.0,"detect: box [168, 220, 219, 260] score 1.00 | motion: ok"
+detector_oracle,distractors,12,1,5.2,,12.6,0.33,0.01,"detect: box [305, 272, 345, 316] score 1.00 | motion: ok"
+detector_oracle,distractors,13,1,5.67,,12.6,0.36,0.01,"detect: box [229, 228, 274, 268] score 1.00 | motion: ok"
+detector_oracle,distractors,14,0,7.58,knocked a distractor,12.6,0.34,649.58,"detect: box [168, 268, 218, 311] score 1.00 | motion: ok"
+detector_oracle,distractors,15,1,5.13,,12.6,0.33,0.01,"detect: box [282, 222, 322, 262] score 1.00 | motion: ok"
+detector_oracle,distractors,16,1,5.76,,12.6,0.32,0.01,"detect: box [265, 270, 306, 313] score 1.00 | motion: ok"
+detector_oracle,distractors,17,1,5.56,,12.6,0.32,0.0,"detect: box [289, 206, 329, 246] score 1.00 | motion: ok"
+detector_oracle,distractors,18,1,5.21,,12.6,0.33,0.0,"detect: box [281, 228, 321, 268] score 1.00 | motion: ok"
+detector_oracle,distractors,19,1,5.57,,12.6,0.35,0.01,"detect: box [238, 197, 282, 237] score 1.00 | motion: ok"
+detector_oracle,distractors,20,1,6.48,,12.6,0.35,0.01,"detect: box [146, 271, 198, 314] score 1.00 | motion: ok"
+detector_oracle,distractors,21,1,5.39,,12.6,0.36,0.0,"detect: box [288, 263, 328, 306] score 1.00 | motion: ok"
+detector_oracle,distractors,22,1,5.67,,12.6,0.34,0.0,"detect: box [195, 190, 242, 231] score 1.00 | motion: ok"
+detector_oracle,distractors,23,1,6.35,,12.6,0.36,0.0,"detect: box [195, 198, 243, 238] score 1.00 | motion: ok"
+detector_oracle,distractors,24,1,6.44,,12.6,0.36,0.0,"detect: box [228, 281, 273, 325] score 1.00 | motion: ok"
+detector_oracle,distractors,25,1,5.4,,12.6,0.38,0.0,"detect: box [144, 204, 196, 243] score 1.00 | motion: ok"
+detector_oracle,distractors,26,1,5.61,,12.6,0.44,0.0,"detect: box [332, 163, 373, 206] score 1.00 | motion: ok"
+detector_oracle,distractors,27,1,5.04,,12.6,0.36,0.0,"detect: box [335, 250, 377, 291] score 1.00 | motion: ok"
+detector_oracle,distractors,28,1,6.18,,12.6,0.37,0.01,"detect: box [180, 253, 229, 294] score 1.00 | motion: ok"
+detector_oracle,distractors,29,1,6.4,,12.6,0.43,0.0,"detect: box [145, 277, 198, 321] score 1.00 | motion: ok"
+detector_oracle,distractors,30,1,5.0,,12.6,0.34,0.0,"detect: box [284, 251, 324, 292] score 1.00 | motion: ok"
+detector_oracle,distractors,31,1,5.83,,12.6,0.34,0.0,"detect: box [256, 283, 298, 327] score 1.00 | motion: ok"
+detector_oracle,distractors,32,1,6.15,,12.6,0.35,0.0,"detect: box [337, 155, 378, 199] score 1.00 | motion: ok"
+detector_oracle,distractors,33,1,6.55,,12.6,0.35,0.0,"detect: box [201, 269, 248, 312] score 1.00 | motion: ok"
+detector_oracle,distractors,34,1,5.81,,12.6,0.41,0.01,"detect: box [242, 210, 285, 250] score 1.00 | motion: ok"
+detector_oracle,distractors,35,1,6.33,,12.6,0.5,0.0,"detect: box [249, 280, 292, 324] score 1.00 | motion: ok"
+detector_oracle,distractors,36,1,6.58,,12.6,0.39,0.0,"detect: box [245, 274, 288, 317] score 1.00 | motion: ok"
+detector_oracle,distractors,37,1,5.08,,12.6,0.36,0.01,"detect: box [322, 220, 362, 259] score 1.00 | motion: ok"
+detector_oracle,distractors,38,1,5.39,,12.6,0.34,0.0,"detect: box [191, 170, 240, 212] score 1.00 | motion: ok"
+detector_oracle,distractors,39,1,4.91,,12.6,0.34,0.01,"detect: box [318, 280, 358, 324] score 1.00 | motion: ok"
+detector_oracle,distractors,40,1,6.0,,12.6,0.43,0.01,"detect: box [150, 240, 202, 280] score 1.00 | motion: ok"
+detector_oracle,distractors,41,1,5.22,,12.6,0.49,0.01,"detect: box [326, 207, 366, 246] score 1.00 | motion: ok"
+detector_oracle,distractors,42,1,6.28,,12.6,0.39,0.0,"detect: box [247, 198, 290, 238] score 1.00 | motion: ok"
+detector_oracle,distractors,43,1,7.05,,12.6,0.34,0.01,"detect: box [231, 182, 275, 223] score 1.00 | motion: ok"
+detector_oracle,distractors,44,1,7.0,,12.6,0.35,0.0,"detect: box [206, 205, 253, 245] score 1.00 | motion: ok"
+detector_oracle,distractors,45,1,0.85,,12.6,0.44,0.01,"detect: box [154, 194, 206, 234] score 1.00 | motion: ok"
+detector_oracle,distractors,46,1,5.09,,12.6,0.37,0.1,"detect: box [332, 219, 373, 259] score 1.00 | motion: ok"
+detector_oracle,distractors,47,1,5.82,,12.6,0.36,0.01,"detect: box [331, 206, 372, 246] score 1.00 | motion: ok"
+detector_oracle,distractors,48,1,5.43,,12.6,0.36,0.01,"detect: box [340, 211, 382, 251] score 1.00 | motion: ok"
+detector_oracle,distractors,49,1,5.37,,12.6,0.37,0.01,"detect: box [220, 215, 266, 254] score 1.00 | motion: ok"
+detector_oracle,distractors,50,1,5.91,,12.6,0.37,0.0,"detect: box [261, 246, 303, 286] score 1.00 | motion: ok"
+detector_oracle,distractors,51,1,5.38,,12.6,0.37,0.01,"detect: box [278, 259, 318, 301] score 1.00 | motion: ok"
+detector_oracle,distractors,52,1,5.96,,12.6,0.5,0.01,"detect: box [262, 217, 303, 257] score 1.00 | motion: ok"
+detector_oracle,distractors,53,1,6.33,,12.6,0.47,0.0,"detect: box [167, 231, 218, 271] score 1.00 | motion: ok"
+detector_oracle,distractors,54,1,5.43,,12.6,0.42,0.01,"detect: box [331, 197, 372, 237] score 1.00 | motion: ok"
+detector_oracle,distractors,55,1,5.03,,12.6,0.37,0.01,"detect: box [307, 255, 347, 297] score 1.00 | motion: ok"
+detector_oracle,distractors,56,1,5.22,,12.6,0.38,0.01,"detect: box [296, 236, 336, 276] score 1.00 | motion: ok"
+detector_oracle,distractors,57,1,5.64,,12.6,0.36,0.01,"detect: box [268, 245, 309, 286] score 1.00 | motion: ok"
+detector_oracle,distractors,58,1,5.16,,12.6,0.37,0.01,"detect: box [332, 255, 373, 296] score 1.00 | motion: ok"
+detector_oracle,distractors,59,1,5.89,,12.6,0.37,0.0,"detect: box [145, 253, 198, 294] score 1.00 | motion: ok"
+detector_oracle,distractors,60,1,6.05,,12.6,0.36,0.0,"detect: box [188, 229, 237, 268] score 1.00 | motion: ok"
+detector_oracle,distractors,61,1,5.29,,12.6,0.49,0.0,"detect: box [276, 212, 316, 251] score 1.00 | motion: ok"
+detector_oracle,distractors,62,1,6.26,,12.6,0.36,0.0,"detect: box [230, 173, 275, 215] score 1.00 | motion: ok"
+detector_oracle,distractors,63,1,4.86,,12.6,0.36,0.01,"detect: box [322, 256, 362, 298] score 1.00 | motion: ok"
+detector_oracle,distractors,64,1,4.96,,12.6,0.37,0.01,"detect: box [224, 156, 269, 200] score 1.00 | motion: ok"
+detector_oracle,distractors,65,1,5.05,,12.6,0.38,0.0,"detect: box [320, 261, 360, 303] score 1.00 | motion: ok"
+detector_oracle,distractors,66,1,5.24,,12.6,0.35,0.0,"detect: box [247, 252, 290, 293] score 1.00 | motion: ok"
+detector_oracle,distractors,67,1,6.06,,12.6,0.36,0.0,"detect: box [216, 204, 261, 243] score 1.00 | motion: ok"
+detector_oracle,distractors,68,1,5.97,,12.6,0.34,0.01,"detect: box [256, 174, 298, 217] score 1.00 | motion: ok"
+detector_oracle,distractors,69,1,5.3,,12.6,0.35,0.0,"detect: box [246, 158, 289, 202] score 1.00 | motion: ok"
+detector_oracle,distractors,70,1,6.23,,12.6,0.36,0.0,"detect: box [143, 269, 195, 312] score 1.00 | motion: ok"
+detector_oracle,distractors,71,1,6.7,,12.6,0.37,0.01,"detect: box [206, 227, 253, 267] score 1.00 | motion: ok"
+detector_oracle,distractors,72,1,6.22,,12.6,0.46,0.0,"detect: box [186, 248, 235, 288] score 1.00 | motion: ok"
+detector_oracle,distractors,73,1,5.97,,12.6,0.39,0.0,"detect: box [281, 168, 320, 211] score 1.00 | motion: ok"
+detector_oracle,distractors,74,1,6.18,,12.6,0.39,0.01,"detect: box [176, 182, 226, 223] score 1.00 | motion: ok"
+detector_oracle,distractors,75,1,6.6,,12.6,0.35,0.0,"detect: box [167, 246, 217, 287] score 1.00 | motion: ok"
+detector_oracle,distractors,76,1,5.16,,12.6,0.34,0.0,"detect: box [226, 198, 271, 238] score 1.00 | motion: ok"
+detector_oracle,distractors,77,1,5.66,,12.6,0.34,0.0,"detect: box [328, 230, 369, 270] score 1.00 | motion: ok"
+detector_oracle,distractors,78,1,5.57,,12.6,0.34,0.0,"detect: box [194, 206, 242, 246] score 1.00 | motion: ok"
+detector_oracle,distractors,79,1,6.47,,12.6,0.37,0.0,"detect: box [203, 258, 250, 300] score 1.00 | motion: ok"
+detector_oracle,distractors,80,1,5.12,,12.6,0.49,0.0,"detect: box [272, 255, 312, 296] score 1.00 | motion: ok"
+detector_oracle,distractors,81,1,5.2,,12.6,0.49,0.01,"detect: box [178, 173, 228, 215] score 1.00 | motion: ok"
+detector_oracle,distractors,82,1,5.64,,12.6,0.4,0.0,"detect: box [233, 210, 277, 249] score 1.00 | motion: ok"
+detector_oracle,distractors,83,1,7.31,,12.6,0.36,0.0,"detect: box [213, 233, 259, 273] score 1.00 | motion: ok"
+detector_oracle,distractors,84,1,6.95,,12.6,0.35,0.36,"detect: box [164, 279, 214, 323] score 1.00 | motion: ok"
+detector_oracle,distractors,85,1,5.43,,12.6,0.44,0.01,"detect: box [213, 226, 259, 266] score 1.00 | motion: ok"
+detector_oracle,distractors,86,1,6.42,,12.6,0.4,0.0,"detect: box [223, 217, 269, 257] score 1.00 | motion: ok"
+detector_oracle,distractors,87,1,5.43,,12.6,0.46,0.01,"detect: box [276, 259, 316, 300] score 1.00 | motion: ok"
+detector_oracle,distractors,88,1,5.2,,12.6,0.52,0.0,"detect: box [264, 204, 305, 244] score 1.00 | motion: ok"
+detector_oracle,distractors,89,1,6.77,,12.6,0.39,0.01,"detect: box [168, 196, 218, 236] score 1.00 | motion: ok"
+detector_oracle,distractors,90,1,5.26,,12.6,0.39,0.0,"detect: box [340, 252, 382, 293] score 1.00 | motion: ok"
+detector_oracle,distractors,91,1,4.64,,12.6,0.37,0.19,"detect: box [326, 246, 366, 287] score 1.00 | motion: ok"
+detector_oracle,distractors,92,1,8.23,,12.6,0.37,0.01,"detect: box [158, 279, 210, 323] score 1.00 | motion: ok"
+detector_oracle,distractors,93,1,6.24,,12.6,0.35,0.0,"detect: box [219, 170, 264, 213] score 1.00 | motion: ok"
+detector_oracle,distractors,94,1,5.39,,12.6,0.35,0.0,"detect: box [299, 267, 339, 309] score 1.00 | motion: ok"
+detector_oracle,distractors,95,1,6.02,,12.6,0.35,0.01,"detect: box [228, 198, 273, 238] score 1.00 | motion: ok"
+detector_oracle,distractors,96,1,5.85,,12.6,0.35,0.01,"detect: box [338, 228, 379, 267] score 1.00 | motion: ok"
+detector_oracle,distractors,97,1,5.76,,12.6,0.35,0.0,"detect: box [209, 217, 256, 256] score 1.00 | motion: ok"
+detector_oracle,distractors,98,1,5.65,,12.6,0.38,0.0,"detect: box [333, 217, 375, 256] score 1.00 | motion: ok"
+detector_oracle,distractors,99,1,5.78,,12.6,0.36,0.0,"detect: box [328, 202, 369, 242] score 1.00 | motion: ok"
+learned,new_size,0,0,346.78,not picked,17.0,1.7,0,policy: done
+learned,new_size,1,0,427.82,not picked,17.0,1.18,0,policy: done
+learned,new_size,2,0,659.13,tipped over,17.0,1.36,0,policy: done
+learned,new_size,3,0,459.43,not picked,17.0,1.3,0,policy: done
+learned,new_size,4,0,2677.02,tipped over,17.0,1.35,0,policy: done
+learned,new_size,5,0,1425.87,tipped over,17.0,1.19,0,policy: done
+learned,new_size,6,0,395.14,not picked,17.0,1.24,0,policy: done
+learned,new_size,7,0,172.33,tipped over,17.0,1.18,0,policy: done
+learned,new_size,8,0,279.58,not picked,17.0,1.26,0,policy: done
+learned,new_size,9,0,369.85,not picked,17.0,1.63,0,policy: done
+learned,new_size,10,0,557.1,tipped over,17.0,1.61,0,policy: done
+learned,new_size,11,0,507.47,not picked,17.0,1.35,0,policy: done
+learned,new_size,12,0,1649.12,tipped over,17.0,1.31,0,policy: done
+learned,new_size,13,0,1151.0,tipped over,17.0,1.21,0,policy: done
+learned,new_size,14,0,425.62,not picked,17.0,1.24,0,policy: done
+learned,new_size,15,0,287.66,tipped over,17.0,1.24,0,policy: done
+learned,new_size,16,0,413.83,tipped over,17.0,1.19,0,policy: done
+learned,new_size,17,0,411.71,tipped over,17.0,1.67,0,policy: done
+learned,new_size,18,0,786.63,placed off target,17.0,1.41,0,policy: done
+learned,new_size,19,0,482.93,tipped over,17.0,1.68,0,policy: done
+learned,new_size,20,0,560.91,not picked,17.0,1.29,0,policy: done
+learned,new_size,21,0,2325.03,tipped over,17.0,1.65,0,policy: done
+learned,new_size,22,0,461.45,not picked,17.0,1.4,0,policy: done
+learned,new_size,23,0,388.28,not picked,17.0,1.65,0,policy: done
+learned,new_size,24,0,445.32,not picked,17.0,1.64,0,policy: done
+learned,new_size,25,0,503.09,not picked,17.0,1.23,0,policy: done
+learned,new_size,26,0,6348.89,tipped over,17.0,1.23,0,policy: done
+learned,new_size,27,0,1449.76,tipped over,17.0,1.27,0,policy: done
+learned,new_size,28,0,470.32,not picked,17.0,1.25,0,policy: done
+learned,new_size,29,0,502.15,not picked,17.0,1.62,0,policy: done
+learned,new_size,30,0,367.67,tipped over,17.0,1.21,0,policy: done
+learned,new_size,31,0,355.87,not picked,17.0,1.19,0,policy: done
+learned,new_size,32,0,2265.94,tipped over,17.0,1.18,0,policy: done
+learned,new_size,33,0,387.36,not picked,17.0,1.25,0,policy: done
+learned,new_size,34,0,322.2,not picked,17.0,1.14,0,policy: done
+learned,new_size,35,0,579.1,tipped over,17.0,1.17,0,policy: done
+learned,new_size,36,0,3021.59,tipped over,17.0,1.18,0,policy: done
+learned,new_size,37,0,2180.09,tipped over,17.0,1.19,0,policy: done
+learned,new_size,38,0,406.97,not picked,17.0,1.34,0,policy: done
+learned,new_size,39,0,13323.3,tipped over,17.0,1.19,0,policy: done
+learned,new_size,40,0,527.35,not picked,17.0,1.18,0,policy: done
+learned,new_size,41,0,1385.16,tipped over,17.0,1.2,0,policy: done
+learned,new_size,42,0,358.21,not picked,17.0,1.45,0,policy: done
+learned,new_size,43,0,340.45,not picked,17.0,1.54,0,policy: done
+learned,new_size,44,0,431.68,not picked,17.0,1.57,0,policy: done
+learned,new_size,45,0,528.26,not picked,17.0,1.2,0,policy: done
+learned,new_size,46,0,1695.48,tipped over,17.0,1.17,0,policy: done
+learned,new_size,47,0,2307.66,tipped over,17.0,1.23,0,policy: done
+learned,new_size,48,0,3813.43,tipped over,17.0,1.32,0,policy: done
+learned,new_size,49,0,405.73,not picked,17.0,1.31,0,policy: done
+learned,new_size,50,0,302.92,not picked,17.0,1.33,0,policy: done
+learned,new_size,51,0,2655.58,tipped over,17.0,1.38,0,policy: done
+learned,new_size,52,0,364.67,not picked,17.0,1.15,0,policy: done
+learned,new_size,53,0,536.4,not picked,17.0,1.21,0,policy: done
+learned,new_size,54,0,236.36,tipped over,17.0,1.18,0,policy: done
+learned,new_size,55,0,698.44,tipped over,17.0,1.21,0,policy: done
+learned,new_size,56,0,1756.78,tipped over,17.0,1.46,0,policy: done
+learned,new_size,57,0,4136.42,tipped over,17.0,1.31,0,policy: done
+learned,new_size,58,0,3576.15,tipped over,17.0,1.22,0,policy: done
+learned,new_size,59,0,513.02,not picked,17.0,1.3,0,policy: done
+learned,new_size,60,0,447.07,not picked,17.0,1.22,0,policy: done
+learned,new_size,61,0,1415.07,tipped over,17.0,1.19,0,policy: done
+learned,new_size,62,0,317.66,not picked,17.0,1.65,0,policy: done
+learned,new_size,63,0,4855.82,tipped over,17.0,1.43,0,policy: done
+learned,new_size,64,0,413.27,not picked,17.0,1.33,0,policy: done
+learned,new_size,65,0,287.14,tipped over,17.0,1.84,0,policy: done
+learned,new_size,66,0,316.41,not picked,17.0,1.4,0,policy: done
+learned,new_size,67,0,395.02,not picked,17.0,1.5,0,policy: done
+learned,new_size,68,0,362.72,not picked,17.0,1.75,0,policy: done
+learned,new_size,69,0,386.49,not picked,17.0,1.72,0,policy: done
+learned,new_size,70,0,563.42,not picked,17.0,1.84,0,policy: done
+learned,new_size,71,0,516.86,tipped over,17.0,1.28,0,policy: done
+learned,new_size,72,0,462.55,not picked,17.0,1.49,0,policy: done
+learned,new_size,73,0,315.19,not picked,17.0,1.29,0,policy: done
+learned,new_size,74,0,399.9,not picked,17.0,1.39,0,policy: done
+learned,new_size,75,0,438.27,not picked,17.0,1.2,0,policy: done
+learned,new_size,76,0,339.94,not picked,17.0,1.27,0,policy: done
+learned,new_size,77,0,2633.41,tipped over,17.0,1.38,0,policy: done
+learned,new_size,78,0,435.98,not picked,17.0,1.39,0,policy: done
+learned,new_size,79,0,440.33,not picked,17.0,1.39,0,policy: done
+learned,new_size,80,0,1248.19,tipped over,17.0,1.4,0,policy: done
+learned,new_size,81,0,462.75,not picked,17.0,1.61,0,policy: done
+learned,new_size,82,0,369.85,not picked,17.0,1.32,0,policy: done
+learned,new_size,83,0,440.57,not picked,17.0,1.16,0,policy: done
+learned,new_size,84,0,426.19,not picked,17.0,1.46,0,policy: done
+learned,new_size,85,0,400.99,not picked,17.0,1.89,0,policy: done
+learned,new_size,86,0,402.96,not picked,17.0,1.85,0,policy: done
+learned,new_size,87,0,1805.94,tipped over,17.0,1.17,0,policy: done
+learned,new_size,88,0,1422.58,tipped over,17.0,1.65,0,policy: done
+learned,new_size,89,0,508.79,not picked,17.0,1.94,0,policy: done
+learned,new_size,90,0,3320.91,tipped over,17.0,1.4,0,policy: done
+learned,new_size,91,0,2197.3,tipped over,17.0,1.44,0,policy: done
+learned,new_size,92,0,459.33,not picked,17.0,1.9,0,policy: done
+learned,new_size,93,0,412.18,not picked,17.0,1.89,0,policy: done
+learned,new_size,94,0,1034.38,tipped over,17.0,1.83,0,policy: done
+learned,new_size,95,0,355.3,not picked,17.0,1.51,0,policy: done
+learned,new_size,96,0,2770.93,tipped over,17.0,1.12,0,policy: done
+learned,new_size,97,0,464.22,not picked,17.0,1.17,0,policy: done
+learned,new_size,98,0,698.37,tipped over,17.0,1.25,0,policy: done
+learned,new_size,99,0,1392.5,tipped over,17.0,1.65,0,policy: done
+detector_oracle,new_size,0,1,5.18,,12.6,0.3,0,"detect: box [265, 224, 295, 252] score 1.00 | motion: ok"
+detector_oracle,new_size,1,1,5.14,,12.6,0.39,0,"detect: box [224, 197, 257, 226] score 1.00 | motion: ok"
+detector_oracle,new_size,2,1,5.0,,12.6,0.43,0,"detect: box [300, 208, 328, 236] score 1.00 | motion: ok"
+detector_oracle,new_size,3,1,6.46,,12.6,0.39,0,"detect: box [202, 201, 237, 230] score 1.00 | motion: ok"
+detector_oracle,new_size,4,1,5.26,,12.6,0.37,0,"detect: box [290, 181, 318, 211] score 1.00 | motion: ok"
+detector_oracle,new_size,5,1,5.23,,12.6,0.39,0,"detect: box [285, 263, 313, 293] score 1.00 | motion: ok"
+detector_oracle,new_size,6,1,5.45,,12.6,0.33,0,"detect: box [207, 272, 241, 302] score 1.00 | motion: ok"
+detector_oracle,new_size,7,1,5.57,,12.6,0.3,0,"detect: box [339, 183, 368, 213] score 1.00 | motion: ok"
+detector_oracle,new_size,8,1,5.23,,12.6,0.29,0,"detect: box [260, 216, 290, 244] score 1.00 | motion: ok"
+detector_oracle,new_size,9,1,5.46,,12.6,0.27,0,"detect: box [238, 223, 270, 251] score 1.00 | motion: ok"
+detector_oracle,new_size,10,1,5.26,,12.6,0.27,0,"detect: box [341, 273, 370, 304] score 1.00 | motion: ok"
+detector_oracle,new_size,11,1,5.15,,12.6,0.35,0,"detect: box [176, 226, 213, 254] score 1.00 | motion: ok"
+detector_oracle,new_size,12,1,5.4,,12.6,0.37,0,"detect: box [311, 278, 339, 309] score 1.00 | motion: ok"
+detector_oracle,new_size,13,1,5.73,,12.6,0.38,0,"detect: box [236, 234, 269, 262] score 1.00 | motion: ok"
+detector_oracle,new_size,14,1,6.26,,12.6,0.31,0,"detect: box [176, 273, 213, 304] score 1.00 | motion: ok"
+detector_oracle,new_size,15,1,4.94,,12.6,0.28,0,"detect: box [289, 228, 317, 256] score 1.00 | motion: ok"
+detector_oracle,new_size,16,1,5.03,,12.6,0.27,0,"detect: box [271, 275, 301, 306] score 1.00 | motion: ok"
+detector_oracle,new_size,17,1,5.19,,12.6,0.28,0,"detect: box [295, 213, 323, 240] score 1.00 | motion: ok"
+detector_oracle,new_size,18,1,5.08,,12.6,0.28,0,"detect: box [288, 234, 316, 262] score 1.00 | motion: ok"
+detector_oracle,new_size,19,1,4.87,,12.6,0.25,0,"detect: box [245, 203, 276, 232] score 1.00 | motion: ok"
+detector_oracle,new_size,20,1,6.27,,12.6,0.27,0,"detect: box [154, 276, 193, 307] score 1.00 | motion: ok"
+detector_oracle,new_size,21,1,5.44,,12.6,0.27,0,"detect: box [294, 269, 322, 299] score 1.00 | motion: ok"
+detector_oracle,new_size,22,1,5.95,,12.6,0.26,0,"detect: box [202, 197, 237, 226] score 1.00 | motion: ok"
+detector_oracle,new_size,23,1,6.5,,12.6,0.34,0,"detect: box [203, 205, 238, 233] score 1.00 | motion: ok"
+detector_oracle,new_size,24,1,6.95,,12.6,0.29,0,"detect: box [235, 286, 268, 318] score 1.00 | motion: ok"
+detector_oracle,new_size,25,1,5.89,,12.6,0.27,0,"detect: box [152, 210, 191, 238] score 1.00 | motion: ok"
+detector_oracle,new_size,26,1,5.55,,12.6,0.27,0,"detect: box [337, 170, 366, 201] score 1.00 | motion: ok"
+detector_oracle,new_size,27,1,5.28,,12.6,0.26,0,"detect: box [340, 256, 370, 285] score 1.00 | motion: ok"
+detector_oracle,new_size,28,1,5.12,,12.6,0.27,0,"detect: box [187, 258, 224, 288] score 1.00 | motion: ok"
+detector_oracle,new_size,29,1,6.37,,12.6,0.27,0,"detect: box [154, 283, 193, 314] score 1.00 | motion: ok"
+detector_oracle,new_size,30,1,5.54,,12.6,0.31,0,"detect: box [290, 256, 318, 286] score 1.00 | motion: ok"
+detector_oracle,new_size,31,1,5.81,,12.6,0.28,0,"detect: box [262, 288, 292, 320] score 1.00 | motion: ok"
+detector_oracle,new_size,32,1,5.51,,12.6,0.28,0,"detect: box [342, 162, 372, 194] score 1.00 | motion: ok"
+detector_oracle,new_size,33,1,5.99,,12.6,0.26,0,"detect: box [208, 275, 243, 306] score 1.00 | motion: ok"
+detector_oracle,new_size,34,1,5.55,,12.6,0.26,0,"detect: box [248, 216, 280, 244] score 1.00 | motion: ok"
+detector_oracle,new_size,35,1,5.82,,12.6,0.31,0,"detect: box [256, 285, 286, 317] score 1.00 | motion: ok"
+detector_oracle,new_size,36,1,5.3,,12.6,0.33,0,"detect: box [252, 279, 283, 310] score 1.00 | motion: ok"
+detector_oracle,new_size,37,1,5.27,,12.6,0.34,0,"detect: box [327, 225, 356, 253] score 1.00 | motion: ok"
+detector_oracle,new_size,38,1,5.7,,12.6,0.29,0,"detect: box [199, 177, 234, 207] score 1.00 | motion: ok"
+detector_oracle,new_size,39,1,5.21,,12.6,0.3,0,"detect: box [323, 285, 351, 317] score 1.00 | motion: ok"
+detector_oracle,new_size,40,1,5.02,,12.6,0.27,0,"detect: box [158, 245, 197, 273] score 1.00 | motion: ok"
+detector_oracle,new_size,41,1,5.04,,12.6,0.36,0,"detect: box [331, 213, 360, 241] score 1.00 | motion: ok"
+detector_oracle,new_size,42,1,5.35,,12.6,0.3,0,"detect: box [254, 204, 285, 233] score 1.00 | motion: ok"
+detector_oracle,new_size,43,1,5.34,,12.6,0.32,0,"detect: box [238, 188, 270, 218] score 1.00 | motion: ok"
+detector_oracle,new_size,44,1,4.92,,12.6,0.29,0,"detect: box [213, 211, 247, 239] score 1.00 | motion: ok"
+detector_oracle,new_size,45,1,6.08,,12.6,0.35,0,"detect: box [162, 200, 200, 229] score 1.00 | motion: ok"
+detector_oracle,new_size,46,1,5.13,,12.6,0.37,0,"detect: box [337, 225, 367, 253] score 1.00 | motion: ok"
+detector_oracle,new_size,47,1,5.28,,12.6,0.3,0,"detect: box [337, 213, 366, 240] score 1.00 | motion: ok"
+detector_oracle,new_size,48,1,5.19,,12.6,0.38,0,"detect: box [345, 217, 375, 245] score 1.00 | motion: ok"
+detector_oracle,new_size,49,1,5.86,,12.6,0.4,0,"detect: box [228, 221, 261, 249] score 1.00 | motion: ok"
+detector_oracle,new_size,50,1,5.33,,12.6,0.3,0,"detect: box [268, 251, 298, 280] score 1.00 | motion: ok"
+detector_oracle,new_size,51,1,5.35,,12.6,0.27,0,"detect: box [285, 264, 313, 294] score 1.00 | motion: ok"
+detector_oracle,new_size,52,1,5.46,,12.6,0.28,0,"detect: box [269, 223, 298, 251] score 1.00 | motion: ok"
+detector_oracle,new_size,53,1,5.16,,12.6,0.28,0,"detect: box [175, 237, 213, 265] score 1.00 | motion: ok"
+detector_oracle,new_size,54,1,5.62,,12.6,0.27,0,"detect: box [336, 203, 365, 232] score 1.00 | motion: ok"
+detector_oracle,new_size,55,1,4.68,,12.6,0.29,0,"detect: box [313, 261, 341, 290] score 1.00 | motion: ok"
+detector_oracle,new_size,56,1,5.2,,12.6,0.28,0,"detect: box [302, 241, 330, 270] score 1.00 | motion: ok"
+detector_oracle,new_size,57,1,4.98,,12.6,0.29,0,"detect: box [274, 251, 304, 279] score 1.00 | motion: ok"
+detector_oracle,new_size,58,1,5.18,,12.6,0.28,0,"detect: box [337, 260, 366, 290] score 1.00 | motion: ok"
+detector_oracle,new_size,59,1,6.27,,12.6,0.28,0,"detect: box [154, 258, 193, 287] score 1.00 | motion: ok"
+detector_oracle,new_size,60,1,6.3,,12.6,0.28,0,"detect: box [196, 234, 232, 262] score 1.00 | motion: ok"
+detector_oracle,new_size,61,1,5.21,,12.6,0.29,0,"detect: box [283, 218, 311, 246] score 1.00 | motion: ok"
+detector_oracle,new_size,62,1,5.54,,12.6,0.29,0,"detect: box [237, 179, 269, 210] score 1.00 | motion: ok"
+detector_oracle,new_size,63,1,4.77,,12.6,0.38,0,"detect: box [327, 261, 355, 291] score 1.00 | motion: ok"
+detector_oracle,new_size,64,1,5.28,,12.6,0.37,0,"detect: box [231, 163, 264, 195] score 1.00 | motion: ok"
+detector_oracle,new_size,65,1,5.1,,12.6,0.3,0,"detect: box [325, 266, 354, 296] score 1.00 | motion: ok"
+detector_oracle,new_size,66,1,5.57,,12.6,0.35,0,"detect: box [254, 257, 285, 286] score 1.00 | motion: ok"
+detector_oracle,new_size,67,1,5.23,,12.6,0.38,0,"detect: box [223, 210, 256, 238] score 1.00 | motion: ok"
+detector_oracle,new_size,68,1,5.08,,12.6,0.3,0,"detect: box [263, 181, 293, 212] score 1.00 | motion: ok"
+detector_oracle,new_size,69,1,5.24,,12.6,0.29,0,"detect: box [253, 165, 284, 196] score 1.00 | motion: ok"
+detector_oracle,new_size,70,1,6.75,,12.6,0.29,0,"detect: box [151, 274, 190, 305] score 1.00 | motion: ok"
+detector_oracle,new_size,71,1,5.23,,12.6,0.3,0,"detect: box [214, 233, 248, 261] score 1.00 | motion: ok"
+detector_oracle,new_size,72,1,5.2,,12.6,0.37,0,"detect: box [194, 253, 230, 282] score 1.00 | motion: ok"
+detector_oracle,new_size,73,1,5.27,,12.6,0.37,0,"detect: box [287, 175, 315, 206] score 1.00 | motion: ok"
+detector_oracle,new_size,74,1,6.02,,12.6,0.33,0,"detect: box [184, 188, 221, 218] score 1.00 | motion: ok"
+detector_oracle,new_size,75,1,6.39,,12.6,0.28,0,"detect: box [175, 252, 212, 281] score 1.00 | motion: ok"
+detector_oracle,new_size,76,1,5.24,,12.6,0.28,0,"detect: box [233, 205, 265, 233] score 1.00 | motion: ok"
+detector_oracle,new_size,77,1,4.96,,12.6,0.27,0,"detect: box [334, 236, 363, 264] score 1.00 | motion: ok"
+detector_oracle,new_size,78,1,5.61,,12.6,0.27,0,"detect: box [202, 212, 237, 240] score 1.00 | motion: ok"
+detector_oracle,new_size,79,1,5.96,,12.6,0.27,0,"detect: box [210, 263, 244, 293] score 1.00 | motion: ok"
+detector_oracle,new_size,80,1,5.22,,12.6,0.27,0,"detect: box [278, 260, 307, 290] score 1.00 | motion: ok"
+detector_oracle,new_size,81,1,5.39,,12.6,0.28,0,"detect: box [186, 180, 223, 210] score 1.00 | motion: ok"
+detector_oracle,new_size,82,1,5.07,,12.6,0.32,0,"detect: box [240, 216, 272, 244] score 1.00 | motion: ok"
+detector_oracle,new_size,83,1,6.47,,12.6,0.31,0,"detect: box [220, 239, 254, 267] score 1.00 | motion: ok"
+detector_oracle,new_size,84,1,5.72,,12.6,0.28,0,"detect: box [172, 284, 209, 316] score 1.00 | motion: ok"
+detector_oracle,new_size,85,1,5.06,,12.6,0.27,0,"detect: box [221, 232, 254, 260] score 1.00 | motion: ok"
+detector_oracle,new_size,86,1,5.16,,12.6,0.27,0,"detect: box [231, 223, 263, 251] score 1.00 | motion: ok"
+detector_oracle,new_size,87,1,5.45,,12.6,0.26,0,"detect: box [283, 264, 311, 294] score 1.00 | motion: ok"
+detector_oracle,new_size,88,1,5.03,,12.6,0.26,0,"detect: box [270, 210, 300, 238] score 1.00 | motion: ok"
+detector_oracle,new_size,89,1,5.54,,12.6,0.26,0,"detect: box [176, 202, 213, 231] score 1.00 | motion: ok"
+detector_oracle,new_size,90,1,5.62,,12.6,0.26,0,"detect: box [345, 257, 376, 287] score 1.00 | motion: ok"
+detector_oracle,new_size,91,1,5.24,,12.6,0.26,0,"detect: box [331, 251, 360, 280] score 1.00 | motion: ok"
+detector_oracle,new_size,92,1,6.02,,12.6,0.27,0,"detect: box [167, 284, 205, 316] score 1.00 | motion: ok"
+detector_oracle,new_size,93,1,5.25,,12.6,0.27,0,"detect: box [226, 177, 259, 208] score 1.00 | motion: ok"
+detector_oracle,new_size,94,1,5.29,,12.6,0.25,0,"detect: box [305, 272, 333, 303] score 1.00 | motion: ok"
+detector_oracle,new_size,95,1,5.17,,12.6,0.26,0,"detect: box [235, 204, 268, 232] score 1.00 | motion: ok"
+detector_oracle,new_size,96,1,5.05,,12.6,0.25,0,"detect: box [343, 233, 373, 261] score 1.00 | motion: ok"
+detector_oracle,new_size,97,1,6.31,,12.6,0.25,0,"detect: box [217, 222, 251, 250] score 1.00 | motion: ok"
+detector_oracle,new_size,98,1,5.39,,12.6,0.29,0,"detect: box [339, 223, 368, 250] score 1.00 | motion: ok"
+detector_oracle,new_size,99,1,5.24,,12.6,0.25,0,"detect: box [333, 208, 363, 237] score 1.00 | motion: ok"
+learned,new_color,0,1,12.0,,17.0,0.86,0.01,policy: done
+learned,new_color,1,1,6.01,,17.0,0.73,0.01,policy: done
+learned,new_color,2,1,9.28,,17.0,0.92,0.0,policy: done
+learned,new_color,3,1,7.76,,17.0,0.81,0.0,policy: done
+learned,new_color,4,1,7.67,,17.0,0.8,0.01,policy: done
+learned,new_color,5,1,8.43,,17.0,0.8,0.0,policy: done
+learned,new_color,6,1,9.2,,17.0,0.82,0.0,policy: done
+learned,new_color,7,1,6.4,,17.0,0.76,0.0,policy: done
+learned,new_color,8,1,5.84,,17.0,0.95,0.0,policy: done
+learned,new_color,9,1,8.86,,17.0,0.8,0.01,policy: done
+learned,new_color,10,1,12.67,,17.0,0.77,0.01,policy: done
+learned,new_color,11,1,7.83,,17.0,0.81,0.0,policy: done
+learned,new_color,12,1,16.38,,17.0,0.83,0.0,policy: done
+learned,new_color,13,0,1536.06,tipped over,17.0,1.27,7782.26,policy: done
+learned,new_color,14,1,6.04,,17.0,0.66,0.0,policy: done
+learned,new_color,15,0,439.76,knocked a distractor,17.0,0.82,821.22,policy: done
+learned,new_color,16,1,12.13,,17.0,0.77,0.01,policy: done
+learned,new_color,17,0,10015.88,tipped over,17.0,1.18,3604.94,policy: done
+learned,new_color,18,1,4.29,,17.0,0.74,0.0,policy: done
+learned,new_color,19,1,7.86,,17.0,0.69,0.0,policy: done
+learned,new_color,20,1,6.67,,17.0,0.91,0.01,policy: done
+learned,new_color,21,1,7.83,,17.0,0.7,0.01,policy: done
+learned,new_color,22,1,8.65,,17.0,0.7,0.01,policy: done
+learned,new_color,23,0,526.72,placed off target,17.0,0.75,0.0,policy: done
+learned,new_color,24,1,6.6,,17.0,0.65,0.01,policy: done
+learned,new_color,25,1,6.44,,17.0,0.67,0.0,policy: done
+learned,new_color,26,1,6.42,,17.0,0.67,0.0,policy: done
+learned,new_color,27,1,13.34,,17.0,0.67,0.0,policy: done
+learned,new_color,28,1,5.13,,17.0,0.7,0.01,policy: done
+learned,new_color,29,1,5.17,,17.0,0.72,0.0,policy: done
+learned,new_color,30,1,7.65,,17.0,0.69,0.0,policy: done
+learned,new_color,31,1,7.9,,17.0,0.74,0.0,policy: done
+learned,new_color,32,1,7.65,,17.0,0.76,0.0,policy: done
+learned,new_color,33,1,10.44,,17.0,0.72,0.0,policy: done
+learned,new_color,34,1,10.09,,17.0,0.73,0.0,policy: done
+learned,new_color,35,1,7.21,,17.0,0.75,0.0,policy: done
+learned,new_color,36,1,6.93,,17.0,0.81,0.01,policy: done
+learned,new_color,37,1,4.05,,17.0,0.75,0.01,policy: done
+learned,new_color,38,1,8.35,,17.0,0.69,0.0,policy: done
+learned,new_color,39,1,7.97,,17.0,0.72,0.0,policy: done
+learned,new_color,40,1,6.74,,17.0,0.76,0.0,policy: done
+learned,new_color,41,1,8.05,,17.0,0.76,0.0,policy: done
+learned,new_color,42,1,8.71,,17.0,0.76,0.0,policy: done
+learned,new_color,43,0,4245.21,tipped over,17.0,0.72,0.0,policy: done
+learned,new_color,44,1,15.2,,17.0,0.74,0.0,policy: done
+learned,new_color,45,1,10.28,,17.0,0.93,0.01,policy: done
+learned,new_color,46,0,130.88,tipped over,17.0,0.93,0.0,policy: done
+learned,new_color,47,1,7.46,,17.0,0.7,0.01,policy: done
+learned,new_color,48,1,6.53,,17.0,0.89,0.0,policy: done
+learned,new_color,49,1,8.79,,17.0,0.81,0.01,policy: done
+learned,new_color,50,1,7.17,,17.0,0.7,0.0,policy: done
+learned,new_color,51,1,4.32,,17.0,0.75,0.01,policy: done
+learned,new_color,52,1,6.77,,17.0,0.8,0.0,policy: done
+learned,new_color,53,1,9.79,,17.0,0.79,0.01,policy: done
+learned,new_color,54,1,10.76,,17.0,0.81,0.01,policy: done
+learned,new_color,55,1,8.12,,17.0,0.67,0.01,policy: done
+learned,new_color,56,1,8.14,,17.0,0.77,0.0,policy: done
+learned,new_color,57,1,14.9,,17.0,1.07,0.01,policy: done
+learned,new_color,58,1,9.81,,17.0,0.97,0.01,policy: done
+learned,new_color,59,1,4.95,,17.0,0.86,0.0,policy: done
+learned,new_color,60,1,8.44,,17.0,0.82,0.0,policy: done
+learned,new_color,61,1,13.93,,17.0,0.89,0.0,policy: done
+learned,new_color,62,1,8.4,,17.0,0.87,0.01,policy: done
+learned,new_color,63,1,4.77,,17.0,0.76,0.0,policy: done
+learned,new_color,64,0,21.05,placed off target,17.0,0.79,0.01,policy: done
+learned,new_color,65,1,5.17,,17.0,0.79,0.0,policy: done
+learned,new_color,66,1,9.78,,17.0,0.77,0.0,policy: done
+learned,new_color,67,1,9.73,,17.0,0.78,0.0,policy: done
+learned,new_color,68,1,15.03,,17.0,0.74,0.01,policy: done
+learned,new_color,69,1,10.43,,17.0,0.73,0.0,policy: done
+learned,new_color,70,1,9.56,,17.0,0.73,0.01,policy: done
+learned,new_color,71,1,6.49,,17.0,0.73,0.01,policy: done
+learned,new_color,72,0,151.37,tipped over,17.0,0.77,0.01,policy: done
+learned,new_color,73,1,4.67,,17.0,0.7,0.01,policy: done
+learned,new_color,74,1,9.42,,17.0,0.71,0.01,policy: done
+learned,new_color,75,1,9.92,,17.0,0.68,0.01,policy: done
+learned,new_color,76,1,5.39,,17.0,0.75,0.0,policy: done
+learned,new_color,77,1,7.27,,17.0,0.81,0.0,policy: done
+learned,new_color,78,1,12.72,,17.0,0.77,0.01,policy: done
+learned,new_color,79,1,8.81,,17.0,0.79,0.01,policy: done
+learned,new_color,80,1,7.04,,17.0,0.8,0.01,policy: done
+learned,new_color,81,1,4.74,,17.0,0.72,0.0,policy: done
+learned,new_color,82,1,13.7,,17.0,0.77,0.0,policy: done
+learned,new_color,83,1,7.02,,17.0,0.78,0.0,policy: done
+learned,new_color,84,1,6.35,,17.0,0.74,0.01,policy: done
+learned,new_color,85,1,9.71,,17.0,0.69,0.0,policy: done
+learned,new_color,86,1,5.8,,17.0,0.68,0.0,policy: done
+learned,new_color,87,1,6.45,,17.0,0.68,0.0,policy: done
+learned,new_color,88,1,6.85,,17.0,0.76,0.0,policy: done
+learned,new_color,89,1,5.59,,17.0,0.77,0.01,policy: done
+learned,new_color,90,1,10.53,,17.0,0.71,0.01,policy: done
+learned,new_color,91,1,6.33,,17.0,0.69,0.0,policy: done
+learned,new_color,92,1,11.79,,17.0,0.83,0.0,policy: done
+learned,new_color,93,1,6.85,,17.0,0.81,0.0,policy: done
+learned,new_color,94,1,8.02,,17.0,0.79,0.01,policy: done
+learned,new_color,95,1,7.74,,17.0,0.74,0.01,policy: done
+learned,new_color,96,1,7.44,,17.0,0.68,0.0,policy: done
+learned,new_color,97,1,8.14,,17.0,0.74,0.0,policy: done
+learned,new_color,98,1,9.73,,17.0,0.74,0.0,policy: done
+learned,new_color,99,1,4.57,,17.0,0.76,0.0,policy: done
+detector_oracle,new_color,0,1,6.28,,12.6,0.34,0.01,"detect: box [185, 263, 233, 305] score 1.00 | motion: ok"
+detector_oracle,new_color,1,1,5.16,,12.6,0.33,0.01,"detect: box [271, 242, 312, 282] score 1.00 | motion: ok"
+detector_oracle,new_color,2,1,5.97,,12.6,0.34,0.0,"detect: box [164, 200, 215, 240] score 1.00 | motion: ok"
+detector_oracle,new_color,3,1,5.54,,12.6,0.33,0.0,"detect: box [295, 152, 335, 196] score 1.00 | motion: ok"
+detector_oracle,new_color,4,1,5.11,,12.6,0.35,0.01,"detect: box [297, 246, 336, 287] score 1.00 | motion: ok"
+detector_oracle,new_color,5,1,5.84,,12.6,0.38,0.01,"detect: box [195, 155, 243, 199] score 1.00 | motion: ok"
+detector_oracle,new_color,6,1,5.7,,12.6,0.35,0.0,"detect: box [300, 227, 340, 266] score 1.00 | motion: ok"
+detector_oracle,new_color,7,1,5.91,,12.6,0.35,0.0,"detect: box [183, 236, 232, 275] score 1.00 | motion: ok"
+detector_oracle,new_color,8,1,6.49,,12.6,0.34,0.01,"detect: box [170, 202, 220, 241] score 1.00 | motion: ok"
+detector_oracle,new_color,9,1,5.43,,12.6,0.33,0.01,"detect: box [340, 194, 382, 234] score 1.00 | motion: ok"
+detector_oracle,new_color,10,1,5.95,,12.6,0.34,0.01,"detect: box [142, 189, 195, 230] score 1.00 | motion: ok"
+detector_oracle,new_color,11,1,5.35,,12.6,0.33,0.0,"detect: box [301, 246, 341, 287] score 1.00 | motion: ok"
+detector_oracle,new_color,12,1,5.78,,12.6,0.35,0.0,"detect: box [324, 172, 364, 215] score 1.00 | motion: ok"
+detector_oracle,new_color,13,1,5.03,,12.6,0.35,0.01,"detect: box [310, 268, 350, 310] score 1.00 | motion: ok"
+detector_oracle,new_color,14,1,6.49,,12.6,0.35,0.0,"detect: box [188, 212, 236, 252] score 1.00 | motion: ok"
+detector_oracle,new_color,15,1,5.81,,12.6,0.34,0.01,"detect: box [174, 230, 224, 270] score 1.00 | motion: ok"
+detector_oracle,new_color,16,1,6.37,,12.6,0.34,0.01,"detect: box [163, 250, 214, 291] score 1.00 | motion: ok"
+detector_oracle,new_color,17,1,5.16,,12.6,0.34,0.03,"detect: box [293, 272, 333, 316] score 1.00 | motion: ok"
+detector_oracle,new_color,18,1,5.3,,12.6,0.36,0.0,"detect: box [217, 236, 263, 276] score 1.00 | motion: ok"
+detector_oracle,new_color,19,1,5.12,,12.6,0.35,0.0,"detect: box [320, 253, 359, 295] score 1.00 | motion: ok"
+detector_oracle,new_color,20,1,5.17,,12.6,0.35,0.01,"detect: box [320, 236, 360, 275] score 1.00 | motion: ok"
+detector_oracle,new_color,21,1,6.42,,12.6,0.37,0.0,"detect: box [248, 174, 291, 217] score 1.00 | motion: ok"
+detector_oracle,new_color,22,1,5.59,,12.6,0.35,0.01,"detect: box [304, 185, 344, 226] score 1.00 | motion: ok"
+detector_oracle,new_color,23,1,6.29,,12.6,0.36,0.0,"detect: box [146, 158, 198, 202] score 1.00 | motion: ok"
+detector_oracle,new_color,24,1,5.67,,12.6,0.36,0.0,"detect: box [335, 200, 376, 239] score 1.00 | motion: ok"
+detector_oracle,new_color,25,1,5.21,,12.6,0.37,0.0,"detect: box [221, 180, 267, 221] score 1.00 | motion: ok"
+detector_oracle,new_color,26,1,5.54,,12.6,0.36,0.0,"detect: box [235, 171, 279, 214] score 1.00 | motion: ok"
+detector_oracle,new_color,27,1,6.27,,12.6,0.37,0.01,"detect: box [245, 171, 288, 214] score 1.00 | motion: ok"
+detector_oracle,new_color,28,1,4.86,,12.6,0.38,0.01,"detect: box [274, 262, 315, 304] score 1.00 | motion: ok"
+detector_oracle,new_color,29,1,6.54,,12.6,0.37,0.0,"detect: box [221, 255, 266, 296] score 1.00 | motion: ok"
+detector_oracle,new_color,30,1,5.32,,12.6,0.38,0.01,"detect: box [164, 173, 215, 215] score 1.00 | motion: ok"
+detector_oracle,new_color,31,1,5.41,,12.6,0.43,0.01,"detect: box [209, 169, 255, 211] score 1.00 | motion: ok"
+detector_oracle,new_color,32,1,6.9,,12.6,0.39,0.01,"detect: box [142, 230, 195, 270] score 1.00 | motion: ok"
+detector_oracle,new_color,33,1,5.4,,12.6,0.39,0.01,"detect: box [172, 212, 222, 252] score 1.00 | motion: ok"
+detector_oracle,new_color,34,1,6.94,,12.6,0.33,0.0,"detect: box [214, 283, 260, 327] score 1.00 | motion: ok"
+detector_oracle,new_color,35,1,6.39,,12.6,0.37,0.01,"detect: box [219, 224, 264, 264] score 1.00 | motion: ok"
+detector_oracle,new_color,36,1,6.03,,12.6,0.35,0.25,"detect: box [195, 239, 243, 279] score 1.00 | motion: ok"
+detector_oracle,new_color,37,1,0.82,,12.6,0.34,0.01,"detect: box [146, 174, 198, 216] score 1.00 | motion: ok"
+detector_oracle,new_color,38,1,5.23,,12.6,0.39,0.0,"detect: box [316, 241, 356, 281] score 1.00 | motion: ok"
+detector_oracle,new_color,39,1,5.98,,12.6,0.34,0.0,"detect: box [266, 238, 307, 278] score 1.00 | motion: ok"
+detector_oracle,new_color,40,1,4.95,,12.6,0.35,0.01,"detect: box [279, 272, 319, 315] score 1.00 | motion: ok"
+detector_oracle,new_color,41,1,5.45,,12.6,0.34,0.0,"detect: box [231, 242, 275, 282] score 1.00 | motion: ok"
+detector_oracle,new_color,42,1,8.04,,12.6,0.34,0.0,"detect: box [170, 249, 220, 290] score 1.00 | motion: ok"
+detector_oracle,new_color,43,1,8.55,,12.6,0.35,0.0,"detect: box [144, 276, 197, 319] score 1.00 | motion: ok"
+detector_oracle,new_color,44,1,5.33,,12.6,0.35,0.01,"detect: box [272, 259, 313, 301] score 1.00 | motion: ok"
+detector_oracle,new_color,45,1,6.19,,12.6,0.36,0.01,"detect: box [295, 173, 335, 216] score 1.00 | motion: ok"
+detector_oracle,new_color,46,1,5.77,,12.6,0.37,0.1,"detect: box [331, 152, 372, 197] score 1.00 | motion: ok"
+detector_oracle,new_color,47,1,6.39,,12.6,0.4,0.0,"detect: box [213, 259, 259, 300] score 1.00 | motion: ok"
+detector_oracle,new_color,48,1,5.39,,12.6,0.38,0.01,"detect: box [210, 227, 256, 267] score 1.00 | motion: ok"
+detector_oracle,new_color,49,1,5.27,,12.6,0.4,0.01,"detect: box [279, 173, 319, 215] score 1.00 | motion: ok"
+detector_oracle,new_color,50,1,5.95,,12.6,0.36,0.0,"detect: box [269, 162, 310, 206] score 1.00 | motion: ok"
+detector_oracle,new_color,51,1,5.32,,12.6,0.33,0.0,"detect: box [253, 161, 295, 204] score 1.00 | motion: ok"
+detector_oracle,new_color,52,1,5.76,,12.6,0.35,0.01,"detect: box [339, 211, 381, 251] score 1.00 | motion: ok"
+detector_oracle,new_color,53,1,4.94,,12.6,0.34,0.01,"detect: box [340, 278, 382, 322] score 1.00 | motion: ok"
+detector_oracle,new_color,54,1,6.33,,12.6,0.33,0.0,"detect: box [149, 282, 201, 326] score 1.00 | motion: ok"
+detector_oracle,new_color,55,1,5.33,,12.6,0.34,0.01,"detect: box [276, 201, 316, 241] score 1.00 | motion: ok"
+detector_oracle,new_color,56,1,6.16,,12.6,0.38,0.0,"detect: box [332, 181, 373, 223] score 1.00 | motion: ok"
+detector_oracle,new_color,57,1,4.8,,12.6,0.37,0.24,"detect: box [171, 156, 221, 200] score 1.00 | motion: ok"
+detector_oracle,new_color,58,1,5.77,,12.6,0.36,0.01,"detect: box [252, 203, 294, 243] score 1.00 | motion: ok"
+detector_oracle,new_color,59,1,5.14,,12.6,0.36,0.0,"detect: box [240, 227, 284, 267] score 1.00 | motion: ok"
+detector_oracle,new_color,60,1,6.02,,12.6,0.35,0.01,"detect: box [252, 182, 294, 224] score 1.00 | motion: ok"
+detector_oracle,new_color,61,1,1.44,,12.6,0.37,0.0,"detect: box [202, 165, 249, 208] score 1.00 | motion: ok"
+detector_oracle,new_color,62,1,6.32,,12.6,0.36,0.0,"detect: box [165, 159, 216, 203] score 1.00 | motion: ok"
+detector_oracle,new_color,63,1,5.54,,12.6,0.35,0.01,"detect: box [183, 232, 232, 272] score 1.00 | motion: ok"
+detector_oracle,new_color,64,1,5.36,,12.6,0.35,0.0,"detect: box [288, 215, 327, 254] score 1.00 | motion: ok"
+detector_oracle,new_color,65,1,5.52,,12.6,0.34,0.0,"detect: box [245, 221, 288, 261] score 1.00 | motion: ok"
+detector_oracle,new_color,66,1,5.82,,12.6,0.34,0.0,"detect: box [182, 185, 231, 226] score 1.00 | motion: ok"
+detector_oracle,new_color,67,1,5.62,,12.6,0.34,0.0,"detect: box [303, 225, 342, 265] score 1.00 | motion: ok"
+detector_oracle,new_color,68,1,5.61,,12.6,0.36,0.0,"detect: box [316, 198, 356, 238] score 1.00 | motion: ok"
+detector_oracle,new_color,69,1,5.49,,12.6,0.35,0.01,"detect: box [286, 241, 325, 281] score 1.00 | motion: ok"
+detector_oracle,new_color,70,1,4.23,,12.6,0.33,1.57,"detect: box [308, 215, 348, 255] score 1.00 | motion: ok"
+detector_oracle,new_color,71,1,6.07,,12.6,0.33,0.0,"detect: box [167, 170, 218, 212] score 1.00 | motion: ok"
+detector_oracle,new_color,72,1,5.04,,12.6,0.33,0.06,"detect: box [276, 283, 317, 328] score 1.00 | motion: ok"
+detector_oracle,new_color,73,1,6.49,,12.6,0.33,0.0,"detect: box [160, 261, 211, 303] score 1.00 | motion: ok"
+detector_oracle,new_color,74,1,5.3,,12.6,0.33,0.01,"detect: box [275, 247, 315, 288] score 1.00 | motion: ok"
+detector_oracle,new_color,75,1,6.03,,12.6,0.37,0.01,"detect: box [223, 178, 269, 220] score 1.00 | motion: ok"
+detector_oracle,new_color,76,1,5.38,,12.6,0.35,0.01,"detect: box [200, 276, 247, 320] score 1.00 | motion: ok"
+detector_oracle,new_color,77,1,7.68,,12.6,0.34,0.0,"detect: box [169, 238, 219, 278] score 1.00 | motion: ok"
+detector_oracle,new_color,78,1,5.59,,12.6,0.36,0.0,"detect: box [257, 180, 299, 222] score 1.00 | motion: ok"
+detector_oracle,new_color,79,1,5.5,,12.6,0.41,0.01,"detect: box [290, 245, 330, 285] score 1.00 | motion: ok"
+detector_oracle,new_color,80,1,6.6,,12.6,0.37,0.0,"detect: box [194, 231, 242, 271] score 1.00 | motion: ok"
+detector_oracle,new_color,81,1,5.71,,12.6,0.35,0.01,"detect: box [198, 280, 245, 324] score 1.00 | motion: ok"
+detector_oracle,new_color,82,1,5.37,,12.6,0.35,0.01,"detect: box [302, 198, 342, 238] score 1.00 | motion: ok"
+detector_oracle,new_color,83,1,5.97,,12.6,0.34,0.01,"detect: box [304, 167, 344, 210] score 1.00 | motion: ok"
+detector_oracle,new_color,84,1,5.78,,12.6,0.34,0.0,"detect: box [221, 178, 267, 219] score 1.00 | motion: ok"
+detector_oracle,new_color,85,1,6.37,,12.6,0.35,0.0,"detect: box [145, 267, 197, 310] score 1.00 | motion: ok"
+detector_oracle,new_color,86,1,5.5,,12.6,0.33,0.0,"detect: box [286, 248, 326, 288] score 1.00 | motion: ok"
+detector_oracle,new_color,87,1,5.58,,12.6,0.34,0.0,"detect: box [339, 181, 381, 223] score 1.00 | motion: ok"
+detector_oracle,new_color,88,1,6.0,,12.6,0.33,0.01,"detect: box [165, 264, 216, 306] score 1.00 | motion: ok"
+detector_oracle,new_color,89,1,5.51,,12.6,0.34,0.01,"detect: box [293, 248, 332, 288] score 1.00 | motion: ok"
+detector_oracle,new_color,90,1,5.71,,12.6,0.33,0.0,"detect: box [200, 248, 247, 289] score 1.00 | motion: ok"
+detector_oracle,new_color,91,1,6.4,,12.6,0.34,0.01,"detect: box [192, 175, 240, 217] score 1.00 | motion: ok"
+detector_oracle,new_color,92,1,5.38,,12.6,0.34,0.0,"detect: box [286, 184, 326, 225] score 1.00 | motion: ok"
+detector_oracle,new_color,93,1,5.26,,12.6,0.36,0.0,"detect: box [243, 262, 286, 304] score 1.00 | motion: ok"
+detector_oracle,new_color,94,1,5.54,,12.6,0.35,0.0,"detect: box [281, 191, 320, 232] score 1.00 | motion: ok"
+detector_oracle,new_color,95,0,6.23,knocked a distractor,12.6,0.36,83.81,"detect: box [171, 251, 221, 292] score 1.00 | motion: ok"
+detector_oracle,new_color,96,1,5.38,,12.6,0.34,0.01,"detect: box [303, 159, 342, 203] score 1.00 | motion: ok"
+detector_oracle,new_color,97,1,6.44,,12.6,0.35,0.0,"detect: box [340, 163, 382, 206] score 1.00 | motion: ok"
+detector_oracle,new_color,98,1,7.86,,12.6,0.35,0.0,"detect: box [171, 237, 221, 277] score 1.00 | motion: ok"
+detector_oracle,new_color,99,1,6.78,,12.6,0.37,0.01,"detect: box [244, 281, 287, 325] score 1.00 | motion: ok"
