@@ -3,4 +3,9 @@ __pycache__/
 .venv/
 runs/
 logs/
+outputs/
 data/
+
+# built by isaaclab_ur7e/scripts/build_robot_usd.py (NVIDIA meshes)
+isaaclab_ur7e/ur7e_tasks/assets/
+*.egg-info/

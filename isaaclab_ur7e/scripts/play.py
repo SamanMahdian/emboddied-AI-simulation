@@ -207,5 +207,6 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
 if __name__ == "__main__":
     # run the main function
     main()
-    # close sim app
-    simulation_app.close()
+    # simulation_app.close() hangs here with the DirectX 12 renderer, so exit directly
+    sys.stdout.flush()
+    os._exit(0)

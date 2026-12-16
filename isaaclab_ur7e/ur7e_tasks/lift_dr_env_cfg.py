@@ -10,7 +10,7 @@ from isaaclab.utils import configclass
 from isaaclab.utils.noise import UniformNoiseCfg as Unoise
 
 from . import mdp
-from .lift_env_cfg import ARM, UR7eBeakerLiftEnvCfg
+from .lift_env_cfg import ARM, ObservationsCfg, UR7eBeakerLiftEnvCfg
 
 # one place for all ranges, so evaluate.py can use the same numbers
 DR = {
@@ -23,9 +23,22 @@ DR = {
 
 
 @configclass
+class DRObservationsCfg(ObservationsCfg):
+    # the critic is only used in training, so it may see the real beaker position without noise
+    critic: ObservationsCfg.PolicyCfg = ObservationsCfg.PolicyCfg()
+
+
+@configclass
 class UR7eBeakerLiftDREnvCfg(UR7eBeakerLiftEnvCfg):
+    observations: DRObservationsCfg = DRObservationsCfg()
+
     def __post_init__(self):
         super().__post_init__()
+        # see mdp.joint_vel_l2_capped
+        self.rewards.joint_vel.func = mdp.joint_vel_l2_capped
+        self.observations.policy.joint_vel.clip = (-6.0, 6.0)
+        self.observations.critic.joint_vel.clip = (-6.0, 6.0)
+
         n = DR["beaker_pos_noise"]
         self.observations.policy.beaker_pos.noise = Unoise(n_min=-n, n_max=n)
 

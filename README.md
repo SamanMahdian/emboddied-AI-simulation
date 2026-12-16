@@ -40,10 +40,10 @@ rebuilt from scratch with public robot models only.
 | project | sim | what it shows | key result |
 |---|---|---|---|
 | [Reach with PPO: UR7e vs. Panda](reach-mujoco-ppo) | MuJoCo | the same reach env and PPO settings on a 6- and a 7-joint arm | both 100 % success; median error UR7e 2.9 mm, Panda 6.6 mm |
-| [Reach with PPO on GPU](ur7e-reach-isaaclab) | Isaac Lab | GPU-parallel RL with rsl_rl | needs a GPU, see project |
-| [Beaker lift with RL](ur7e-beaker-lift-isaaclab) | Isaac Lab | reward design for grasping and lifting a beaker without tipping it | needs a GPU, see project |
-| [Pick and place with RL](ur7e-pick-place-isaaclab) | Isaac Lab | placing upright and releasing | needs a GPU, see project |
-| [Robustness study](beaker-lift-robustness) | Isaac Lab | domain randomization vs. heavier, slippery beakers and noisy positions | needs a GPU, see project |
+| [Reach with PPO on GPU](ur7e-reach-isaaclab) | Isaac Lab | GPU-parallel RL with rsl_rl | 100 % success, median error 3.8 mm, 15 min training |
+| [Beaker lift with RL](ur7e-beaker-lift-isaaclab) | Isaac Lab | reward design for grasping and lifting a beaker without tipping it | 99.4 % success, median 1.1 mm from the goal, 41 min training |
+| [Pick and place with RL](ur7e-pick-place-isaaclab) | Isaac Lab | placing upright and releasing | 98.6 % success, median 6.9 mm from the spot, 59 min training |
+| [Robustness study](beaker-lift-robustness) | Isaac Lab | domain randomization vs. heavier, slippery beakers and noisy positions | 95.6 % instead of 75.8 % success with 2 cm position noise |
 
 ### Imitation learning and deployment
 
@@ -55,9 +55,9 @@ rebuilt from scratch with public robot models only.
 
 **About the results.** Every number in this repository comes from a run I did,
 and each project README says how to reproduce it. The MuJoCo projects ran on a
-4-core CPU (Linux, Python 3.13, MuJoCo 4.1). The Isaac Lab projects need an
-NVIDIA GPU; their code is complete, but their READMEs say "not trained yet"
-until I have trained them on my RTX 4060 Ti.
+4-core CPU (Linux, Python 3.13, MuJoCo 4.1). The Isaac Lab projects were
+trained and tested on my PC with an RTX 4060 Ti (8 GB, Windows 11), 4096
+environments in parallel, one seed per policy.
 
 ## Robots
 
@@ -67,7 +67,7 @@ until I have trained them on my RTX 4060 Ti.
 | Reach | 850 mm | 855 mm |
 | Gripper stroke | 140 mm, linkage | 80 mm, parallel fingers |
 | MuJoCo model | Menagerie UR5e (same DH and masses as the UR7e) with exact DH values + robosuite 2F-140 | Menagerie Panda |
-| Isaac Lab model | Isaac Sim UR5e USD with the 2F-140 variant | - |
+| Isaac Lab model | Isaac Sim UR5e USD + the 2F-140 from the UR10e asset, joined by a script | - |
 
 ## Repository layout
 
@@ -108,12 +108,12 @@ python mujoco-task-suite/run_suite.py --episodes 10
 Linux / macOS: `python3 -m venv .venv && source .venv/bin/activate`, the rest
 is the same. For rendering without a display set `MUJOCO_GL=egl`.
 
-**Isaac Lab projects** need Isaac Sim 5.1 / Isaac Lab 2.3.2 and an NVIDIA GPU, see
-[isaaclab_ur7e](isaaclab_ur7e/README.md) for the install steps (Windows and Linux).
+**Isaac Lab projects** need Isaac Sim 5.0 / Isaac Lab 2.3.2 and an NVIDIA GPU, see
+[isaaclab_ur7e](isaaclab_ur7e/README.md) for the install steps (Windows).
 
 ## Tools
 
-MuJoCo 4.1 (MjSpec, offscreen rendering), Isaac Lab 2.3.2 / Isaac Sim 5.1,
+MuJoCo 4.1 (MjSpec, offscreen rendering), Isaac Lab 2.3.2 / Isaac Sim 5.0,
 Stable-Baselines3 and rsl_rl (PPO), PyTorch, Gymnasium, ur_rtde, URSim,
 OWLv2 (open-vocabulary detection), NumPy, pandas, Matplotlib.
 

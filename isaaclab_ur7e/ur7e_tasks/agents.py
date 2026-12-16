@@ -41,9 +41,10 @@ class LiftPPORunnerCfg(RslRlOnPolicyRunnerCfg):
     save_interval = 50
     experiment_name = "ur7e_beaker_lift"
     policy = RslRlPpoActorCriticCfg(
-        init_noise_std=1.0,
-        actor_obs_normalization=False,
-        critic_obs_normalization=False,
+        init_noise_std=0.5,
+        # the goal and beaker positions only vary by a few cm, without normalization the policy ignores the goal
+        actor_obs_normalization=True,
+        critic_obs_normalization=True,
         actor_hidden_dims=[256, 128, 64],
         critic_hidden_dims=[256, 128, 64],
         activation="elu",
@@ -52,7 +53,7 @@ class LiftPPORunnerCfg(RslRlOnPolicyRunnerCfg):
         value_loss_coef=1.0,
         use_clipped_value_loss=True,
         clip_param=0.2,
-        entropy_coef=0.006,
+        entropy_coef=0.004,
         num_learning_epochs=5,
         num_mini_batches=4,
         learning_rate=1.0e-4,
@@ -66,11 +67,19 @@ class LiftPPORunnerCfg(RslRlOnPolicyRunnerCfg):
 
 @configclass
 class PickPlacePPORunnerCfg(LiftPPORunnerCfg):
-    max_iterations = 3000
+    max_iterations = 2500
     experiment_name = "ur7e_beaker_pick_place"
+
+    def __post_init__(self):
+        self.algorithm.entropy_coef = 0.004
 
 
 @configclass
 class LiftDRPPORunnerCfg(LiftPPORunnerCfg):
-    max_iterations = 2000
+    max_iterations = 1000  # on top of a finished lift policy (train.py --init_from)
     experiment_name = "ur7e_beaker_lift_dr"
+    obs_groups = {"policy": ["policy"], "critic": ["critic"]}
+
+    def __post_init__(self):
+        # with 0.004 the exploration noise kept growing and the finished policy got worse again
+        self.algorithm.entropy_coef = 0.0005

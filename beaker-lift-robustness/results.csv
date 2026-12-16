@@ -1,0 +1,9 @@
+label,task,checkpoint,episodes,success_pct
+nominal,UR7e-Beaker-Lift-v0,logs/rsl_rl/ur7e_beaker_lift/2026-12-15_14-29-59_lift_final/model_1499.pt,1000,99.4
+heavy_0.25kg,UR7e-Beaker-Lift-v0,logs/rsl_rl/ur7e_beaker_lift/2026-12-15_14-29-59_lift_final/model_1499.pt,1000,99.8
+slippery_0.4,UR7e-Beaker-Lift-v0,logs/rsl_rl/ur7e_beaker_lift/2026-12-15_14-29-59_lift_final/model_1499.pt,1000,99.8
+noise_2cm,UR7e-Beaker-Lift-v0,logs/rsl_rl/ur7e_beaker_lift/2026-12-15_14-29-59_lift_final/model_1499.pt,1000,75.8
+nominal,UR7e-Beaker-Lift-v0,logs/rsl_rl/ur7e_beaker_lift_dr/2026-12-16_16-12-21_dr_ft2/model_999.pt,1000,100.0
+heavy_0.25kg,UR7e-Beaker-Lift-v0,logs/rsl_rl/ur7e_beaker_lift_dr/2026-12-16_16-12-21_dr_ft2/model_999.pt,1000,100.0
+slippery_0.4,UR7e-Beaker-Lift-v0,logs/rsl_rl/ur7e_beaker_lift_dr/2026-12-16_16-12-21_dr_ft2/model_999.pt,1000,100.0
+noise_2cm,UR7e-Beaker-Lift-v0,logs/rsl_rl/ur7e_beaker_lift_dr/2026-12-16_16-12-21_dr_ft2/model_999.pt,1000,95.6

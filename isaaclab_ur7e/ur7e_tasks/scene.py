@@ -30,7 +30,7 @@ BEAKER_CFG = RigidObjectCfg(
         mass_props=sim_utils.MassPropertiesCfg(mass=BEAKER_MASS),
         collision_props=sim_utils.CollisionPropertiesCfg(),
         physics_material=sim_utils.RigidBodyMaterialCfg(static_friction=0.8, dynamic_friction=0.8),
-        visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(0.75, 0.88, 0.95), opacity=0.5, roughness=0.1),
+        visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(0.25, 0.55, 0.85), roughness=0.2),
     ),
 )
 

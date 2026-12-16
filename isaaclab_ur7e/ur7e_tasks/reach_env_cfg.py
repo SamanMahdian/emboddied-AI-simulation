@@ -41,7 +41,8 @@ class ObservationsCfg:
     @configclass
     class PolicyCfg(ObsGroup):
         joint_pos = ObsTerm(func=mdp.joint_pos_rel, params={"asset_cfg": ARM}, noise=Unoise(n_min=-0.01, n_max=0.01))
-        joint_vel = ObsTerm(func=mdp.joint_vel_rel, params={"asset_cfg": ARM}, noise=Unoise(n_min=-0.01, n_max=0.01))
+        joint_vel = ObsTerm(func=mdp.joint_vel_rel, params={"asset_cfg": ARM}, noise=Unoise(n_min=-0.01, n_max=0.01),
+                            clip=(-6.0, 6.0))  # see mdp.joint_vel_l2_capped
         tcp_pos = ObsTerm(func=mdp.tcp_pos_b)
         target = ObsTerm(func=mdp.generated_commands, params={"command_name": "ee_pose"})
         actions = ObsTerm(func=mdp.last_action)
@@ -55,6 +56,7 @@ class ObservationsCfg:
 
 @configclass
 class EventCfg:
+    reset_all = EventTerm(func=mdp.reset_scene_to_default, mode="reset")  # also the gripper joints
     reset_robot_joints = EventTerm(
         func=mdp.reset_joints_by_offset,
         mode="reset",
@@ -68,7 +70,7 @@ class RewardsCfg:
     position_fine = RewTerm(func=mdp.tcp_goal_distance_tanh, weight=0.1, params={"command_name": "ee_pose", "std": 0.1})
     pointing_down = RewTerm(func=mdp.tool_pointing_down, weight=0.05)
     action_rate = RewTerm(func=mdp.action_rate_l2, weight=-1e-4)
-    joint_vel = RewTerm(func=mdp.joint_vel_l2, weight=-1e-4, params={"asset_cfg": ARM})
+    joint_vel = RewTerm(func=mdp.joint_vel_l2_capped, weight=-1e-4, params={"asset_cfg": ARM})
 
 
 @configclass
@@ -101,6 +103,7 @@ class UR7eReachEnvCfg(ManagerBasedRLEnvCfg):
         self.sim.render_interval = self.decimation
         self.viewer.eye = (1.8, 1.4, 1.0)
         self.viewer.lookat = (0.4, 0.0, 0.2)
+        self.viewer.origin_type = "env"
 
 
 @configclass

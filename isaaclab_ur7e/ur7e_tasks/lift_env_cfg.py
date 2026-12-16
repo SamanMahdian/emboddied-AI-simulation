@@ -25,7 +25,7 @@ class CommandsCfg:
     object_pose = mdp.UniformPoseCommandCfg(
         asset_name="robot",
         body_name=FLANGE_BODY,
-        resampling_time_range=(6.0, 6.0),
+        resampling_time_range=(7.0, 7.0),  # longer than the episode: one goal per episode
         debug_vis=True,
         ranges=mdp.UniformPoseCommandCfg.Ranges(
             pos_x=(0.40, 0.60), pos_y=(-0.20, 0.20), pos_z=(0.20, 0.35), roll=(0.0, 0.0), pitch=(0.0, 0.0), yaw=(0.0, 0.0)
@@ -80,14 +80,17 @@ class EventCfg:
 @configclass
 class RewardsCfg:
     reaching = RewTerm(func=mdp.tcp_beaker_distance_tanh, weight=1.0, params={"std": 0.1})
+    reaching_fine = RewTerm(func=mdp.tcp_beaker_distance_tanh, weight=2.0, params={"std": 0.05})
+    pointing_down = RewTerm(func=mdp.tool_pointing_down, weight=0.1)
+    closing = RewTerm(func=mdp.closing_on_beaker, weight=2.0)
     lifted = RewTerm(func=mdp.beaker_lifted, weight=15.0, params={"minimal_height": 0.04})
     goal_tracking = RewTerm(
         func=mdp.beaker_goal_distance_tanh, weight=16.0,
         params={"std": 0.3, "minimal_height": 0.04, "command_name": "object_pose"},
     )
     goal_tracking_fine = RewTerm(
-        func=mdp.beaker_goal_distance_tanh, weight=5.0,
-        params={"std": 0.05, "minimal_height": 0.04, "command_name": "object_pose"},
+        func=mdp.beaker_goal_distance_tanh, weight=10.0,
+        params={"std": 0.1, "minimal_height": 0.04, "command_name": "object_pose"},
     )
     tilt = RewTerm(func=mdp.beaker_tilt_penalty, weight=-2.0)
     action_rate = RewTerm(func=mdp.action_rate_l2, weight=-1e-4)
@@ -103,8 +106,8 @@ class TerminationsCfg:
 
 @configclass
 class CurriculumCfg:
-    action_rate = CurrTerm(func=mdp.modify_reward_weight, params={"term_name": "action_rate", "weight": -1e-1, "num_steps": 10000})
-    joint_vel = CurrTerm(func=mdp.modify_reward_weight, params={"term_name": "joint_vel", "weight": -1e-1, "num_steps": 10000})
+    action_rate = CurrTerm(func=mdp.modify_reward_weight, params={"term_name": "action_rate", "weight": -1e-2, "num_steps": 15000})
+    joint_vel = CurrTerm(func=mdp.modify_reward_weight, params={"term_name": "joint_vel", "weight": -1e-2, "num_steps": 15000})
 
 
 @configclass
@@ -129,6 +132,7 @@ class UR7eBeakerLiftEnvCfg(ManagerBasedRLEnvCfg):
         self.sim.physx.friction_correlation_distance = 0.00625
         self.viewer.eye = (1.8, 1.4, 1.0)
         self.viewer.lookat = (0.4, 0.0, 0.2)
+        self.viewer.origin_type = "env"
 
 
 @configclass
