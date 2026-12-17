@@ -11,3 +11,6 @@ class TubePPORunnerCfg(LiftPPORunnerCfg):
 
     def __post_init__(self):
         self.algorithm.gamma = 0.99  # slow motion, so it has to look further ahead
+        # with 0.5 and 0.004 the policy stopped trying new things before it had found the hole
+        self.policy.init_noise_std = 0.8
+        self.algorithm.entropy_coef = 0.008

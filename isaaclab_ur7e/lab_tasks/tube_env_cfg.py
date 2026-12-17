@@ -57,8 +57,11 @@ class RewardsCfg:
     reaching_fine = RewTerm(func=mdp.near_cap, weight=2.0, params={"std": 0.02})
     closing = RewTerm(func=mdp.closing, weight=3.0)
     lifted = RewTerm(func=mdp.lifted, weight=12.0)
-    transport = RewTerm(func=mdp.transport, weight=12.0)
-    transport_fine = RewTerm(func=mdp.transport_fine, weight=10.0, params={"std": 0.02})
+    # three ranges: the whole way, the last 10 cm, the last 2 cm. With only the first and the last one the policy
+    # got to the rack, but not over the hole.
+    transport = RewTerm(func=mdp.transport, weight=15.0)
+    transport_mid = RewTerm(func=mdp.transport_fine, weight=10.0, params={"std": 0.08})
+    transport_fine = RewTerm(func=mdp.transport_fine, weight=10.0, params={"std": 0.015})
     inserted = RewTerm(func=mdp.inserted, weight=30.0)
     released = RewTerm(func=mdp.released, weight=20.0)
     placed = RewTerm(func=mdp.placed, weight=30.0)

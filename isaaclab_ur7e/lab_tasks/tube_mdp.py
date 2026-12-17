@@ -156,7 +156,7 @@ def lifted(env):
     return torch.maximum(up, over_hole) * upright(env)
 
 
-def transport(env, max_distance=0.6):
+def transport(env, max_distance=0.45):
     """The same for every centimetre towards the goal hole."""
     return lifted(env) * was_lifted(env) * (1.0 - hole_distance(env) / max_distance).clamp(min=0.0)
 
