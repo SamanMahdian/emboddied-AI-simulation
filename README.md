@@ -45,7 +45,7 @@ rebuilt from scratch with public robot models only.
 | [Pick and place with RL](ur7e-pick-place-isaaclab) | Isaac Lab | placing upright and releasing | 98.6 % success, median 6.9 mm from the spot, 59 min training |
 | [Pick and place over a barrier](ur7e-obstacle-pick-place-isaaclab) | Isaac Lab | mobile cart with wrist and stand camera, training in stages | 99.2 % success without touching the barrier, but 1.06 m/s instead of the planned 0.5 m/s |
 | [Side grasp, 500 ml beaker](ur7e-side-grasp-isaaclab) | Isaac Lab | horizontal gripper, speed limit in the controller, barrier | 97.5 % success, 0.31 m/s |
-| [Pouring 100 ml](ur7e-pouring-isaaclab) | Isaac Lab | two beakers with beads as liquid, training in stages, last part learned from a rule | 79.9 % success, 86.4 % within 10 ml |
+| [Pouring 100 ml](ur7e-pouring-isaaclab) | Isaac Lab | two beakers with beads as liquid, training in stages, last part learned from a rule | 80 to 83 % success, 87 % within 10 ml |
 | [Robustness study](beaker-lift-robustness) | Isaac Lab | domain randomization vs. heavier, slippery beakers and noisy positions | 95.6 % instead of 75.8 % success with 2 cm position noise |
 
 ### Imitation learning and deployment

@@ -6,7 +6,7 @@ Task code: [isaaclab_ur7e](../isaaclab_ur7e) (`UR7e-Beaker-Pour-v0`).
 
 ![views](media/views.gif)
 
-The video is played at double speed. It shows a try that does not count as a success: two beads land on the table.
+The video is played at double speed. It shows a good try. I recorded four, and in two of them beads landed on the table.
 
 **At a glance**
 
@@ -15,7 +15,7 @@ The video is played at double speed. It shows a try that does not count as a suc
 | Goal | 100 ml +- 10 ml in the second beaker, nothing spilled, both beakers upright at the end |
 | Method | PPO in stages, then the end of the pouring learned from a simple rule (DAgger) |
 | Stack | Isaac Lab 2.3.2, rsl_rl PPO |
-| Result | 79.9 % success over 1000 episodes, 86.4 % within 10 ml |
+| Result | 79.9 % and 83.2 % success in two tests with 1000 episodes each, 87 % within 10 ml |
 
 ## Beads instead of liquid
 
@@ -39,18 +39,18 @@ per second. Turning back is not slowed down.
 
 ## Results
 
-1000 episodes, 250 envs, one seed (123). The policy runs without the rule:
+1000 episodes, 250 envs, two seeds. The policy runs without the rule:
 
-| | |
-|---|---|
-| success | 79.9 % |
-| poured within 10 ml / 20 ml | 86.4 % / 92.2 % |
-| poured amount, median / mean | 100 ml / 95 ml |
-| beads outside the beakers at the end | 9.4 % of the episodes |
-| second beaker pushed away or tipped over | 6.8 % |
-| first beaker tipped over | 0.2 % |
-| tilt of the first beaker at the end, median | 4 deg |
-| top gripper speed, median | 0.32 m/s |
+| | seed 123 | seed 7 |
+|---|---|---|
+| success | 79.9 % | 83.2 % |
+| poured within 10 ml / 20 ml | 86.4 % / 92.2 % | 87.3 % / 93.3 % |
+| poured amount, median / mean | 100 ml / 95 ml | 100 ml / 96 ml |
+| beads outside the beakers at the end | 9.4 % of the episodes | 7.3 % |
+| second beaker pushed away or tipped over | 6.8 % | 5.7 % |
+| first beaker tipped over | 0.2 % | 0.1 % |
+| tilt of the first beaker at the end, median | 4 deg | 4 deg |
+| top gripper speed, median | 0.32 m/s | 0.32 m/s |
 
 | | |
 |---|---|
@@ -63,7 +63,7 @@ per second. Turning back is not slowed down.
   tries were within 10 ml, and it never turned the beaker upright again: 0 % success. More reward for that didn't help.
 - **Too fast.** Beads keep rolling out while the beaker turns back. When I tested the rule with faster tilting (0.05 rad/s),
   it reached 40 % instead of about 80 %.
-- **My test was wrong.** It first said 86.6 %. Some spilled beads weren't counted. I noticed because of the two beads in the video.
+- **My test was wrong.** It first said 86.6 %. Some spilled beads weren't counted. I noticed because two beads were on the table in my first video.
 - **Training on with PPO after stage 4 didn't help.** Three tries: one got worse from too much exploration noise, one
   collapsed because the learning rate was far too high, and one stayed about the same until I stopped it.
 
@@ -88,7 +88,7 @@ python isaaclab_ur7e/scripts/record_views.py --task UR7e-Beaker-Pour-Play-v0 --c
 - Beads are not a liquid. They don't slosh, drip or run down the glass, and the amount only comes in steps of 10 ml.
 - The policy knows how many beads are in each beaker. A real robot would need a scale or a camera for that.
 - It gets the exact positions of both beakers from the simulation, not from the cameras.
-- In 6.8 % of the episodes the second beaker gets pushed or knocked over. I haven't found out yet what touches it.
+- In about 6 % of the episodes the second beaker gets pushed or knocked over. I haven't found out yet what touches it.
 - My policy comes from eight training runs in a row (five without beads, three with), and I changed rewards between them. I haven't tested the
   steps above from zero with the final settings.
-- Tested with one seed only.
+- One policy, tested with two seeds. I haven't repeated the training with another seed.
