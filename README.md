@@ -85,6 +85,7 @@ environments in parallel, one training seed per policy.
 ├── beaker-lift-imitation/
 ├── lab-pipelines-comparison/
 ├── ur-policy-to-ursim/
+├── policies/                   the trained Isaac Lab policies (.pt and .onnx), Apache 2.0
 ├── isaaclab_ur7e/              Isaac Lab task package used by the 7 Isaac Lab projects
 ├── ur7e-reach-isaaclab/
 ├── ur7e-beaker-lift-isaaclab/
@@ -125,8 +126,9 @@ OWLv2 (open-vocabulary detection), NumPy, pandas, Matplotlib.
 
 ## Credits and licenses
 
-My code is MIT licensed. Robot models keep their own licenses, with a copy
-next to each model:
+My code is [MIT licensed](LICENSE). The trained policies in [policies](policies) are licensed under [Apache 2.0](policies/LICENSE).
+`train.py`, `play.py` and `cli_args.py` in `isaaclab_ur7e/scripts` come from Isaac Lab
+([BSD-3-Clause](isaaclab_ur7e/LICENSE-IsaacLab)). Robot models keep their own licenses, with a copy next to each model:
 
 - UR5e and Franka Emika Panda: [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie) (BSD-3-Clause and Apache-2.0)
 - Robotiq 2F-140: [robosuite](https://github.com/ARISE-Initiative/robosuite) (MIT)

@@ -99,6 +99,7 @@ The second one prints the joint and body names, checks the names in
 | `scripts/build_beaker_usd.py` | builds the 500 ml glass beaker for the videos |
 | `scripts/transfer_to_pouring.py` | start policy for pouring from a side grasp policy |
 | `scripts/teach_turn_back.py` | teaches the pouring policy when to turn the beaker back, from a simple rule |
+| `scripts/export_policy.py` | small policy file for publishing and an ONNX version, see [policies](../policies) |
 | `scripts/set_noise.py` | changes the exploration noise of one action in a checkpoint |
 | `scripts/plot_tb.py` | plots from the tensorboard logs |
 
