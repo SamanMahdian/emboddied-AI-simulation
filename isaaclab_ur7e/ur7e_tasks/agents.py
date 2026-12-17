@@ -75,6 +75,32 @@ class PickPlacePPORunnerCfg(LiftPPORunnerCfg):
 
 
 @configclass
+class ObstaclePPORunnerCfg(PickPlacePPORunnerCfg):
+    max_iterations = 2000  # on top of a finished pick and place policy (train.py --init_from)
+    experiment_name = "ur7e_beaker_obstacle"
+
+    def __post_init__(self):
+        # lower than for pick and place, so the finished policy doesn't lose its precision again
+        self.algorithm.entropy_coef = 0.001
+
+
+@configclass
+class SidePPORunnerCfg(PickPlacePPORunnerCfg):
+    max_iterations = 3000
+    experiment_name = "ur7e_beaker_side"
+
+    def __post_init__(self):
+        # the arm is 4 times slower here, so the policy has to look further ahead
+        self.algorithm.gamma = 0.99
+
+
+@configclass
+class PourPPORunnerCfg(SidePPORunnerCfg):
+    max_iterations = 3000
+    experiment_name = "ur7e_beaker_pour"
+
+
+@configclass
 class LiftDRPPORunnerCfg(LiftPPORunnerCfg):
     max_iterations = 1000  # on top of a finished lift policy (train.py --init_from)
     experiment_name = "ur7e_beaker_lift_dr"

@@ -7,9 +7,13 @@ Shared code for the Isaac Lab projects in this repo:
 | `UR7e-Reach-v0` | [ur7e-reach-isaaclab](../ur7e-reach-isaaclab) |
 | `UR7e-Beaker-Lift-v0` | [ur7e-beaker-lift-isaaclab](../ur7e-beaker-lift-isaaclab) |
 | `UR7e-Beaker-PickPlace-v0` | [ur7e-pick-place-isaaclab](../ur7e-pick-place-isaaclab) |
+| `UR7e-Beaker-Obstacle-v0`, `UR7e-Beaker-Obstacle-Strict-v0` | [ur7e-obstacle-pick-place-isaaclab](../ur7e-obstacle-pick-place-isaaclab) |
+| `UR7e-Beaker-Side-v0` | [ur7e-side-grasp-isaaclab](../ur7e-side-grasp-isaaclab) |
+| `UR7e-Beaker-Pour-Dry-v0`, `UR7e-Beaker-Pour-v0` | [ur7e-pouring-isaaclab](../ur7e-pouring-isaaclab) |
 | `UR7e-Beaker-Lift-DR-v0` | [beaker-lift-robustness](../beaker-lift-robustness) |
 
-Each one also has a `-Play-v0` version with 16 envs and no observation noise.
+Each one also has a `-Play-v0` version with 16 envs and no observation noise (obstacle, side grasp and pouring:
+1 env and all cameras, for `record_views.py`).
 
 What failed during training and how I fixed it, with videos: [TRAINING_NOTES.md](TRAINING_NOTES.md)
 
@@ -82,12 +86,20 @@ The second one prints the joint and body names, checks the names in
 | `isaac_env.bat` | sets the Isaac Sim paths and activates the environment |
 | `ur7e_tasks/robot.py` | UR7e + 2F-140 articulation (UR5e arm, same kinematics as the UR7e) |
 | `ur7e_tasks/scene.py` | table and 250 ml beaker |
+| `ur7e_tasks/cart_scene.py` | mobile cart, barrier, wrist camera and ZED 2i |
+| `ur7e_tasks/actions.py` | joint action with a speed and acceleration limit, and slow tilting for pouring |
+| `ur7e_tasks/pour_scene.py`, `pour_mdp.py` | two hollow beakers with beads, and the terms for pouring |
 | `ur7e_tasks/mdp.py` | TCP, beaker observations, rewards and terminations |
 | `ur7e_tasks/*_env_cfg.py` | one config per task |
 | `ur7e_tasks/agents.py` | rsl_rl PPO settings |
 | `scripts/train.py`, `play.py`, `cli_args.py` | Isaac Lab's rsl_rl scripts (v2.3.2, BSD-3), they also import `ur7e_tasks` and exit directly at the end. I added `--init_from` to `train.py`, to start from a finished policy |
 | `scripts/build_robot_usd.py`, `check_asset.py` | build and check the robot, see above |
 | `scripts/evaluate.py` | success rate over N episodes, plus fixed test conditions for the robustness study |
+| `scripts/record_views.py` | videos from all cameras of the cart scene |
+| `scripts/build_beaker_usd.py` | builds the 500 ml glass beaker for the videos |
+| `scripts/transfer_to_pouring.py` | start policy for pouring from a side grasp policy |
+| `scripts/teach_turn_back.py` | teaches the pouring policy when to turn the beaker back, from a simple rule |
+| `scripts/set_noise.py` | changes the exploration noise of one action in a checkpoint |
 | `scripts/plot_tb.py` | plots from the tensorboard logs |
 
 ## Notes for an 8 GB GPU

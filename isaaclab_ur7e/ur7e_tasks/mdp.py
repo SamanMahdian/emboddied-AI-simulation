@@ -13,8 +13,8 @@ from isaaclab.utils.math import combine_frame_transforms, quat_apply, subtract_f
 
 from .robot import FINGER_BODIES, FLANGE_BODY, GRIPPER_JOINT, PAD_OFFSETS
 
-BEAKER_HALF_HEIGHT = 0.0475
 GRIPPER_ON_BEAKER = 0.42  # finger_joint angle when the pads touch the 70 mm beaker
+PAD_GAP_OPEN = 0.1444  # m between the pads with the gripper open
 
 
 # ---------- helpers ----------
@@ -46,10 +46,16 @@ def command_pos_w(env, command_name, robot_cfg=SceneEntityCfg("robot")):
     return pos_w
 
 
+def gripper_on_beaker(env, object_cfg=SceneEntityCfg("object")):
+    """finger_joint angle when the pads touch the beaker of this task (0.42 for 70 mm, linear in the gap)."""
+    diameter = 2 * env.scene[object_cfg.name].cfg.spawn.radius
+    return GRIPPER_ON_BEAKER * (PAD_GAP_OPEN - diameter) / (PAD_GAP_OPEN - 0.07)
+
+
 def beaker_height(env, object_cfg=SceneEntityCfg("object")):
     """Height of the beaker bottom above its start height (table top)."""
     obj: RigidObject = env.scene[object_cfg.name]
-    return obj.data.root_pos_w[:, 2] - env.scene.env_origins[:, 2] - BEAKER_HALF_HEIGHT
+    return obj.data.root_pos_w[:, 2] - env.scene.env_origins[:, 2] - obj.cfg.spawn.height / 2
 
 
 def beaker_upright(env, object_cfg=SceneEntityCfg("object")):
@@ -130,7 +136,7 @@ def closing_on_beaker(env, max_distance=0.03, object_cfg=SceneEntityCfg("object"
     """
     obj: RigidObject = env.scene[object_cfg.name]
     near = torch.norm(obj.data.root_pos_w - tcp_pos_w(env), dim=-1) < max_distance
-    return near.float() * upright_factor(env) * (gripper_pos(env)[:, 0] / GRIPPER_ON_BEAKER).clamp(0.0, 1.0)
+    return near.float() * upright_factor(env) * (gripper_pos(env)[:, 0] / gripper_on_beaker(env)).clamp(0.0, 1.0)
 
 
 def pointing_down_at_beaker(env, std=0.1):
@@ -231,9 +237,108 @@ def beaker_released(env, command_name, std=0.05):
     without a reward for the first one the policy keeps holding on.
     """
     on_table = 1.0 - (beaker_height(env) / 0.03).clamp(0.0, 1.0)
-    opened = 1.0 - (gripper_pos(env)[:, 0] / GRIPPER_ON_BEAKER).clamp(0.0, 1.0)
+    opened = 1.0 - (gripper_pos(env)[:, 0] / gripper_on_beaker(env)).clamp(0.0, 1.0)
     command = (env.action_manager.action[:, -1] >= 0.0).float()  # positive = open
     return on_table * 0.5 * (opened + command) * on_spot_tanh(env, command_name, std)
+
+
+# ---------- rewards: grasp from the side ----------
+
+def gripper_level(env, robot_cfg=SceneEntityCfg("robot")):
+    """1 when the gripper lies horizontal with both fingers at the same height, 0 from about 37 deg on."""
+    pads = finger_pads_w(env.scene[robot_cfg.name])
+    fingers = pads[:, 0] - pads[:, 1]
+    slope = torch.maximum(tool_axis_w(env, robot_cfg)[:, 2].abs(), (fingers[:, 2] / fingers.norm(dim=-1).clamp(min=1e-6)).abs())
+    return ((1.0 - slope.square()).clamp(min=0.0).sqrt() - 0.8).clamp(min=0.0) / 0.2
+
+
+def grasp_distance(env, height, object_cfg=SceneEntityCfg("object")):
+    """TCP to the grasp point: on the beaker axis, height above the bottom."""
+    obj: RigidObject = env.scene[object_cfg.name]
+    up = torch.zeros_like(obj.data.root_pos_w)
+    up[:, 2] = height - obj.cfg.spawn.height / 2
+    return (obj.data.root_pos_w + quat_apply(obj.data.root_quat_w, up) - tcp_pos_w(env)).norm(dim=-1)
+
+
+def side_reaching(env, std, height):
+    """Close to the grasp point. Half of it only with a level gripper."""
+    return (1.0 - torch.tanh(grasp_distance(env, height) / std)) * 0.5 * (1.0 + gripper_level(env))
+
+
+def side_closing(env, height, max_distance=0.03):
+    """closing_on_beaker for the grasp from the side."""
+    near = (grasp_distance(env, height) < max_distance).float()
+    closed = (gripper_pos(env)[:, 0] / gripper_on_beaker(env)).clamp(0.0, 1.0)
+    return near * upright_factor(env) * gripper_level(env) * closed
+
+
+def side_lifted(env, command_name, minimal_height):
+    return beaker_lifted_or_on_spot(env, command_name, minimal_height) * gripper_level(env)
+
+
+def side_transport(env, command_name, std, minimal_height):
+    return side_lifted(env, command_name, minimal_height) * beaker_xy_goal_tanh(env, command_name, std)
+
+
+def side_transport_linear(env, command_name, minimal_height, max_distance=0.6):
+    """Pays the same for every centimetre towards the spot.
+
+    The tanh version is almost flat 50 cm away. The slow arm then just held the beaker up and never moved it.
+    """
+    xy_err = torch.norm(command_pos_w(env, command_name)[:, :2] - env.scene["object"].data.root_pos_w[:, :2], dim=-1)
+    return side_lifted(env, command_name, minimal_height) * (1.0 - xy_err / max_distance).clamp(min=0.0)
+
+
+# ---------- rewards: barrier and speed limit ----------
+
+def barrier_contact(env, threshold=1.0, sensor_name="barrier_contact"):
+    """1 while the robot or the beaker touches the barrier with more than 1 N."""
+    forces = env.scene[sensor_name].data.net_forces_w_history  # (envs, history, 1, 3)
+    return (forces.norm(dim=-1).amax(dim=(1, 2)) > threshold).float()
+
+
+def tcp_speed(env, robot_cfg=SceneEntityCfg("robot")):
+    """Speed of the point between the fingertips, m/s."""
+    robot: Articulation = env.scene[robot_cfg.name]
+    flange_id = robot.find_bodies(FLANGE_BODY)[0][0]
+    arm = tcp_pos_w(env, robot_cfg) - robot.data.body_link_pos_w[:, flange_id]
+    vel = robot.data.body_link_lin_vel_w[:, flange_id] + torch.cross(robot.data.body_link_ang_vel_w[:, flange_id], arm, dim=-1)
+    return vel.norm(dim=-1)
+
+
+def tcp_speed_excess(env, limit):
+    return (tcp_speed(env) - limit).clamp(0.0, 2.0)
+
+
+def _progress(env, start, end):
+    return min(max((env.common_step_counter - start) / (end - start), 0.0), 1.0)
+
+
+def raise_barrier(env, env_ids, height, start, end, asset_name="barrier"):
+    """Curriculum: the barrier comes out of the table slowly. Each env gets the new height at its next reset."""
+    barrier: RigidObject = env.scene[asset_name]
+    visible = height * _progress(env, start, end)
+    hidden = 0.005 if visible == 0.0 else 0.0  # really under the table surface at first
+    barrier.data.default_root_state[:, 2] = visible - height / 2 + 0.001 - hidden
+    return visible
+
+
+def lower_joint_speed_limit(env, env_ids, fast, slow, start, end, asset_cfg):
+    """Curriculum: joint speed limit from fast to slow (rad/s)."""
+    limit = fast + (slow - fast) * _progress(env, start, end)
+    if abs(getattr(env, "_joint_speed_limit", 0.0) - limit) > 0.01 or limit == slow != getattr(env, "_joint_speed_limit", 0.0):
+        env.scene[asset_cfg.name].write_joint_velocity_limit_to_sim(limit, joint_ids=asset_cfg.joint_ids)
+        env._joint_speed_limit = limit
+    return limit
+
+
+def ramp_reward_weight(env, env_ids, term_name, first, last, start, end):
+    """Curriculum: changes a reward weight slowly instead of in one jump."""
+    weight = first + (last - first) * _progress(env, start, end)
+    term = env.reward_manager.get_term_cfg(term_name)
+    term.weight = weight
+    env.reward_manager.set_term_cfg(term_name, term)
+    return weight
 
 
 # ---------- terminations ----------
@@ -241,3 +346,8 @@ def beaker_released(env, command_name, std=0.05):
 def beaker_fell(env, max_tilt_cos=0.5):
     """Beaker tipped over (more than 60 deg)."""
     return beaker_upright(env) < max_tilt_cos
+
+
+def barrier_hit(env):
+    """Robot or beaker touches the barrier."""
+    return barrier_contact(env) > 0

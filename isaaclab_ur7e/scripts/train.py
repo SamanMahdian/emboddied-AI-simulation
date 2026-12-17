@@ -29,6 +29,9 @@ parser.add_argument("--seed", type=int, default=None, help="Seed used for the en
 parser.add_argument(
     "--init_from", type=str, default=None, help="Start from the weights of this checkpoint (not in Isaac Lab's script)."
 )
+parser.add_argument(
+    "--critic_first", type=int, default=0, help="Iterations where only the critic learns (not in Isaac Lab's script)."
+)
 parser.add_argument("--max_iterations", type=int, default=None, help="RL Policy training iterations.")
 parser.add_argument(
     "--distributed", action="store_true", default=False, help="Run training with multiple GPUs or nodes."
@@ -221,6 +224,19 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     # dump the configuration into log-directory
     dump_yaml(os.path.join(log_dir, "params", "env.yaml"), env_cfg)
     dump_yaml(os.path.join(log_dir, "params", "agent.yaml"), agent_cfg)
+
+    # a policy that was changed by hand needs a critic that fits, otherwise the first updates destroy it
+    if args_cli.critic_first:
+        actor = [*runner.alg.policy.actor.parameters(), runner.alg.policy.std]
+        for param in actor:
+            param.requires_grad_(False)
+        runner.learn(num_learning_iterations=args_cli.critic_first, init_at_random_ep_len=True)
+        for param in actor:
+            param.requires_grad_(True)
+        # the policy didn't change, so the adaptive learning rate went up to its maximum
+        runner.alg.learning_rate = 1e-5
+        for group in runner.alg.optimizer.param_groups:
+            group["lr"] = 1e-5
 
     # run training
     runner.learn(num_learning_iterations=agent_cfg.max_iterations, init_at_random_ep_len=True)

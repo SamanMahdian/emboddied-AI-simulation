@@ -25,7 +25,7 @@ rebuilt from scratch with public robot models only.
 |---|---|---|---|
 | [UR7e + 2F-140 scene](ur7e-mujoco-scene) | MuJoCo | arm + gripper merged from two sources, checked against UR's DH table, IK, scripted pick and place | FK error 0.000 mm vs. DH over 1000 poses |
 | [Franka Panda scene](franka-mujoco-scene) | MuJoCo | second robot in the same layout, 7-joint IK with null-space posture control | IK median error 0.04 mm over 500 targets |
-| [isaaclab_ur7e](isaaclab_ur7e) | Isaac Lab | shared Isaac Lab task package (robot config, scene, MDP terms, 4 tasks) | - |
+| [isaaclab_ur7e](isaaclab_ur7e) | Isaac Lab | shared Isaac Lab task package (robot config, scenes, MDP terms, all tasks) | - |
 
 ### Scripted manipulation and evaluation
 
@@ -43,6 +43,9 @@ rebuilt from scratch with public robot models only.
 | [Reach with PPO on GPU](ur7e-reach-isaaclab) | Isaac Lab | GPU-parallel RL with rsl_rl | 100 % success, median error 3.8 mm, 15 min training |
 | [Beaker lift with RL](ur7e-beaker-lift-isaaclab) | Isaac Lab | reward design for grasping and lifting a beaker without tipping it | 99.4 % success, median 1.1 mm from the goal, 41 min training |
 | [Pick and place with RL](ur7e-pick-place-isaaclab) | Isaac Lab | placing upright and releasing | 98.6 % success, median 6.9 mm from the spot, 59 min training |
+| [Pick and place over a barrier](ur7e-obstacle-pick-place-isaaclab) | Isaac Lab | mobile cart with wrist and stand camera, training in stages | 99.2 % success without touching the barrier, but 1.06 m/s instead of the planned 0.5 m/s |
+| [Side grasp, 500 ml beaker](ur7e-side-grasp-isaaclab) | Isaac Lab | horizontal gripper, speed limit in the controller, barrier | 97.5 % success, 0.31 m/s |
+| [Pouring 100 ml](ur7e-pouring-isaaclab) | Isaac Lab | two beakers with beads as liquid, training in stages, last part learned from a rule | 79.9 % success, 86.4 % within 10 ml |
 | [Robustness study](beaker-lift-robustness) | Isaac Lab | domain randomization vs. heavier, slippery beakers and noisy positions | 95.6 % instead of 75.8 % success with 2 cm position noise |
 
 ### Imitation learning and deployment
@@ -56,8 +59,8 @@ rebuilt from scratch with public robot models only.
 **About the results.** Every number in this repository comes from a run I did,
 and each project README says how to reproduce it. The MuJoCo projects ran on a
 4-core CPU (Linux, Python 3.13, MuJoCo 4.1). The Isaac Lab projects were
-trained and tested on my PC with an RTX 4060 Ti (8 GB, Windows 11), 4096
-environments in parallel, one seed per policy.
+trained and tested on my PC with an RTX 4060 Ti (8 GB, Windows 11), up to 4096
+environments in parallel, one training seed per policy.
 
 ## Robots
 
@@ -82,10 +85,13 @@ environments in parallel, one seed per policy.
 ├── beaker-lift-imitation/
 ├── lab-pipelines-comparison/
 ├── ur-policy-to-ursim/
-├── isaaclab_ur7e/              Isaac Lab task package used by the 4 Isaac Lab projects
+├── isaaclab_ur7e/              Isaac Lab task package used by the 7 Isaac Lab projects
 ├── ur7e-reach-isaaclab/
 ├── ur7e-beaker-lift-isaaclab/
 ├── ur7e-pick-place-isaaclab/
+├── ur7e-obstacle-pick-place-isaaclab/
+├── ur7e-side-grasp-isaaclab/
+├── ur7e-pouring-isaaclab/
 └── beaker-lift-robustness/
 ```
 

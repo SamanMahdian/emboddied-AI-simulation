@@ -1,7 +1,7 @@
 # Training notes: what failed and how I fixed it
 
 A policy does exactly what the reward pays for, not what I meant. Most of these
-failures are a loophole in the reward, 5 and 6 are problems in the simulation and 7 is about the PPO settings.
+failures are a loophole in the reward, 5 and 6 are problems in the simulation and 7 and 8 are about how to continue training a finished policy.
 Left is the policy from the failed run, right is the final one.
 
 Clips 1 to 4 are replays of the saved checkpoints in the current scene. In clip 5 the joint
@@ -94,6 +94,39 @@ angles of one robot were saved and played back, still with the gripper from befo
   can't say which one helped more.
 - **Result:** 100 % without noise and 95.6 % with 2 cm position noise, where the plain policy gets 75.8 %.
 
+## 8. A new obstacle makes the policy forget the grasp
+
+- **What happened:** I continued the pick and place policy with a barrier on the table and a joint speed limit. Within
+  a few iterations it tipped the beaker over in 70 % of the episodes and didn't grasp anymore.
+- **Cause:** I tested the old policy with each change alone. New table and start positions: 99 to 100 %. Speed limit: 10 %.
+  Barrier: 0 %. Failing all the time, it only learned from bad episodes.
+- **Fix:** the barrier rises slowly out of the table while the speed limit goes down, over 600 iterations.
+- **Result:** 99.2 % success without touching the barrier, after a second stage where a contact ends the episode.
+- **Also wrong, my test:** it first reported 35 % barrier contact instead of 11.6 %. The contact sensor shows a wrong force
+  before the first simulation step. I noticed because every policy got exactly 50 % in a shorter test.
+
+## 9. The slow robot holds the beaker up and doesn't move
+
+- **What happened:** with the speed limited to 0.25 m/s, the policy learned to grasp and lift, then stayed there for 300
+  iterations.
+- **Cause:** the carrying reward `1 - tanh(distance / 0.3)` is almost flat 48 cm away from the spot.
+- **Fix:** a reward that pays the same for every centimetre.
+- **Result:** 97.5 % success at 0.31 m/s. I made the same mistake again in the pouring task: there the beaker stopped
+  20 cm before the second one, until I added a reward for the medium distance.
+
+## 10. Pouring: the policy keeps one fixed tilt and waits
+
+- **What happened:** the policy poured 100 ml on average, but only 39 % of the tries were within 10 ml, and it never turned
+  the beaker upright again. Success 0 %. A higher reward for turning back changed little in 270 iterations.
+- **Cause (most likely):** it had found a tilt (76 deg) where about 10 beads fall out on their own. From there to a
+  policy that watches the beads and reacts is a big step, and the learning rate was small.
+- **Check:** I added a simple rule on top of the same policy: turn back when enough has come out. That worked
+  in about 45 % of the tries, so the task itself was fine.
+- **Fix:** the controller tilts slowly while pouring (0.025 rad/s), and the policy learned the rule from examples (DAgger,
+  `scripts/teach_turn_back.py`). This part is imitation, not reinforcement learning.
+- **Also wrong, my test:** it first said 86.6 % success, the right number was 79.9 %. Spilled beads were not counted when
+  the first beaker hung over the second one. I noticed because two beads were on the table in the video.
+
 ## What I do now
 
 1. Watch a video of every policy, close up. The sliding and the gripper bug don't show in the reward curve.
@@ -102,3 +135,4 @@ angles of one robot were saved and played back, still with the gripper from befo
 4. Cap every squared term that comes from the physics.
 5. Look at the value loss and the exploration noise as well as the reward.
 6. Test the finished policy in the new conditions first. That shows if the task or the training is the problem.
+7. Bring in new difficulties slowly, not all at once.
