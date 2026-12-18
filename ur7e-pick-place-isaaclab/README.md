@@ -26,22 +26,70 @@ let go. Task code: [isaaclab_ur7e](../isaaclab_ur7e) (`UR7e-Beaker-PickPlace-v0`
 
 ### Reward
 
-| term | weight |
-|---|---|
-| TCP close to beaker (std 0.1 m / 0.05 m) | 1 / 2 |
-| gripper pointing down at the beaker | 0.5 |
-| closing the gripper around the beaker | 2 |
-| beaker height, full reward from 5 cm up or over the spot | 15 |
-| beaker close to the spot in x/y (std 0.3 m / 0.1 m), only when lifted | 10 / 10 |
-| lowering the beaker onto the spot | 45 |
-| opening the gripper there | 20 |
-| placed (success) | 30 |
-| open/close action far from its switching point | -0.2, closed side -10 after 500 iterations |
-| tilt | -2 |
-| action rate, joint velocity (capped at 6 rad/s) | -1e-4, raised to -0.01 later |
+The reward is a chain of stages. Each one only starts to pay when the one before is done:
 
-Every stage pays more than staying in the one before. The last four stages only count
-after the beaker was really lifted.
+```math
+\begin{aligned} r = {} & \underbrace{r_{reach} + 2\,c}_{grasp} + \underbrace{15\,L + 10\,L\,\big(1-\tanh\tfrac{e}{0.3}\big) + 10\,L\,\big(1-\tanh\tfrac{e}{0.1}\big)}_{carry} \\ & + \underbrace{45\,D\,S}_{lower} + \underbrace{20\,O\,S}_{release} + \underbrace{30\,P}_{placed} - r_{cost} \end{aligned}
+```
+
+$`d`$ = TCP to beaker, $`e`$ = horizontal distance from the beaker to the spot, $`h`$ = height of the beaker above the table (all in m), $`u`$ = upright factor (1 upright, 0 from 37 deg on),
+$`m`$ = 1 once the beaker was 4 cm up in this episode, $`o`$ = how far the gripper is open (0 = on the beaker, 1 = open), $`a_g`$ = open/close output of the policy (positive = open).
+
+**Grasp** (the same as for the [lift](../ur7e-beaker-lift-isaaclab#reward), the gripper only has to point down at the beaker):
+
+```math
+r_{reach} = \big(1-\tanh\tfrac{d}{0.1}\big) + 2\,\big(1-\tanh\tfrac{d}{0.05}\big) + 0.5\,\max(0,-t_z)\,\big(1-\tanh\tfrac{d}{0.1}\big)
+```
+
+**Lift factor.** Full from 5 cm up, or at any height within 3 cm of the spot:
+
+```math
+L = \max\Big(\mathrm{clip}\big(\tfrac{h}{0.05},0,1\big)\,u,\ \ \mathrm{clip}\big(\tfrac{0.06-e}{0.03},0,1\big)\,m\,u\Big)
+```
+
+**Over the spot, going down, letting go, done:**
+
+```math
+S = m\,u\,\big(1-\tanh\tfrac{e}{0.05}\big)
+```
+
+```math
+D = 1 - 0.3\,\mathrm{clip}\big(\tfrac{h}{0.3},0,1\big) - 0.3\,\mathrm{clip}\big(\tfrac{h}{0.1},0,1\big) - 0.4\,\mathrm{clip}\big(\tfrac{h}{0.04},0,1\big)
+```
+
+```math
+O = \Big(1-\mathrm{clip}\big(\tfrac{h}{0.03},0,1\big)\Big)\,\frac{o + [\,a_g \ge 0\,]}{2}, \qquad
+P = [\,e<0.02,\ h<0.01,\ \cos\theta>0.95,\ \text{open},\ m=1\,]
+```
+
+**Costs:** tilt $`2\,(1-\cos\theta)`$, action change and joint speed (1e-4, later 0.01, joint speed capped at 6 rad/s), and the open/close output far from its switching point:
+
+```math
+0.2\,\max(0,\,a_g-0.2)^2 + w\,\max(0,\,-a_g-0.2)^2, \qquad w = 0.2,\ \text{after 500 iterations}\ 10
+```
+
+| part | in plain words | why it looks like this |
+|---|---|---|
+| grasp | go to the beaker, close around it | nothing works without it, so it comes first and pays little |
+| carry $`L`$ | keep it up, bring it over the spot | near the spot $`L`$ stays 1 while the beaker goes down. Without that, going down cost the lift reward and the policy hovered |
+| memory $`m`$ | only after a real lift | one policy pushed the beaker over the table to the spot |
+| lower $`D`$ | lower is better, at every height | three ramps: the 30 cm one starts the descent from any height, the 4 cm one makes the last bit worth it |
+| release $`O`$ | open the gripper, half of it for the command itself | opening takes several steps. The command pays at once, before the fingers have moved |
+| placed $`P`$ | everything right at the same time | this is the real goal. The other terms only lead the way |
+| open/close cost | don't be too sure about "closed" | far from the switching point random actions never open the gripper. It comes late, otherwise it doesn't learn to grasp |
+
+**Check of the stages** (pay per step, ideal case):
+
+| stage | pays |
+|---|---|
+| closed around the beaker on the table | 5.5 |
+| held 5 cm over the spot | 58.5 |
+| standing on the spot, gripper closed | 85.5 |
+| gripper open, placed | 133.5 |
+
+That is why lowering has the largest weight (45): going down the last 5 cm has to pay clearly more than hovering, here 27 per step.
+
+More about the parts they all share: [how the rewards work](../isaaclab_ur7e/README.md#how-the-rewards-work).
 
 ### What went wrong on the way
 

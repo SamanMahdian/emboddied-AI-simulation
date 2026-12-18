@@ -42,6 +42,16 @@ the table, a different target color and a smaller beaker.
 | new_color | the red beaker is the target, with the other three around |
 | new_size | one smaller blue beaker, 50 mm wide, 80 mm tall |
 
+## No reward here
+
+The learned policy copies 200 scripted demos (behavior cloning). It minimises the squared difference between its next actions and those of the expert:
+
+```math
+\min_\theta\ \frac1N\sum_{n=1}^N \lVert \pi_\theta(o_n) - A_n\rVert^2
+```
+
+The other pipeline, detector and IK, doesn't learn the motion at all. Why a loss and not a reward: see the [imitation project](../beaker-lift-imitation#loss-instead-of-a-reward).
+
 ## Results
 
 100 episodes per pipeline and condition, the same beaker/target positions for

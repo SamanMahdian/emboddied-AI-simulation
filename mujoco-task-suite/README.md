@@ -44,6 +44,11 @@ consistent amount. The bin position is treated as known (a fixture).
 see the same object layouts and the same error directions. The physics
 settings (500 Hz, elliptic friction cone, `impratio` 10) are the same.
 
+## No reward here
+
+All five tasks are solved by scripts, so nothing is learned. The success checks in the table above are yes/no. To train these tasks with RL they would be the last stage of the reward, with
+smaller steps before it, like in [pick and place](../ur7e-pick-place-isaaclab#reward).
+
 ## Results
 
 Success rate in % over 100 episodes per cell:

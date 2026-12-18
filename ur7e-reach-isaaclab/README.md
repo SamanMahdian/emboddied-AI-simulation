@@ -30,6 +30,30 @@ Task code: [isaaclab_ur7e](../isaaclab_ur7e) (`UR7e-Reach-v0`).
 TCP = middle of the two finger pads, so the orientation of the flange frame
 in the USD doesn't matter.
 
+## Reward
+
+```math
+r = -0.2\,d \;+\; 0.1\,\big(1 - \tanh(d/0.1)\big) \;+\; 0.05\,\max(0, -t_z) \;-\; w_a \lVert a_t - a_{t-1} \rVert^2 \;-\; w_v \sum_j \mathrm{clip}(\dot q_j, -6, 6)^2
+```
+
+$`d`$ = distance from the TCP to the goal in m, $`t_z`$ = vertical part of the gripper direction (-1 = straight down), $`\dot q_j`$ = speed of arm joint $`j`$ in rad/s.
+
+| term | weight | in plain words | why |
+|---|---|---|---|
+| distance | -0.2 | closer is better, everywhere the same | gives the direction from far away |
+| fine distance, $`\sigma`$ = 0.1 m | 0.1 | extra pay for the last 10 cm | the distance alone is a weak pull at the end |
+| pointing down | 0.05 | gripper vertical | preparation for grasping from above. Small, so it doesn't compete with the goal |
+| action change $`w_a`$ | 1e-4, later 5e-3 | no jerky commands | see below |
+| joint speed $`w_v`$ | 1e-4, later 1e-3 | no fast motions without a reason | see below |
+
+**Why the smoothness costs more later.** In the beginning the policy has to move a lot to find out what helps. A strong penalty from the
+start can teach it to stand still. After 4500 steps (about 190 iterations) it knows the way, and then the weights go up.
+
+**Why the joint speed is capped at 6 rad/s.** The simulation sometimes threw a robot around at more than 1000 rad/s. Squared, that is over a million from one robot,
+and the value network only learned from that. One run ended at 0 % because of it.
+
+More about the parts they all share: [how the rewards work](../isaaclab_ur7e/README.md#how-the-rewards-work).
+
 ## Run
 
 From the repo root, after installing [isaaclab_ur7e](../isaaclab_ur7e). With a newer NVIDIA

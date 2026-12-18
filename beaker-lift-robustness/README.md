@@ -27,6 +27,24 @@ Task code: [isaaclab_ur7e](../isaaclab_ur7e) (`UR7e-Beaker-Lift-DR-v0`).
 
 The critic, which is only used in training, sees the beaker position without noise.
 
+## Reward
+
+The reward is the same as in the [beaker lift](../ur7e-beaker-lift-isaaclab#reward), with one change: the joint speed in the penalty is capped at 6 rad/s.
+What changes is the world it is averaged over:
+
+```math
+J = \mathbb{E}_{\xi}\Big[\,\mathbb{E}\Big[\sum_t \gamma^t\, r(s_t, a_t)\Big]\Big], \qquad \xi = (\text{mass},\ \text{friction},\ \text{arm gains})
+```
+
+In plain words: the goal is still "lift the beaker to the goal". But each episode has another beaker and a slightly different arm, so only a
+behaviour that works for all of them gets a high average. A different reward would also make the comparison with the plain policy unfair.
+
+**Why the reward uses the real beaker position, not the noisy one.** The policy sees $`\tilde p = p + n`$ with up to 1 cm noise $`n`$ per axis. The reward is calculated from the
+true $`p`$. Otherwise the policy would be paid for following the noise instead of grasping the beaker.
+
+**Why the entropy bonus is smaller.** PPO maximises $`J + \beta H`$, where $`H`$ is the randomness of the policy. With $`\beta = 0.004`$ the randomness kept growing and
+the finished policy got worse, most likely because the bonus for being random was stronger than what it could learn. It is 0.0005 now.
+
 ## Run
 
 From the repo root, after installing [isaaclab_ur7e](../isaaclab_ur7e). With a newer NVIDIA

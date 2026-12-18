@@ -29,6 +29,26 @@ state instead of camera images so it trains on a CPU.
   - **chunk (K=10)**: observation -> next 10 actions, executed with temporal ensembling (every step averages all predictions made for it, older ones weigh more)
 - Evaluation: 50 episodes with new random beaker positions (seed 1000, demos use seed 0), success = beaker lifted 10 cm
 
+## Loss instead of a reward
+
+This project has no reward. The policy sees what the expert did and learns to give the same actions. It minimises the mean squared difference:
+
+```math
+\min_\theta\ \frac1N\sum_{n=1}^N \lVert \pi_\theta(o_n) - A_n\rVert^2, \qquad
+A_n = a_n \ \ \text{(mlp)} \quad\text{or}\quad A_n = (a_n, a_{n+1}, \dots, a_{n+9}) \ \ \text{(chunk)}
+```
+
+The actions are scaled to the same range first, so no joint counts more than another.
+
+- **In plain words:** "do what the expert did here". Nobody tells the policy what the goal is.
+- **Why:** good demos are easy to make in this task, and learning from them takes minutes on a CPU. With a reward the policy would have to find the grasp by trying.
+- **Why the squared difference:** small errors hardly matter for the grasp, large ones do. The weak point: if the demos show two different ways, it learns the average of both. My
+  scripted demos always use the same way.
+- **Why chunks:** one decision for 10 steps means fewer chances to drift away from the demos.
+- **What is missing:** the loss only knows the situations from the demos. The [handover](../openarm-handover-isaaclab) uses DAgger for that.
+
+The [lift with a reward](../ur7e-beaker-lift-isaaclab#reward) is the other way to learn the same skill.
+
 ## Run
 
 ```

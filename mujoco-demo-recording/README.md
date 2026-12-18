@@ -32,6 +32,11 @@ and lift it at least 10 cm. Control is 20 Hz, 8 s per episode.
 | action (7) | 6 joint target changes [rad], gripper (0 open / 1 closed) |
 | file format | `.npz` with `obs`, `act`, `lengths` (one entry per demo) |
 
+## No reward here
+
+The expert is a script, so nothing is learned in this project and there is no reward. A demo only has to pass a yes/no check, and only good ones are useful as examples. The
+[imitation project](../beaker-lift-imitation#loss-instead-of-a-reward) explains what the policy minimises when it learns from them.
+
 ## Run
 
 ```

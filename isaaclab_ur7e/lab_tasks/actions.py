@@ -53,9 +53,9 @@ class ToolVelocityAction(DifferentialInverseKinematicsAction):
 class ToolVelocityActionCfg(DifferentialInverseKinematicsActionCfg):
     class_type: type = ToolVelocityAction
     controller: DifferentialIKControllerCfg = DifferentialIKControllerCfg(command_type="pose", use_relative_mode=False, ik_method="dls")
-    start: tuple = (0.45, 0.0, 0.30)  # tool position in the start pose, robot frame
+    start: tuple = (0.45, 0.0, 0.32)  # tool position in the start pose, robot frame
     orientation: tuple = (0.0, 1.0, 0.0, 0.0)  # pointing down
-    workspace: tuple = ((0.30, -0.35, 0.095), (0.65, 0.35, 0.45))
+    workspace: tuple = ((0.30, -0.35, 0.095), (0.65, 0.35, 0.32))
     max_speed: float = 0.20  # m/s
     max_accel: float = 1.0  # m/s^2
     max_lead: float = 0.03  # m

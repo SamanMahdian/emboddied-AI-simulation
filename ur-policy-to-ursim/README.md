@@ -32,6 +32,16 @@ Safety checks: the goal must be inside the training range, joint steps are
 limited, the TCP may not go below 3 cm, and the loop stops if one cycle takes
 more than 2x the period.
 
+## Reward
+
+Nothing is trained here. The policy comes from [reach-mujoco-ppo](../reach-mujoco-ppo#reward), where its reward is explained:
+
+```math
+r = -d - 0.1\,\varphi - 0.01\,\lVert a\rVert^2 + 0.5\,[\,d<0.02\,]
+```
+
+For the robot only the $`-0.01\,\lVert a\rVert^2`$ matters directly: smaller steps per cycle. It is not a safety limit. That is done by the checks in `run_policy.py`.
+
 ## Run
 
 Dry run without a robot (MuJoCo stands in for the robot, same loop):

@@ -43,6 +43,47 @@ from there made it forget the grasp. So I split it up:
 
 The rewards are the ones from pick and place, with the full lift reward at 16 cm instead of 5 cm.
 
+## Reward
+
+```math
+r = r_{pick\ and\ place} \;-\; w_b\,[\,F > 1\,\mathrm{N}\,] \;-\; w_v\,\mathrm{clip}(v - 0.5,\ 0,\ 2)
+```
+
+$`F`$ = contact force between the barrier and the robot or the beaker, $`v`$ = speed of the TCP in m/s. The first part is the
+[pick and place reward](../ur7e-pick-place-isaaclab#reward) with one change: the lift pays up to 16 cm instead of 5 cm,
+
+```math
+L = \max\Big(\mathrm{clip}\big(\tfrac{h}{0.16},0,1\big)\,u,\ \ \mathrm{clip}\big(\tfrac{0.06-e}{0.03},0,1\big)\,m\,u\Big)
+```
+
+| term | weight | in plain words | why |
+|---|---|---|---|
+| lift up to 16 cm | 15 | the beaker's bottom 4 cm above the barrier | it has to learn to go over, and carrying pays less while it is lower than that |
+| barrier contact $`w_b`$ | 1, then 10 | don't touch it | small at first, otherwise it forgets how to grasp before it learns to go over |
+| too fast $`w_v`$ | 1, then 20, in stage 2 up to 300 | free up to 0.5 m/s, then it costs | a real lab robot shouldn't rush with a glass beaker |
+
+**Harder step by step.** The barrier height $`H`$ and the joint speed limit change with the iteration $`k`$:
+
+```math
+p = \mathrm{clip}\Big(\frac{k-300}{600},0,1\Big), \qquad H = 0.12\,p \ \mathrm{m}, \qquad \dot q_{max} = 3.14 - 2.14\,p \ \mathrm{rad/s}
+```
+
+All at once gave 0 to 10 % success, and a policy that always fails only learns from bad episodes.
+
+**Why stage 2 ends the episode at a contact.** After stage 1 the robot still touched the barrier in 11.6 % of the episodes. A contact cost 10 per step, the placed beaker pays about 133 per step. Being there a bit
+earlier was worth a short touch. If the contact ends the episode, the policy loses everything that comes after it:
+
+```math
+\text{loss} \approx \frac{133}{1-\gamma} = \frac{133}{0.02} \approx 6700 \quad \text{instead of 10 per step of contact}
+```
+
+After stage 2 the contacts were at 0.0 %.
+
+**What the speed penalty didn't do.** Even with weight 300 the top speed only went from 1.27 to 1.06 m/s, still twice the 0.5 m/s where it starts to cost. A penalty is a price, not a limit.
+So in the [next project](../ur7e-side-grasp-isaaclab) the controller limits the speed.
+
+More about the parts they all share: [how the rewards work](../isaaclab_ur7e/README.md#how-the-rewards-work).
+
 ## Results
 
 1000 episodes each, 250 envs:

@@ -35,6 +35,9 @@ class ObservationsCfg:
         cap_from_tool = ObsTerm(func=mdp.cap_from_tool)
         tube_axis = ObsTerm(func=mdp.tube_axis)
         hole_from_tube = ObsTerm(func=mdp.hole_from_tube)
+        # the same two distances again, magnified for the last 3 cm: the policy flew past the hole without them
+        cap_close = ObsTerm(func=mdp.magnified, params={"of": mdp.cap_from_tool})
+        hole_close = ObsTerm(func=mdp.magnified, params={"of": mdp.hole_from_tube})
         actions = ObsTerm(func=mdp.last_action)
 
         def __post_init__(self):
@@ -57,6 +60,7 @@ class RewardsCfg:
     reaching_fine = RewTerm(func=mdp.near_cap, weight=2.0, params={"std": 0.02})
     closing = RewTerm(func=mdp.closing, weight=3.0)
     lifted = RewTerm(func=mdp.lifted, weight=12.0)
+    too_high = RewTerm(func=mdp.too_high, weight=-20.0)
     # three ranges: the whole way, the last 10 cm, the last 2 cm. With only the first and the last one the policy
     # got to the rack, but not over the hole.
     transport = RewTerm(func=mdp.transport, weight=15.0)
@@ -66,8 +70,11 @@ class RewardsCfg:
     released = RewTerm(func=mdp.released, weight=20.0)
     placed = RewTerm(func=mdp.placed, weight=30.0)
     retreat = RewTerm(func=mdp.retreat, weight=10.0)
-    gripper_action = RewTerm(func=mdp.gripper_action_excess, weight=-0.5)
-    action_size = RewTerm(func=mdp.action_size, weight=-0.2)
+    # keeps the open/close command near its switching point, otherwise the policy never tries to let go
+    gripper_action = RewTerm(func=mdp.gripper_action_excess, weight=-5.0, params={"limit": 0.3})
+    # with -0.2 the outputs grew far beyond full speed. Then small changes have no effect, and the policy never found out
+    # that it has to slow down over the hole
+    action_size = RewTerm(func=mdp.action_size, weight=-3.0)
     action_rate = RewTerm(func=mdp.action_rate_l2, weight=-0.01)
 
 
@@ -114,3 +121,8 @@ class PandaTubeEnvCfg_PLAY(PandaTubeEnvCfg):
     def __post_init__(self):
         super().__post_init__()
         self.observations.policy.enable_corruption = False
+        # the renderer doesn't see when a fixed body is moved at a reset and showed the racks in the wrong place.
+        # So for videos they stay where they are, only the holes change
+        self.events.reset_racks.params["shift"] = (0.0, 0.0)
+        self.scene.start_rack.init_state.pos = (0.51, 0.20, 0.0)
+        self.scene.goal_rack.init_state.pos = (0.45, -0.16, 0.0)

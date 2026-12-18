@@ -142,6 +142,10 @@ def hole_from_tube(env):
     return goal_hole(env) - tube(env)
 
 
+def magnified(env, of, limit=0.03):
+    return (of(env) / limit).clamp(-1.0, 1.0)
+
+
 # ---------- rewards ----------
 
 def closing(env):
@@ -154,6 +158,11 @@ def lifted(env):
     up = (height(env) / CLEAR).clamp(0.0, 1.0)
     over_hole = ((0.010 - hole_distance(env)) / 0.004).clamp(0.0, 1.0) * was_lifted(env)
     return torch.maximum(up, over_hole) * upright(env)
+
+
+def too_high(env, free=0.02, limit=0.10):
+    """Tube more than 2 cm higher than it has to be to get out of the rack."""
+    return ((height(env) - CLEAR - free) / limit).clamp(0.0, 1.0)
 
 
 def transport(env, max_distance=0.45):
@@ -169,7 +178,8 @@ def inserted(env):
     """Grows on the way down, only within the hole."""
     over_hole = ((0.010 - hole_distance(env)) / 0.004).clamp(0.0, 1.0) * was_lifted(env) * upright(env)
     h = height(env)
-    return over_hole * (1.0 - 0.3 * (h / 0.25).clamp(0.0, 1.0) - 0.7 * (h / CLEAR).clamp(0.0, 1.0))
+    # nothing at the highest point. With a small reward there the policy held the tube exactly over the hole and stayed up
+    return over_hole * (1.0 - 0.5 * (h / 0.22).clamp(0.0, 1.0) - 0.5 * (h / CLEAR).clamp(0.0, 1.0))
 
 
 def released(env):

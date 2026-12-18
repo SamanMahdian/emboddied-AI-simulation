@@ -37,6 +37,78 @@ lip 3 cm before the middle of the second beaker, a scripted test got all of them
 While pouring, the controller ([actions.py](../isaaclab_ur7e/ur7e_tasks/actions.py)) tilts further with at most 0.025 rad/s, about 1.5 deg
 per second. Turning back is not slowed down.
 
+## Reward
+
+Used in stages 2 and 3. The weights are the final ones, I changed some of them between the runs.
+
+```math
+\begin{aligned} r = {} & r_{grasp} + \underbrace{15\,L + 40\,L\,\big(1-\tfrac{x}{0.6}\big) + 20\,L\,\big(1-\tanh\tfrac{x}{0.15}\big) + 10\,L\,\big(1-\tanh\tfrac{x}{0.04}\big)}_{bring\ the\ lip\ over\ the\ other\ beaker} \\ & + \underbrace{60\,T + 60\,A + 80\,B}_{pour} - 200\,\frac{n_{spilled}}{25} - r_{cost} \end{aligned}
+```
+
+$`x`$ = horizontal distance from the lip of the beaker to the pouring point, 3 cm before the middle of the other beaker. $`n`$ = beads in the other beaker, 10 is the target (100 ml).
+$`r_{grasp}`$ is almost the one from the [side grasp](../ur7e-side-grasp-isaaclab#reward).
+
+**Lift factor with a switch for the tilt.** Upright while carrying, free to tilt at the other beaker:
+
+```math
+L = \mathrm{clip}\big(\tfrac{h}{0.14},0,1\big)\; k\; \max\big(u\,v,\ \ \mathrm{clip}\big(\tfrac{0.12-x}{0.04},0,1\big)\,v'\big)
+```
+
+$`u`$ = beaker upright, $`v`$ = gripper level, $`v'`$ = gripper horizontal but free to turn around its own axis (that is the pouring), $`k`$ = 1 with the gripper at the grasp point.
+
+**Tilt, amount, turn back** ($`\alpha`$ = pouring angle, $`\theta`$ = tilt, $`E = 1`$ from 9 beads on, otherwise 0):
+
+```math
+T = L\,\big(1-\tanh\tfrac{x}{0.08}\big)\,\max\big(\mathrm{clip}(\tfrac{\alpha}{95^\circ},0,1),\ E\big)
+```
+
+```math
+A = \tfrac12\max\Big(0,\,1-\frac{|n-10|}{10}\Big) + \tfrac12\,e^{-\left(\frac{n-10}{1.5}\right)^2}
+```
+
+```math
+B = E\,(0.3+0.7\,A)\,L\,\max\Big(0,\,1-\frac{\theta}{90^\circ}\Big)
+```
+
+| part | in plain words | why |
+|---|---|---|
+| three distance terms | the same pay for every centimetre, then more for the last 15 cm and the last 4 cm | without the middle one it stopped 20 cm before the other beaker |
+| switch at $`x`$ = 8 to 12 cm | tilting is only allowed there | otherwise it pours on the way. Without the switch, tilting would lose the lift reward |
+| $`k`$ | hold it at the right place | otherwise the policy scoops the beaker up |
+| tilt $`T`$ | tilt further, over the beaker | beads only come out after a lot of tilting, so the way there has to pay. After 9 beads it stays paid, so turning back costs nothing |
+| amount $`A`$ | right amount, not as much as possible | the wide half leads to 10 beads, the narrow peak makes the last bead matter |
+| turn back $`B`$ | upright again once enough is out | same pay for every degree. With the cosine it stopped at 76 deg |
+| 9 instead of 10 beads | stop a bit early | some beads are still on the way |
+| spilled | -8 per bead on every step | a price for every bead on the table. Missing the target by one bead costs 14, so pouring is still worth it |
+
+The amount reward in numbers:
+
+| beads away from the target | 0 | 1 | 2 | 3 | 5 | 10 |
+|---|---|---|---|---|---|---|
+| $`A`$ | 1.00 | 0.77 | 0.49 | 0.36 | 0.25 | 0 |
+
+**Check of the stages** (pay per step, ideal case):
+
+| stage | pays |
+|---|---|
+| beaker grasped on the table | 5 |
+| lip over the other beaker, still upright | 90 |
+| fully tilted, nothing poured yet | 150 |
+| 10 beads poured, still tilted at 76 deg | 222 |
+| 10 beads poured, upright again | 290 |
+
+**The rewards were right, and it still didn't work.** Turning back pays 68 more per step, but the policy stayed at 76 deg. The reward says what is good, it doesn't make PPO find the
+way there. It would have to turn back for many steps in a row, at the right moment, by chance. So the last part is learned from a rule instead: turn upright when the beads
+in the other beaker and in the air reach 9. The policy copies the rule's actions $`a^*`$:
+
+```math
+\min_\theta\ \mathbb{E}\big[\,w\,\lVert \pi_\theta(o) - a^* \rVert^2\,\big]
+```
+
+$`w`$ gives the steps while turning back and all other steps the same total weight. Otherwise the more frequent kind would dominate.
+
+More about the parts they all share: [how the rewards work](../isaaclab_ur7e/README.md#how-the-rewards-work).
+
 ## Results
 
 1000 episodes, 250 envs, two seeds. The policy runs without the rule:

@@ -16,6 +16,11 @@ how well does a plain IK script do? No learning here, just a fixed sequence
 | Experiment | position error sweep 0-40 mm, 100 episodes per level |
 | Key result | 99-100 % placement up to ±15 mm error, 78 % at ±20 mm, 30 % at ±40 mm |
 
+## No reward here
+
+This is a fixed script, nothing is learned. There is only a yes/no check at the end. The [RL version](../ur7e-pick-place-isaaclab#reward) of the same task needs a reward for every one of these
+steps, because it doesn't know the order.
+
 ## Run
 
 ```

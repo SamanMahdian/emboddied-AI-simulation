@@ -48,7 +48,8 @@ def spawn_tube(prim_path, cfg, translation=None, orientation=None, **kwargs):
     body = TUBE_LENGTH - CAP_LENGTH + 0.005
     return _parts(prim_path, cfg, [
         ("body", "Capsule", (0.0, 0.0, body / 2), None, {"radius": TUBE_RADIUS, "height": body - 2 * TUBE_RADIUS, "axis": "Z"}, "body", True),
-        ("liquid", "Capsule", (0.0, 0.0, 0.031), None, {"radius": TUBE_RADIUS * 0.85, "height": 0.046, "axis": "Z"}, "liquid", False),
+        # not transparent: the renderer then also showed the tube through the rack
+        ("liquid", "Capsule", (0.0, 0.0, 0.0315), None, {"radius": TUBE_RADIUS + 0.0001, "height": 0.046, "axis": "Z"}, "liquid", False),
         ("cap", "Cylinder", (0.0, 0.0, GRASP_HEIGHT), None, {"radius": CAP_RADIUS, "height": CAP_LENGTH, "axis": "Z"}, "cap", True),
     ], translation, orientation)
 
@@ -92,7 +93,7 @@ TUBE_CFG = RigidObjectCfg(
     init_state=RigidObjectCfg.InitialStateCfg(pos=(0.48, 0.18, SEAT + 0.001)),
     spawn=PartsCfg(
         func=spawn_tube,
-        colors={"body": (0.75, 0.85, 0.9, 0.35), "liquid": (0.85, 0.25, 0.1, 1.0), "cap": (0.05, 0.2, 0.65, 1.0)},
+        colors={"body": (0.80, 0.84, 0.86, 1.0), "liquid": (0.70, 0.10, 0.05, 1.0), "cap": (0.05, 0.2, 0.65, 1.0)},
         mass_props=sim_utils.MassPropertiesCfg(mass=TUBE_MASS),
         collision_props=CONTACT,
         rigid_props=sim_utils.RigidBodyPropertiesCfg(
@@ -114,7 +115,7 @@ def rack(name, pos, color):
 
 
 PANDA = FRANKA_PANDA_HIGH_PD_CFG.replace(prim_path="{ENV_REGEX_NS}/Robot")
-# tool at (0.45, 0.0, 0.30), pointing straight down
+# tool at (0.45, 0.0, 0.32), pointing straight down
 PANDA.init_state.joint_pos = {
     "panda_joint1": 0.0, "panda_joint2": -0.3, "panda_joint3": 0.0, "panda_joint4": -2.4,
     "panda_joint5": 0.0, "panda_joint6": 2.1, "panda_joint7": 0.785, "panda_finger_joint.*": 0.04,
@@ -128,25 +129,25 @@ class TubeSceneCfg(InteractiveSceneCfg):
     robot = PANDA
     object = TUBE_CFG
     start_rack = rack("StartRack", (0.48, 0.18, 0.0), (0.85, 0.85, 0.87))
-    goal_rack = rack("GoalRack", (0.48, -0.18, 0.0), (0.95, 0.55, 0.1))
+    goal_rack = rack("GoalRack", (0.48, -0.18, 0.0), (0.85, 0.35, 0.03))
     table = AssetBaseCfg(
         prim_path="{ENV_REGEX_NS}/Table",
         init_state=AssetBaseCfg.InitialStateCfg(pos=(0.35, 0.0, -0.025)),
         spawn=sim_utils.CuboidCfg(
             size=(1.1, 1.0, 0.05),
             collision_props=sim_utils.CollisionPropertiesCfg(),
-            visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(0.78, 0.8, 0.82)),
+            visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(0.18, 0.22, 0.27), roughness=0.6),
         ),
     )
     ground = AssetBaseCfg(
         prim_path="/World/ground", init_state=AssetBaseCfg.InitialStateCfg(pos=(0.0, 0.0, -0.75)), spawn=sim_utils.GroundPlaneCfg()
     )
-    light = AssetBaseCfg(prim_path="/World/light", spawn=sim_utils.DomeLightCfg(color=(0.75, 0.75, 0.75), intensity=2500.0))
+    light = AssetBaseCfg(prim_path="/World/light", spawn=sim_utils.DomeLightCfg(color=(0.75, 0.75, 0.75), intensity=1300.0))
 
 
 @configclass
 class TubeCameraSceneCfg(TubeSceneCfg):
     """With two cameras, for videos."""
 
-    view_far = video_camera("ViewFar", (1.55, 0.85, 0.85), (0.35, 0.0, 0.22), 45)
+    view_far = video_camera("ViewFar", (1.45, 0.75, 0.80), (0.33, 0.0, 0.27), 45)
     view_near = video_camera("ViewNear", (0.95, -0.55, 0.40), (0.47, -0.02, 0.09), 45)

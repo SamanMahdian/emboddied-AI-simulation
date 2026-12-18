@@ -37,6 +37,27 @@ that runs on URSim in [ur-policy-to-ursim](../ur-policy-to-ursim).
 PPO settings (`train.py`): `n_steps` 256 per env, batch 512, 10 epochs,
 learning rate 3e-4, γ 0.98, GAE λ 0.95, no entropy bonus.
 
+## Reward
+
+```math
+r = -d \;-\; 0.1\,\varphi \;-\; 0.01\,\lVert a \rVert^2 \;+\; 0.5\,[\,d < 0.02\,]
+```
+
+$`d`$ = distance from the TCP to the goal in m, $`\varphi`$ = angle between the tool and straight down in rad, $`a`$ = the action (-1 to 1 per joint).
+The bracket is 1 when the condition is true, otherwise 0.
+
+| term | in plain words | why |
+|---|---|---|
+| $`-d`$ | every centimetre closer is worth the same | a clear direction from everywhere. A reward only for arriving would almost never be found by random motion |
+| $`-0.1\,\varphi`$ | keep the tool pointing down | the later tasks grasp from above. 10 deg tilt costs as much as 1.7 cm distance, so reaching the goal stays more important |
+| $`-0.01\,\lVert a \rVert^2`$ | small motions are cheaper | less shaking at the goal. Full speed on all 6 joints costs 0.06 |
+| $`+0.5`$ within 2 cm | a bonus on every step at the goal | near the goal $`-d`$ changes by millimetres only. The bonus makes arriving early and staying there worth it |
+
+The episode doesn't end at the goal. If it did, the policy would lose the bonus of all later steps and could learn to wait just outside.
+
+**Its weak point:** inside the 2 cm only $`-d`$ still pulls, and that is weak. This fits the final errors of 3 to 7 mm. A second, narrow
+term would be the next thing to try. The [Isaac Lab version](../ur7e-reach-isaaclab) has one.
+
 ## Results
 
 ![training](media/training_compare.png)

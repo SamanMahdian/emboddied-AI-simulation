@@ -32,6 +32,60 @@ between the fingertips stays under 0.25 m/s. For that it uses the Jacobian of th
 **Beaker:** the glass model is only for the pictures ([build_beaker_usd.py](../isaaclab_ur7e/scripts/build_beaker_usd.py)). The physics uses a solid
 cylinder with the diameter of the glass wall.
 
+## Reward
+
+The stages are those of [pick and place](../ur7e-pick-place-isaaclab#reward) (lower 45, release 20, placed 30, the same formulas). New is that everything up to the
+carrying needs a **level gripper**:
+
+```math
+v = \mathrm{clip}\Big(\frac{\sqrt{1-s^2}-0.8}{0.2},\,0,\,1\Big), \qquad s = \max(|t_z|,\ |f_z|)
+```
+
+$`t_z`$ = vertical part of the gripper direction, $`f_z`$ = vertical part of the line between the two fingers. So $`v = 1`$ means horizontal with both fingers at the same
+height, and $`v = 0`$ from 37 deg on.
+
+```math
+r_{reach} = \frac{1+v}{2}\Big[\big(1-\tanh\tfrac{d}{0.2}\big) + 2\,\big(1-\tanh\tfrac{d}{0.05}\big)\Big], \qquad
+r_{close} = 2\,[\,d<0.03\,]\,u\,v\,\mathrm{clip}\big(\tfrac{q}{q_b},0,1\big)
+```
+
+```math
+r_{carry} = 15\,L\,v \;+\; 25\,L\,v\,\max\Big(0,\,1-\frac{e}{0.6}\Big) \;+\; 10\,L\,v\,\big(1-\tanh\tfrac{e}{0.1}\big)
+```
+
+Here $`d`$ is the distance to the grasp point, 7 cm above the bottom of the beaker. $`L`$ is the lift factor with 16 cm, $`e`$ the horizontal distance to the spot.
+
+| part | in plain words | why |
+|---|---|---|
+| level factor $`v`$ | gripper horizontal | without it nothing in the reward asks for a grasp from the side. A tilted gripper earns nothing for closing and carrying |
+| half of the reaching without $`v`$ | getting close pays a bit, also when tilted | otherwise the first steps of the training would give nothing at all |
+| grasp point at 7 cm | not lower | lower, the wrist gets close to the table |
+| $`\sigma`$ = 0.2 m instead of 0.1 m | a longer pull to the beaker | the arm is slow, so the way there takes more steps |
+| 25 · (1 - e/0.6) | every centimetre towards the spot pays the same | see below |
+| barrier contact | no term, it ends the episode | worked better than a penalty in the [barrier project](../ur7e-obstacle-pick-place-isaaclab#reward) |
+| speed | no term, the controller limits it | a penalty only made it a bit slower there |
+
+**Why a straight line instead of tanh for carrying.** At the start the spot is about 48 cm away. The pull of each version there, per metre:
+
+```math
+10\cdot\frac{1}{0.3\,\cosh^2(0.48/0.3)} \approx 5 \qquad\text{and}\qquad \frac{25}{0.6} \approx 42
+```
+
+With the first one the slow arm gained almost nothing in one step, and it held the beaker up for 300 iterations without moving. The second one pulls about 8 times stronger there.
+
+**Check of the stages** (pay per step, ideal case):
+
+| stage | pays |
+|---|---|
+| closed around the beaker on the table | 5 |
+| held 5 cm over the spot | 73 |
+| standing on the spot, gripper closed | 100 |
+| gripper open, placed | 148 |
+
+I also changed $`\gamma`$ from 0.98 to 0.99, because the slow arm needs more steps until a reward comes.
+
+More about the parts they all share: [how the rewards work](../isaaclab_ur7e/README.md#how-the-rewards-work).
+
 ## Results
 
 1000 episodes, 250 envs, two seeds:

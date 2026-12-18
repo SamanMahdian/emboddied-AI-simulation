@@ -31,22 +31,49 @@ Task code: [isaaclab_ur7e](../isaaclab_ur7e) (`UR7e-Beaker-Lift-v0`).
 
 ### Reward
 
-| term | weight | why |
-|---|---|---|
-| TCP close to beaker, 1 - tanh(d / 0.1) | 1 | get to the beaker first |
-| same with std 0.05 m | 2 | get the beaker all the way between the fingers |
-| gripper pointing down | 0.1 | approach from above |
-| closing the gripper, only with the beaker between the fingers | 2 | closing takes about 15 steps, random actions rarely get there |
-| beaker height, full reward from 4 cm up | 15 | the big step: actually lifting |
-| beaker close to goal (std 0.3 m), only when lifted | 16 | carry it |
-| beaker close to goal (std 0.1 m), only when lifted | 10 | be precise at the end |
-| tilt, 1 - cos(angle) | -2 | a real beaker would spill |
-| action rate, joint velocity | -1e-4, raised to -0.01 later | smooth motion |
+```math
+r = r_{reach} + 2\,c + 15\,\ell + 16\,\ell\,\big(1-\tanh\tfrac{g}{0.3}\big) + 10\,\ell\,\big(1-\tanh\tfrac{g}{0.1}\big) - 2\,(1-\cos\theta) - r_{smooth}
+```
 
-The structure is the same as Isaac Lab's Franka cube lift. The goal terms
-only count when the beaker is off the table, so pushing it along the table
-doesn't pay. The lift and goal terms also shrink to 0 when the beaker tilts up
-to 37 degrees. The episode ends if it tips over more than 60 degrees.
+with
+
+```math
+\ell = \mathrm{clip}\Big(\frac{h}{0.04}, 0, 1\Big)\, u, \qquad
+u = \mathrm{clip}\Big(\frac{\cos\theta - 0.8}{0.2}, 0, 1\Big), \qquad
+c = [\,d < 0.03\,]\; u\; \mathrm{clip}\Big(\frac{q}{q_b}, 0, 1\Big)
+```
+
+$`d`$ = TCP to beaker, $`g`$ = beaker to goal, $`h`$ = beaker height above the table (all in m), $`\theta`$ = tilt of the beaker, $`q`$ = gripper
+angle, $`q_b`$ = gripper angle when it touches the beaker.
+
+| term | weight | in plain words | why |
+|---|---|---|---|
+| $`1-\tanh(d/0.1)`$ | 1 | get to the beaker | nothing else can happen before |
+| $`1-\tanh(d/0.05)`$ | 2 | get it all the way between the fingers | 3 cm beside it is not a grasp |
+| $`\max(0, -t_z)`$ | 0.1 | gripper points down | approach from above |
+| closing $`c`$ | 2 | close, but only with the beaker between the fingers | closing takes about 15 steps in a row, random actions rarely get there |
+| lifted $`\ell`$ | 15 | height, full from 4 cm on | the big step. It grows from 0, so the first millimetres already pay |
+| goal, $`\sigma`$ = 0.3 m | 16 | carry it to the goal | pulls from far away |
+| goal, $`\sigma`$ = 0.1 m | 10 | be precise at the end | the wide one is almost flat there |
+| $`1-\cos\theta`$ | -2 | don't tilt | a real beaker would spill |
+| action change, joint speed | -1e-4, later -0.01 | smooth motion | weak at first, so it dares to try things. Stronger after 15000 steps |
+
+**Why the goal terms are multiplied by $`\ell`$.** On the table $`\ell = 0`$, so pushing the beaker towards the goal pays nothing. Tilted more than 37 deg
+$`u = 0`$, and then lifting and carrying pay nothing either. My first version only had the tilt penalty of -2. Lifting paid over 20, so the
+policy carried the beaker at 45 deg and accepted the penalty.
+
+**Check of the stages** (pay per step, ideal case):
+
+| stage | pays |
+|---|---|
+| closed around the beaker on the table | 5.1 |
+| lifted 4 cm, goal 30 cm away | 24 |
+| at the goal | 46.1 |
+
+Each stage pays clearly more than the one before, so waiting is never the best choice. The episode ends if the beaker tips over more than 60 deg,
+and then all later rewards are gone.
+
+More about the parts they all share: [how the rewards work](../isaaclab_ur7e/README.md#how-the-rewards-work).
 
 ### What didn't work at first
 
