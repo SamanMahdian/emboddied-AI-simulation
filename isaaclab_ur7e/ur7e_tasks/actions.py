@@ -30,7 +30,7 @@ class SpeedLimitedJointPositionAction(JointPositionAction):
     def reset(self, env_ids=None):
         super().reset(env_ids)
         ids = slice(None) if env_ids is None else env_ids
-        self._target[ids] = self._asset.data.default_joint_pos[ids][:, self._joint_ids]
+        self._target[ids] = self._asset.data.joint_pos[ids][:, self._joint_ids]
         self._speed[ids] = 0.0
 
     def roll(self):

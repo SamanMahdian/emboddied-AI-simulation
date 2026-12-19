@@ -10,6 +10,7 @@ Shared code for the Isaac Lab projects in this repo:
 | `UR7e-Beaker-Obstacle-v0`, `UR7e-Beaker-Obstacle-Strict-v0` | [ur7e-obstacle-pick-place-isaaclab](../ur7e-obstacle-pick-place-isaaclab) |
 | `UR7e-Beaker-Side-v0` | [ur7e-side-grasp-isaaclab](../ur7e-side-grasp-isaaclab) |
 | `UR7e-Beaker-Pour-Dry-v0`, `UR7e-Beaker-Pour-v0` | [ur7e-pouring-isaaclab](../ur7e-pouring-isaaclab) |
+| `UR7e-Weigh-Place-v0`, `-Look-v0`, `-Ready-v0`, `-Pour-v0`, `-Return-v0` | [ur7e-pour-and-weigh-isaaclab](../ur7e-pour-and-weigh-isaaclab) |
 | `UR7e-Beaker-Lift-DR-v0` | [beaker-lift-robustness](../beaker-lift-robustness) |
 | `Panda-Tube-Rack-v0` (package `lab_tasks`) | [panda-tube-rack-isaaclab](../panda-tube-rack-isaaclab) |
 | `OpenArm-Handover-v0` (package `lab_tasks`) | [openarm-handover-isaaclab](../openarm-handover-isaaclab) |
@@ -92,6 +93,9 @@ The second one prints the joint and body names, checks the names in
 | `ur7e_tasks/cart_scene.py` | mobile cart, barrier, wrist camera and ZED 2i |
 | `ur7e_tasks/actions.py` | joint action with a speed and acceleration limit, and slow tilting for pouring |
 | `ur7e_tasks/pour_scene.py`, `pour_mdp.py` | two hollow beakers with beads, and the terms for pouring |
+| `ur7e_tasks/balance.py`, `weigh_scene.py`, `weigh_mdp.py` | lab balance with a working display, and the terms for pour and weigh |
+| `ur7e_tasks/weigh_skills.py`, `behavior_tree.py` | when a step is done, and the behavior tree that connects the steps |
+| `ur7e_tasks/reader.py` | reads the display in the camera picture with PARSeq |
 | `ur7e_tasks/mdp.py` | TCP, beaker observations, rewards and terminations |
 | `ur7e_tasks/*_env_cfg.py` | one config per task |
 | `ur7e_tasks/agents.py` | rsl_rl PPO settings |
@@ -102,6 +106,10 @@ The second one prints the joint and body names, checks the names in
 | `scripts/build_beaker_usd.py` | builds the 500 ml glass beaker for the videos |
 | `scripts/transfer_to_pouring.py` | start policy for pouring from a side grasp policy |
 | `scripts/teach_turn_back.py` | teaches the pouring policy when to turn the beaker back, from a simple rule |
+| `scripts/weigh_run.py` | the whole pour and weigh task, with or without cameras |
+| `scripts/weigh_eval.py` | test of one weighing step, saves the end states for the next step |
+| `scripts/transfer_to_weighing.py`, `teach_pour_higher.py` | start policies for the weighing steps, and teaching the pouring 39 mm higher |
+| `scripts/check_balance.py`, `get_parseq.py` | check the balance without a policy, download PARSeq |
 | `scripts/evaluate_lab.py`, `scripts/record_lab.py` | test and video for the tasks in `lab_tasks` |
 | `scripts/check_tube.py` | scripted tube transfer, checks the scene without a policy |
 | `scripts/check_handover.py` | scripted handover between the two OpenArm arms |

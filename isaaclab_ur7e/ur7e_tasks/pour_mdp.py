@@ -80,10 +80,11 @@ def beads_in(env, name):
 
 
 def beads_spilled(env):
-    """Share of the beads lying on the table or on the floor, outside both beakers."""
+    """Share of the beads lying on the table, on the balance or on the floor, outside both beakers."""
     if not has_beads(env):
         return torch.zeros(env.num_envs, device=env.device)
-    low = env.scene["beads"].data.object_pos_w[..., 2] - env.scene.env_origins[:, 2:3] < 0.02
+    ground = 0.06 if "balance" in env.scene.keys() else 0.02  # a bead next to the beaker on the plate is at 5 cm
+    low = env.scene["beads"].data.object_pos_w[..., 2] - env.scene.env_origins[:, 2:3] < ground
     return (low & ~inside(env, "object") & ~inside(env, "receiver")).float().mean(dim=1)
 
 

@@ -23,8 +23,10 @@ Everything here is my own work, built from scratch with public robot models. No 
 
 ## Highlights
 
-- **10 policies trained in Isaac Lab** on my own RTX 4060 Ti (up to 4096 parallel environments), each evaluated
+- **15 policies trained in Isaac Lab** on my own RTX 4060 Ti (up to 4096 parallel environments), each evaluated
   on 1000 episodes. The trained policies are in [policies](policies) (`.pt` and `.onnx`).
+- **From single skills to a whole task.** In [pour and weigh](ur7e-pour-and-weigh-isaaclab) five policies work one after the other. The README shows why good
+  single steps first gave a bad chain (11 % of the runs), and how it got to 66 %.
 - **Failures are documented, not hidden.** Seven training failures (tilted carrying, sliding instead of lifting,
   hovering, never releasing, physics glitches, a broken gripper asset, domain randomization making things worse),
   each with a before/after video, the cause and the fix: [TRAINING_NOTES.md](isaaclab_ur7e/TRAINING_NOTES.md).
@@ -47,6 +49,7 @@ Everything here is my own work, built from scratch with public robot models. No 
 | [Pick and place over a barrier](ur7e-obstacle-pick-place-isaaclab) | mobile cart, wrist + stand camera, staged training | 99.2 %, barrier never touched, but 1.06 m/s |
 | [Side grasp, 500 ml beaker](ur7e-side-grasp-isaaclab) | horizontal grasp, speed limit in the controller | 97.5 %, top speed 0.31 m/s |
 | [Pouring 100 ml](ur7e-pouring-isaaclab) | beads as liquid, staged PPO, stop timing learned with DAgger | 79.9 % / 83.2 % in two tests, 87 % within 10 ml |
+| [Pour and weigh](ur7e-pour-and-weigh-isaaclab) | five policies and a behavior tree, the robot reads a lab balance with its wrist camera and checks its own pouring | 75 % of 400 complete runs within 10 g of 100 g, 66 % also without losing a bead |
 | [Robustness study](beaker-lift-robustness) | domain randomization vs. heavier, slippery beakers and noisy positions | 95.6 % instead of 75.8 % with 2 cm noise |
 
 ### Isaac Lab, other robots
@@ -119,6 +122,7 @@ python isaaclab_ur7e/scripts/evaluate.py --task UR7e-Beaker-PickPlace-v0 --check
 ├── ur7e-obstacle-pick-place-isaaclab/
 ├── ur7e-side-grasp-isaaclab/       │
 ├── ur7e-pouring-isaaclab/          │
+├── ur7e-pour-and-weigh-isaaclab/   │
 ├── beaker-lift-robustness/         ┘
 ├── ur7e-mujoco-scene/              UR7e + 2F-140 MuJoCo model, IK (base for the MuJoCo projects)
 ├── franka-mujoco-scene/            Panda MuJoCo model, IK
@@ -152,5 +156,6 @@ My code is [MIT licensed](LICENSE). The trained policies in [policies](policies)
 ([BSD-3-Clause](isaaclab_ur7e/LICENSE-IsaacLab)). Robot models keep their own licenses, with a copy next to each model:
 
 - UR5e and Franka Emika Panda: [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie) (BSD-3-Clause and Apache-2.0)
+- [PARSeq](https://github.com/baudm/parseq) (Apache-2.0) reads the display of the balance, it is downloaded by a script and not stored here
 - Robotiq 2F-140: [robosuite](https://github.com/ARISE-Initiative/robosuite) (MIT)
 - Isaac Lab robot assets are loaded from NVIDIA's asset server at run time, not stored here

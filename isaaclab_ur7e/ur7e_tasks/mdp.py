@@ -178,11 +178,11 @@ def on_spot_tanh(env, command_name, std=0.05):
     return was_lifted(env) * upright_factor(env) * beaker_xy_goal_tanh(env, command_name, std)
 
 
-def beaker_placed(env, command_name, xy_threshold=0.02, object_cfg=SceneEntityCfg("object")):
-    """Beaker was lifted and now stands on the table near the goal spot, upright, and released."""
+def beaker_placed(env, command_name, xy_threshold=0.02, object_cfg=SceneEntityCfg("object"), support=0.0):
+    """Beaker was lifted and now stands near the goal spot, upright, and released. support: height it stands on, 0 = table."""
     obj: RigidObject = env.scene[object_cfg.name]
     xy_err = torch.norm(command_pos_w(env, command_name)[:, :2] - obj.data.root_pos_w[:, :2], dim=-1)
-    on_table = beaker_height(env) < 0.01
+    on_table = (beaker_height(env) - support).abs() < 0.01
     upright = beaker_upright(env) > 0.95
     released = gripper_pos(env)[:, 0] < 0.2
     return ((xy_err < xy_threshold) & on_table & upright & released).float() * was_lifted(env)
@@ -220,23 +220,23 @@ def gripper_action_excess(env, sign, limit=0.2):
     return (sign * env.action_manager.action[:, -1] - limit).clamp(min=0.0).square()
 
 
-def beaker_lowered(env, command_name, std=0.05):
+def beaker_lowered(env, command_name, std=0.05, support=0.0):
     """Grows while the beaker goes down onto the spot, only pays close to it.
 
     The 30 cm part starts the descent from any carrying height, the 4 cm part makes the last bit worth it.
     """
-    h = beaker_height(env)
+    h = beaker_height(env) - support
     low = 1.0 - 0.3 * (h / 0.3).clamp(0.0, 1.0) - 0.3 * (h / 0.1).clamp(0.0, 1.0) - 0.4 * (h / 0.04).clamp(0.0, 1.0)
     return low * on_spot_tanh(env, command_name, std)
 
 
-def beaker_released(env, command_name, std=0.05):
+def beaker_released(env, command_name, std=0.05, support=0.0):
     """Opening the gripper with the beaker on the spot, pays a little from 3 cm above the table on.
 
     Half of it is for the open command itself. Letting go takes several steps in a row, and
     without a reward for the first one the policy keeps holding on.
     """
-    on_table = 1.0 - (beaker_height(env) / 0.03).clamp(0.0, 1.0)
+    on_table = 1.0 - ((beaker_height(env) - support) / 0.03).clamp(0.0, 1.0)
     opened = 1.0 - (gripper_pos(env)[:, 0] / gripper_on_beaker(env)).clamp(0.0, 1.0)
     command = (env.action_manager.action[:, -1] >= 0.0).float()  # positive = open
     return on_table * 0.5 * (opened + command) * on_spot_tanh(env, command_name, std)

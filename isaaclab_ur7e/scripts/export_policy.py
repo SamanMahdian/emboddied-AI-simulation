@@ -41,7 +41,7 @@ args = parser.parse_args()
 
 ckpt = torch.load(args.checkpoint, map_location="cpu", weights_only=False)
 weights = ckpt["model_state_dict"]
-groups = ckpt["optimizer_state_dict"]["param_groups"]
+groups = ckpt["optimizer_state_dict"].get("param_groups", [])  # empty after DAgger
 torch.save({"model_state_dict": weights, "optimizer_state_dict": {"state": {}, "param_groups": groups}, "iter": ckpt["iter"], "infos": None}, args.out + ".pt")
 
 policy = Policy(weights).eval()

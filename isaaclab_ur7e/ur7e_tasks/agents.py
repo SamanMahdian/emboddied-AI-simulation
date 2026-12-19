@@ -109,3 +109,35 @@ class LiftDRPPORunnerCfg(LiftPPORunnerCfg):
     def __post_init__(self):
         # with 0.004 the exploration noise kept growing and the finished policy got worse again
         self.algorithm.entropy_coef = 0.0005
+
+
+@configclass
+class WeighPlacePPORunnerCfg(SidePPORunnerCfg):
+    max_iterations = 800  # on top of the side grasp policy (transfer_to_weighing.py)
+    experiment_name = "ur7e_weigh_place"
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.algorithm.entropy_coef = 0.001
+
+
+@configclass
+class WeighLookPPORunnerCfg(SidePPORunnerCfg):
+    max_iterations = 800
+    experiment_name = "ur7e_weigh_look"
+
+
+@configclass
+class WeighPourPPORunnerCfg(WeighPlacePPORunnerCfg):
+    experiment_name = "ur7e_weigh_pour"
+
+
+@configclass
+class WeighReturnPPORunnerCfg(WeighPlacePPORunnerCfg):
+    experiment_name = "ur7e_weigh_return"
+
+
+@configclass
+class WeighReadyPPORunnerCfg(SidePPORunnerCfg):
+    max_iterations = 300
+    experiment_name = "ur7e_weigh_ready"

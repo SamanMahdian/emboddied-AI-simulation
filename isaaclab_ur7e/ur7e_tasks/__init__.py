@@ -10,6 +10,14 @@ TASKS = {
     "UR7e-Beaker-Side-v0": ("side_grasp_env_cfg:UR7eBeakerSideEnvCfg", "agents:SidePPORunnerCfg"),
     "UR7e-Beaker-Pour-Dry-v0": ("pour_env_cfg:UR7eBeakerPourDryEnvCfg", "agents:PourPPORunnerCfg"),
     "UR7e-Beaker-Pour-v0": ("pour_env_cfg:UR7eBeakerPourEnvCfg", "agents:PourPPORunnerCfg"),
+    "UR7e-Weigh-Place-v0": ("weigh_env_cfg:WeighPlaceEnvCfg", "agents:WeighPlacePPORunnerCfg"),
+    "UR7e-Weigh-Look-v0": ("weigh_env_cfg:WeighLookEnvCfg", "agents:WeighLookPPORunnerCfg"),
+    "UR7e-Weigh-Ready-v0": ("weigh_env_cfg:WeighReadyEnvCfg", "agents:WeighReadyPPORunnerCfg"),
+    "UR7e-Weigh-Pour-Dry-v0": ("weigh_env_cfg:WeighPourDryEnvCfg", "agents:WeighPourPPORunnerCfg"),
+    "UR7e-Weigh-Pour-Beads-v0": ("weigh_env_cfg:WeighPourBeadsEnvCfg", "agents:WeighPourPPORunnerCfg"),
+    "UR7e-Weigh-Pour-v0": ("weigh_env_cfg:WeighPourEnvCfg", "agents:WeighPourPPORunnerCfg"),
+    "UR7e-Weigh-Return-v0": ("weigh_env_cfg:WeighReturnEnvCfg", "agents:WeighReturnPPORunnerCfg"),
+    "UR7e-Weigh-All-v0": ("weigh_env_cfg:WeighAllEnvCfg", "agents:WeighPlacePPORunnerCfg"),
     "UR7e-Beaker-Lift-DR-v0": ("lift_dr_env_cfg:UR7eBeakerLiftDREnvCfg", "agents:LiftDRPPORunnerCfg"),
 }
 
