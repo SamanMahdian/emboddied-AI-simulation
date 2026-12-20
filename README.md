@@ -26,7 +26,8 @@ Everything here is my own work, built from scratch with public robot models. No 
 - **15 policies trained in Isaac Lab** on my own RTX 4060 Ti (up to 4096 parallel environments), each evaluated
   on 1000 episodes. The trained policies are in [policies](policies) (`.pt` and `.onnx`).
 - **From single skills to a whole task.** In [pour and weigh](ur7e-pour-and-weigh-isaaclab) five policies work one after the other. The README shows why good
-  single steps first gave a bad chain (11 % of the runs), and how it got to 66 %.
+  single steps first gave a bad chain (11 % of the runs), and how it got to 64 %. A keypoint
+  network, trained on simulator pictures, finds the beakers and the balance, so the positions don't come from the simulator anymore.
 - **Failures are documented, not hidden.** Seven training failures (tilted carrying, sliding instead of lifting,
   hovering, never releasing, physics glitches, a broken gripper asset, domain randomization making things worse),
   each with a before/after video, the cause and the fix: [TRAINING_NOTES.md](isaaclab_ur7e/TRAINING_NOTES.md).
@@ -49,7 +50,7 @@ Everything here is my own work, built from scratch with public robot models. No 
 | [Pick and place over a barrier](ur7e-obstacle-pick-place-isaaclab) | mobile cart, wrist + stand camera, staged training | 99.2 %, barrier never touched, but 1.06 m/s |
 | [Side grasp, 500 ml beaker](ur7e-side-grasp-isaaclab) | horizontal grasp, speed limit in the controller | 97.5 %, top speed 0.31 m/s |
 | [Pouring 100 ml](ur7e-pouring-isaaclab) | beads as liquid, staged PPO, stop timing learned with DAgger | 79.9 % / 83.2 % in two tests, 87 % within 10 ml |
-| [Pour and weigh](ur7e-pour-and-weigh-isaaclab) | five policies and a behavior tree, the robot reads a lab balance with its wrist camera and checks its own pouring | 75 % of 400 complete runs within 10 g of 100 g, 66 % also without losing a bead |
+| [Pour and weigh](ur7e-pour-and-weigh-isaaclab) | five policies and a behavior tree. The robot finds the beakers with a ZED 2i, reads a lab balance with its wrist camera and checks its own pouring | 73 % of 400 complete runs within 10 g of 100 g, 64 % also without losing a bead |
 | [Robustness study](beaker-lift-robustness) | domain randomization vs. heavier, slippery beakers and noisy positions | 95.6 % instead of 75.8 % with 2 cm noise |
 
 ### Isaac Lab, other robots

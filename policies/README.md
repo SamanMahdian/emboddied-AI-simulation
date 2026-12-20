@@ -30,6 +30,10 @@ and share them, also commercially, if you keep the license and this copyright no
 | `ridgeback_tube_transport` | [tube transport between benches](../ridgeback-tube-transport-isaaclab), Ridgeback + Panda, learned from a script (DAgger) | 100 % in two tests | 37 | 25 Hz |
 | `openarm_handover` | [handover between two arms](../openarm-handover-isaaclab), OpenArm, learned from a script (DAgger) | 100 % in two tests | 48 | 25 Hz |
 
+`zed_detector.pt` is not a policy. It finds the beakers and the balance in the picture of the ZED 2i in [pour and weigh](../ur7e-pour-and-weigh-isaaclab):
+Keypoint R-CNN from torchvision, started from their COCO weights, trained on simulator pictures, 0.6 mm median error for the beakers there. The weights are stored with 8 bits, so load it with
+[detector.py](../isaaclab_ur7e/ur7e_tasks/detector.py). `zed_detector_errors.csv` has its error for every object in the 400 test pictures.
+
 `panda_tube_rack`, `openarm_handover` and `ridgeback_tube_transport` use other inputs and outputs than the UR7e policies below, see their READMEs. Test them with `evaluate_lab.py`.
 
 ## Use

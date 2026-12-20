@@ -20,6 +20,11 @@ for skill in ("place", "look", "ready", "pour", "return"):
     parser.add_argument("--" + skill, default=os.path.join(ROOT, "policies", f"ur7e_weigh_{skill}.pt"), help=f"policy for {skill}")
 parser.add_argument("--camera", action="store_true", help="read the display with the wrist camera")
 parser.add_argument("--video", action="store_true")
+parser.add_argument("--detector", nargs="?", const=os.path.join(ROOT, "policies", "zed_detector.pt"), default=None,
+                    help="find the beakers and the balance with the ZED 2i, needs --camera")
+parser.add_argument("--errors", default=None, help="test without pictures: position errors from this list, made by train_detector.py")
+parser.add_argument("--error_mm", type=float, default=None, help="test: the robot sees every position wrong by this distance")
+parser.add_argument("--error_deg", type=float, default=0.0, help="test: and the direction of the balance by this angle")
 parser.add_argument("--runs", type=int, default=100)
 parser.add_argument("--seed", type=int, default=1)
 parser.add_argument("--out", default="videos/weigh")
@@ -36,9 +41,9 @@ from torch import nn  # noqa: E402
 
 from isaaclab.envs import ManagerBasedRLEnv  # noqa: E402
 
-from ur7e_tasks import balance, mdp, pour_mdp, reader, weigh_mdp, weigh_skills  # noqa: E402
+from ur7e_tasks import balance, mdp, perception, pour_mdp, reader, weigh_mdp, weigh_skills  # noqa: E402
 from ur7e_tasks.behavior_tree import FAILURE, RUNNING, SUCCESS, Node, Retry, Sequence  # noqa: E402
-from ur7e_tasks.weigh_env_cfg import WeighAllEnvCfg, WeighAllEnvCfg_PLAY  # noqa: E402
+from ur7e_tasks.weigh_env_cfg import PLACES, WeighAllEnvCfg, WeighAllEnvCfg_PLAY  # noqa: E402
 
 WANTED_G = pour_mdp.TARGET * 10.0
 TOLERANCE_G = 10.0
@@ -77,8 +82,8 @@ cfg = WeighAllEnvCfg_PLAY() if args.camera else WeighAllEnvCfg()
 cfg.seed = args.seed
 if not args.camera:
     cfg.scene.num_envs = args.runs
-elif not args.video:  # only the wrist camera, 2 to 3 times faster
-    for k in ("view_front", "view_side", "view_display", "view_cart", "zed_left", "zed_right"):
+elif not args.video:  # only the cameras the robot uses, 2 to 3 times faster
+    for k in ("view_front", "view_side", "view_display", "view_cart", "zed_right", *(() if args.detector else ("zed_left",))):
         if hasattr(cfg.scene, k):
             setattr(cfg.scene, k, None)
 env = ManagerBasedRLEnv(cfg)
@@ -86,11 +91,19 @@ n, dev, dt = env.num_envs, env.device, env.step_dt
 policies = {s: Policy(getattr(args, s), dev) for s in NAMES}
 scene = env.scene
 VIEWS = [k for k in ("view_front", "view_side", "orbbec", "view_display", "view_cart") if args.camera and (args.video or k == "orbbec")]
-for k in [*VIEWS, "zed_left"] if args.video else VIEWS:
+if args.detector:
+    VIEWS.append("zed_left")
+for k in {*VIEWS, "zed_left"} if args.video else VIEWS:
     scene[k]._view._use_fabric = False  # see record_views.py
 os.makedirs(args.out, exist_ok=True)
 read_model = reader.Reader() if args.camera else None
 display = balance.Display(env) if args.camera else None
+# what the robot believes: exact positions from the simulator, or what a detector tells
+world = env
+if args.error_mm is not None:
+    world = perception.Believed(env, perception.FixedError(env, args.error_mm, args.error_deg))
+elif args.errors:
+    world = perception.Believed(env, perception.MeasuredError(env, args.errors))
 
 
 def render():
@@ -103,6 +116,15 @@ def render():
 
 def picture(name):
     return scene[name].data.output["rgb"][0, ..., :3].cpu().numpy().copy()
+
+
+def zed_picture():
+    render()
+    return picture("zed_left")
+
+
+if args.detector:
+    world = perception.Believed(env, perception.ZedDetector(env, args.detector, PLACES, zed_picture))
 
 
 # ---------- tree nodes ----------
@@ -139,6 +161,8 @@ class Read(Node):
 
     def start(self):
         self.time, self.last, self.next = 0.0, None, 0.5
+        if world is not env:  # the arm may have pushed the balance on its way, so find it again before cutting out the display
+            world.look(torch.arange(n, device=dev) == self.robot.i)
 
     def tick(self):
         self.time += dt
@@ -204,7 +228,7 @@ class Robot:
         if not args.camera:
             return round(shown, 1)
         render()
-        pixels, depth = reader.corner_pixels(env)
+        pixels, depth = reader.corner_pixels(world)
         inside = depth > 0 and (pixels > 2).all() and (pixels[:, 0] < 1278).all() and (pixels[:, 1] < 798).all()
         if not inside:
             return None
@@ -227,8 +251,8 @@ def balance_grams():
 def look_around(robots):
     """What the tree may ask for, for all environments at once."""
     s = {
-        "place": weigh_skills.placed(env, "receiver"), "look": weigh_mdp.sees_display(env), "ready": weigh_mdp.at_start_pose(env),
-        "pour": weigh_skills.finished_pouring(env), "return": weigh_skills.returned(env, "spot"),
+        "place": weigh_skills.placed(world, "receiver"), "look": weigh_mdp.sees_display(world), "ready": weigh_mdp.at_start_pose(env),
+        "pour": weigh_skills.finished_pouring(env), "return": weigh_skills.returned(world, "spot"),
         "fallen": weigh_skills.fallen(env, "object") & (torch.tensor([r.active != "pour" for r in robots], device=dev)) | weigh_skills.fallen(env, "receiver"),
     }
     s = {k: v.tolist() for k, v in s.items()}
@@ -250,11 +274,31 @@ def tile(img, w, h, text):
     return img
 
 
+def zed_view():
+    """The last picture the robot used to find the objects, with the found points."""
+    img = world.detector.image.copy()
+    for _, kind, points in world.detector.labels:
+        for u, v in points:
+            cv2.circle(img, (round(u), round(v)), 4, (230, 40, 40) if kind == 1 else (0, 170, 0), -1, cv2.LINE_AA)
+    x0, y0, k = 470, 323, 640 / 420
+    img = cv2.resize(img[y0:y0 + 158, x0:x0 + 420], (640, 240), interpolation=cv2.INTER_CUBIC)
+    for text, kind, points in world.detector.labels:
+        u, v = (points[0] if kind == 1 else np.mean(points[:2], axis=0)) - (x0, y0)
+        w = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, 0.42, 1)[0][0]
+        # beaker 1 to the right of its bottom, the others below
+        x, y = (u * k + 42, v * k) if text.startswith("beaker 1") else (u * k - w / 2, v * k + 34)
+        x, y = int(np.clip(x, 6, 634 - w)), int(y)
+        cv2.rectangle(img, (x - 4, y - 13), (x + w + 4, y + 5), (255, 255, 255), -1)
+        cv2.putText(img, text, (x, y), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (20, 20, 20), 1, cv2.LINE_AA)
+    return tile(img, 640, 240, "ZED 2i, trained detector, in cm")
+
+
 def frame(robot):
     for k in VIEWS:
         scene[k].update(0.0, force_recompute=True)
     big = tile(picture("view_front"), 1280, 720, "")
-    side = np.vstack([tile(picture(k), 640, 360, t) for k, t in (("orbbec", "Wrist camera"), ("view_display", "Balance"))])
+    h = 240 if args.detector else 360
+    side = np.vstack([*([zed_view()] if args.detector else []), *(tile(picture(k), 640, h, t) for k, t in (("orbbec", "Wrist camera"), ("view_display", "Balance")))])
     bar = np.full((88, 1920, 3), 25, np.uint8)
     v = robot.values
     step = robot.step_name()
@@ -274,6 +318,8 @@ rows = []
 
 def run_once(robots, writer=None):
     obs, _ = env.reset()
+    if world is not env:
+        world.reset()
     if display:
         display.grams = None
     actions = torch.zeros(n, env.action_manager.total_action_dim, device=dev)
@@ -288,6 +334,8 @@ def run_once(robots, writer=None):
         fresh = torch.tensor([r.fresh for r in robots], device=dev)
         if fresh.any():  # a new skill doesn't know the action of the old one, as in its training
             env.action_manager._action[fresh] = 0.0
+            if world is not env:
+                world.look(fresh.to(dev))
             obs = env.observation_manager.compute()
             for r in robots:
                 r.fresh = False
@@ -296,6 +344,9 @@ def run_once(robots, writer=None):
             if mine.any():
                 actions[mine] = policy(obs[GROUP[skill]][mine])
         obs = env.step(actions)[0]
+        if world is not env:
+            world.update([r.active for r in robots])
+            obs = env.observation_manager.compute()
         if display:
             display.update(dt)
         if writer and step > 5:
@@ -336,5 +387,10 @@ for r in rows:
 print("RESULT stopped at", stops)
 if args.camera:
     print(f"RESULT display read right {sum(r['read_right'] for r in rows)} of {sum(r['reads'] for r in rows)} times")
+if args.detector:
+    for name in ("receiver", "object", "balance"):
+        e = [(f, mm) for k, f, mm in world.detector.log if k == name]
+        mm = sorted(x for f, x in e if f)
+        print(f"RESULT {name} found {len(mm)} of {len(e)} times, error median {mm[len(mm) // 2]:.1f} mm, largest {mm[-1]:.1f} mm")
 sys.stdout.flush()
 os._exit(0)

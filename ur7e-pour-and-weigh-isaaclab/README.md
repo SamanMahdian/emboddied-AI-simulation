@@ -1,13 +1,14 @@
 # Pour and weigh: the robot checks its own work (UR7e, Isaac Lab)
 
-Follow-up to the [pouring](../ur7e-pouring-isaaclab). The robot gets an amount, here 100 g. It puts an empty beaker on a lab balance, reads the
-display with its wrist camera, pours from a second beaker, puts that one back on the table, reads the display again and compares.
+Follow-up to the [pouring](../ur7e-pouring-isaaclab). The robot gets an amount, here 100 g. It finds two beakers and a lab balance with a ZED 2i
+camera in front of the table, puts the empty beaker on the balance, reads the display with its wrist camera, pours from a second beaker, puts that one back on the table, reads the display again and compares.
 It only reports the result, it doesn't correct anything.
 Task code: [isaaclab_ur7e](../isaaclab_ur7e) (`UR7e-Weigh-*-v0`).
 
 ![views](media/views.gif)
 
-One run, 3x speed. Left: front view. Right: what the wrist camera sees, and a close view of the balance (only for you, the robot doesn't use it).
+One run, 3x speed. Left: front view. Right: the last ZED 2i picture with the points that the network found (the positions are in cm), what
+the wrist camera sees, and a close view of the balance (only for you, the robot doesn't use it).
 The bar shows which part does the step: a trained policy, a policy that learned from a script, or a script.
 
 **At a glance**
@@ -16,14 +17,17 @@ The bar shows which part does the step: a trained policy, a policy that learned 
 |---|---|
 | Goal | 100 g +- 10 g (10 beads of 10 g) in the beaker on the balance, measured by the robot itself |
 | Method | five small policies (PPO, the pouring learned from a script with DAgger), connected by a behavior tree |
+| Finding the objects | a keypoint network that I trained on 3000 simulator pictures, 0.6 mm off in the simulator (median, beakers) |
 | Reading the display | [PARSeq](https://github.com/baudm/parseq), an open source text model, without extra training |
 | Stack | Isaac Lab 2.3.2, rsl_rl PPO |
-| Result | 75 % of 400 runs finish with 100 g +- 10 g, 66 % also without losing a bead. With the wrist camera: 17 of 20 runs, display read right 74 of 74 times |
+| Result | 73 % of 400 runs finish with 100 g +- 10 g, 64 % also without losing a bead (with exact positions 75 % and 66 %). With real camera pictures: 12 of 20 runs, display read right 70 of 70 times |
 
 ## What is a policy and what is a script?
 
 | step | who does it |
 |---|---|
+| before every movement and before reading: find the beakers and the balance | trained network, see [below](#how-the-robot-finds-the-beakers) |
+| a beaker in the gripper | calculated from the arm pose, a script |
 | 1. put the empty beaker on the balance | trained policy (PPO, started from my [side grasp](../ur7e-side-grasp-isaaclab) policy) |
 | 2. look at the display | trained policy (PPO from zero) |
 | 3. read the number | open source model (PARSeq). Where the display is in the picture is calculated from the arm pose and the balance position |
@@ -35,6 +39,49 @@ The bar shows which part does the step: a trained policy, a policy that learned 
 | order of the steps, when a step is done, second try for looking | behavior tree, a script ([behavior_tree.py](../isaaclab_ur7e/ur7e_tasks/behavior_tree.py)) |
 
 The behavior tree never moves the arm. The joint action has a speed limit of 0.25 m/s at the gripper, like the limits in a real robot controller.
+
+## How the robot finds the beakers
+
+Only the left lens of the ZED 2i, one colour picture before every movement and before reading the display. No depth, because real depth cameras often fail on glass.
+
+1. **Pictures.** The simulator made 3000 pictures with labels ([make_pictures.py](../isaaclab_ur7e/scripts/make_pictures.py)). The arm stands where
+   the single steps really end, the objects are up to 3 cm outside their usual areas, and the light changes.
+2. **Network.** Keypoint R-CNN from torchvision, started from its COCO weights and trained for 50 minutes. It marks four points per object: the bottom and
+   the rim of a beaker, the corners of the balance.
+3. **From pixels to the table.** The robot knows how high each point is, because everything stands on the table or on the plate. With the camera position $`c`$
+   and the direction $`d`$ of the pixel, the point is where the ray reaches this height $`h`$:
+
+```math
+p = c + \frac{h - c_z}{d_z}\,d
+```
+
+4. **Which beaker is which?** The network doesn't know. At the start it is the one next to the middle of its start area, later the one next to where it was last.
+5. **In the gripper** a beaker is not searched. It moves with the arm. The closing fingers push it about 1 to 2 cm forward. I measured that once
+   and added it as a fixed number, the rest is about 5 mm off (median).
+
+![detector](media/detector.jpg)
+
+Six of the 400 test pictures. Red: beaker, green: balance.
+
+| on 400 other pictures | found | error, median | 95 % below | largest |
+|---|---|---|---|---|
+| beaker on the table | 513 of 513 | 0.6 mm | 1.4 mm | 2.4 mm |
+| beaker on the balance | 281 of 281 | 0.6 mm | 1.4 mm | 3.1 mm |
+| balance | 399 of 400 | 0.5 mm, 0.12 deg | 1.0 mm, 0.37 deg | 3.4 mm |
+
+These numbers are for the simulator. There the camera position and the lens are known exactly, and the pictures look like the training pictures. A real camera
+will be worse.
+
+**How exact does it have to be?** Before the training I gave the robot wrong positions on purpose, 100 runs each:
+
+| every position wrong by | 0 mm | 5 mm | 10 mm | 20 mm |
+|---|---|---|---|---|
+| balance also turned by | 0 deg | 1 deg | 2 deg | 4 deg |
+| runs within 10 g | 74 | 74 | 71 | 30 |
+
+So about 1 cm is fine. The policies never trained with wrong positions, and they are the same as before I added the detector.
+
+The robot also takes a new picture right before it reads the display, because the arm often pushes the balance on its way there (see [limitations](#limitations)).
 
 ## The balance
 
@@ -110,25 +157,29 @@ r = r_{side\ grasp} + 50\,P\,\min\big(1,\tfrac{d}{0.15}\big) - 40\,G\,\mathrm{cl
 
 ## Results
 
-**The whole task.** 400 runs with random positions (seeds 21 and 22, not used before), policies fixed before the test. No cameras here, the weight
-comes from the number of beads in the beaker.
+**The whole task.** 400 runs with random positions, seeds 21 and 22 in both columns, the same policies. No pictures here, because 200 environments with cameras don't fit on my
+GPU. Instead the robot gets every position with a random error from the list of errors that I measured on the 400 test pictures. The weight comes
+from the number of beads in the beaker.
 
-| | runs | |
+| | positions with the detector error | exact positions from the simulator |
 |---|---|---|
-| finished all steps | 322 of 400 | 80.5 % |
-| finished and within 10 g | 300 | **75 %** |
-| the same, and no bead lost | 263 | 66 % |
+| finished all steps | 330 of 400 (82.5 %) | 322 of 400 (80.5 %) |
+| finished and within 10 g | 291 (**73 %**) | 300 (75 %) |
+| the same, and no bead lost | 257 (64 %) | 263 (66 %) |
 
-Where the other 78 runs stopped: pouring 43, beaker on the balance 15, beaker back 12, looking 4, start pose 4. Pouring is the weak step: in 25 of
-these 43 runs something falls over, the others take too long.
+The detector costs almost nothing, 9 of 400 runs is less than the normal variation between two tests. So I didn't train the policies again.
 
-Beads in the beaker in the 322 finished runs: 9 beads 100 times, 10 beads 124, 11 beads 76, 12 or more 22.
+Where the other 70 runs stopped with the detector error: pouring 37, beaker on the balance 16, looking 8, beaker back 5, start pose 4. Pouring is the weak step: in 27 of
+these 37 runs something falls over, the others take too long.
 
-**With the camera.** 20 more runs, one after the other, where the robot really reads the display (seed 41). 17 finished, all 17 within 10 g, 12 of them without a lost bead.
-In the other three something fell over. PARSeq read the display right 74 of 74 times. The median run takes 35 s in the simulation.
+Beads in the beaker in the 330 finished runs: 9 beads 81 times, 10 beads 142, 11 beads 68, 12 or more 39.
 
-I ran these positions twice, because the balance was wrong the first time (see below). The steps of both tests are the same, but the simulation doesn't repeat exactly:
-with the old balance 14 runs finished, all with 9 to 11 beads. 20 runs are few, so the 75 % from the big test is the better number.
+**With the cameras.** 20 more runs, one after the other, where the robot finds everything in the ZED 2i picture and reads the display with the wrist camera (seed 62).
+15 finished, 12 of them within 10 g and without a lost bead, the other 3 had 12 beads. Four runs stopped while pouring and one while putting the beaker back.
+The detector found every object in every picture (482 of 482), 0.8 to 0.9 mm off in the median and 15.5 mm at worst. PARSeq read the display right 70 of 70 times. The median run
+takes 35 s in the simulation.
+
+Before the detector, with exact positions, it was 17 of 20 (seed 41). 20 runs are too few to compare 12 and 17, so the big test is the better number.
 
 The raw results are in [results](results).
 
@@ -142,7 +193,7 @@ The raw results are in [results](results).
 | pour | 83 % | 9 to 11 beads in the other beaker. With no bead lost and the beaker upright again: 73 % |
 | other beaker back | 99.0 % | upright on the table, within 4 cm of its spot, gripper away |
 
-Multiplied, the steps give about 79 %. The whole task is close to that with 75 %. Without a lost bead it is 66 %, the first version of the chain had 11 % there, see below.
+Multiplied, the steps give about 79 %. The whole task is close to that with 73 %. Without a lost bead it is 64 %, the first version of the chain had 11 % there, see below.
 
 ## What went wrong first
 
@@ -159,6 +210,11 @@ Multiplied, the steps give about 79 %. The whole task is close to that with 75 %
   up to 23 g off (85 runs, median 3.4 g). In the first 20 runs with camera the robot rejected 5 of 14 good results because of this. More solver
   iterations didn't help and changed the pouring. Now the balance adds up the masses.
 - **The camera looked at the wrong part of the picture.** The simulator gave me the camera pose from the start of the episode. Now I calculate it from the arm pose.
+- **The exact position hid a problem.** At first the robot still used the balance position from the simulator to cut the display out of the picture. With the position
+  from the detector it read the display right only 70 of 269 times. The detector was fine, but the arm pushes the balance on the way to the display, 19 mm in the median of
+  95 runs. A new picture right before reading solved it.
+- **The grasp came too late.** To know when a beaker is in the gripper, my first version waited until the fingers stood still. By then the arm was already lifting, and only 3 of 100
+  runs worked, even with exact positions. Now it counts as grasped when the fingers reach the width of the beaker.
 - **Cylinders instead of beakers.** Placing trained with a closed cylinder because it is faster to simulate: 94.3 %. With the hollow beaker it was 90.7 %, so it got
   extra training with the real shape.
 
@@ -169,11 +225,20 @@ From the repo root, after installing [isaaclab_ur7e](../isaaclab_ur7e). With a n
 ```
 python -m pip install --no-deps timm
 python isaaclab_ur7e/scripts/get_parseq.py
-python isaaclab_ur7e/scripts/weigh_run.py --runs 100 --out videos/weigh --headless
-python isaaclab_ur7e/scripts/weigh_run.py --camera --runs 10 --video --out videos/weigh --headless
+python isaaclab_ur7e/scripts/weigh_run.py --runs 100 --errors policies/zed_detector_errors.csv --out videos/weigh --headless
+python isaaclab_ur7e/scripts/weigh_run.py --camera --detector --runs 10 --video --out videos/weigh --headless
 ```
 
-The first run command has no cameras and takes the weight from the beads in the beaker. It is only for testing the movements. The second one reads the display.
+The first run command has no cameras, takes the positions with the measured error and the weight from the beads in the beaker. It is only for testing the movements. The second
+one finds the objects and reads the display with the cameras. Without `--errors` and `--detector` the positions are exact.
+
+**Training the detector.** The pictures start from the end states that `weigh_eval.py` saves, see below.
+
+```
+python isaaclab_ur7e/scripts/make_pictures.py --count 3000 --seed 1 --out data/zed --headless
+python isaaclab_ur7e/scripts/make_pictures.py --count 400 --seed 2 --out data/zed_test --headless
+python isaaclab_ur7e/scripts/train_detector.py --data data/zed --test data/zed_test --out policies/zed_detector.pt --errors policies/zed_detector_errors.csv --headless
+```
 
 **Training.** Each step needs the end states of the step before, `weigh_eval.py` saves them:
 
@@ -195,10 +260,13 @@ python isaaclab_ur7e/scripts/teach_pour_higher.py --teacher policies/ur7e_pourin
 ## Limitations
 
 - Beads are not a liquid. One bead is 10 g, so the amount only comes in steps of 10 g.
-- The robot knows the positions of the beakers and the balance from the simulation, not from its cameras. The camera only reads the display.
-- The pouring policy knows how many beads are in each beaker, and uses that to stop. So the balance checks the result, but it doesn't control the pouring.
-- The behavior tree also uses exact positions from the simulation to decide if a step is done.
+- The detector only knows pictures from this simulator, with this camera position and these two beakers. It needs real pictures before it can work on a real table.
+- The pouring policy gets the number of beads in each beaker from the simulation, and uses that to stop. So the balance checks the result, but it doesn't control
+  the pouring. The check that the pouring is finished uses the same number.
+- The simulation also tells the behavior tree when something fell over.
+- How a beaker sits in the gripper is measured for this beaker and this grasp.
 - I loosened some limits during the project: beaker on the plate within 3 cm (first 2 cm), back on the table within 4 cm (first 2 cm), camera within
   4 cm and 9 deg at up to 6 cm/s (first 3 cm, 6 deg, 2 cm/s). The goal of 100 g +- 10 g did not change.
 - Each policy comes from several training runs in a row with changed rewards. I haven't repeated the training from zero or with another seed.
+- The first look at the display still pushes the balance by about 2 cm. Its reward only counts pushing the beakers. A real lab balance shouldn't be pushed, so this needs a new training.
 - Only simulation, never tested on a real robot.

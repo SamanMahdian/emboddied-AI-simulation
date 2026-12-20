@@ -91,4 +91,5 @@ def to_grams(text):
     digits = text.replace(".", "")
     if not digits.isdigit() or len(digits) < 2 or ("." in text and text[-2] != "."):
         return None
-    return int(digits) / 10
+    grams = int(digits) / 10
+    return grams if grams <= balance.MAX_G else None
